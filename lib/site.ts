@@ -359,53 +359,6 @@ export const offices: Office[] = [
   },
 ];
 
-/**
- * U.S. and Canadian time-zone coverage, replacing the global site's
- * six-country strip.
- *
- * The claim this makes is the one a North American firm actually cares about:
- * work moves overnight and is on the reviewer's desk before the office opens,
- * in whichever zone that office is. `cities` names one U.S. and one Canadian
- * city per zone so the strip says "both countries" without a second row.
- * Atlantic is Canadian only; Newfoundland is left off rather than claimed.
- */
-export const timeZones = [
-  { label: "Atlantic", tz: "America/Halifax", abbr: "AT", cities: "Halifax" },
-  { label: "Eastern", tz: "America/New_York", abbr: "ET", cities: "New York · Toronto" },
-  { label: "Central", tz: "America/Chicago", abbr: "CT", cities: "Chicago · Winnipeg" },
-  { label: "Mountain", tz: "America/Denver", abbr: "MT", cities: "Denver · Calgary" },
-  { label: "Pacific", tz: "America/Los_Angeles", abbr: "PT", cities: "Los Angeles · Vancouver" },
-] as const;
-
-export type TimeZoneEntry = {
-  label: string;
-  tz: string;
-  abbr: string;
-  cities: string;
-};
-
-/** Time zones tailored to the active country view. */
-export function timeZonesForRegion(region?: RegionCode | null): readonly TimeZoneEntry[] {
-  if (region === "us") {
-    return [
-      { label: "Eastern", tz: "America/New_York", abbr: "ET", cities: "New York · Boston" },
-      { label: "Central", tz: "America/Chicago", abbr: "CT", cities: "Chicago · Dallas" },
-      { label: "Mountain", tz: "America/Denver", abbr: "MT", cities: "Denver · Sheridan" },
-      { label: "Pacific", tz: "America/Los_Angeles", abbr: "PT", cities: "Los Angeles · Seattle" },
-    ];
-  }
-  if (region === "ca") {
-    return [
-      { label: "Atlantic", tz: "America/Halifax", abbr: "AT", cities: "Halifax" },
-      { label: "Eastern", tz: "America/Toronto", abbr: "ET", cities: "Toronto · Montreal" },
-      { label: "Central", tz: "America/Winnipeg", abbr: "CT", cities: "Winnipeg" },
-      { label: "Mountain", tz: "America/Edmonton", abbr: "MT", cities: "Edmonton · Calgary" },
-      { label: "Pacific", tz: "America/Vancouver", abbr: "PT", cities: "Vancouver" },
-    ];
-  }
-  return timeZones;
-}
-
 /** Primary North American office for the active region. */
 export function officeForRegion(region?: RegionCode | null): Office {
   if (region === "ca") return offices.find((o) => o.code === "CA") ?? offices[0];
