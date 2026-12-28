@@ -1,9 +1,11 @@
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import ArrowLink from "@/components/ArrowLink";
 import Flag from "@/components/Flag";
 import SectionHeading from "@/components/SectionHeading";
 import { Button } from "@/components/ui/Button";
 import { getAccountingRoles, getTaxDesk, rolesIntro } from "@/lib/content";
+import { homePhotos } from "@/lib/photos";
 import { localizePath, type RegionCode } from "@/lib/regions";
 
 /* Tax sits after the senior accountants, where the client's mockup had it. */
@@ -37,12 +39,23 @@ export default function AccountingRoles({
     <section id="roles" className="section scroll-mt-24 bg-white">
       <div className="container">
         {standalone && (
-          <SectionHeading
-            title={rolesIntro.title}
-            strong={rolesIntro.strong}
-            lead={rolesIntro.lead}
-            className="mb-12"
-          />
+          /* The photo starts where the second column of the list does. */
+          <div className="mb-10 grid gap-x-10 gap-y-8 lg:mb-12 lg:grid-cols-[17rem_1fr]">
+            <div className="flex flex-col justify-between gap-5">
+              <SectionHeading title={rolesIntro.title} strong={rolesIntro.strong} />
+              <p className="max-w-2xl text-[16.5px] leading-[1.65] text-ink-muted">{rolesIntro.lead}</p>
+            </div>
+            <div className="relative aspect-[16/9] bg-[#DDE6EA] lg:aspect-[21/8]">
+              <Image
+                src={homePhotos.roles.src}
+                alt={homePhotos.roles.alt}
+                fill
+                sizes="(min-width: 1536px) 940px, (min-width: 1024px) 65vw, 92vw"
+                className="object-cover"
+                style={{ objectPosition: homePhotos.roles.focus }}
+              />
+            </div>
+          </div>
         )}
 
         <ul className="divide-y divide-border border-y border-border">
