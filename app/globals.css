@@ -532,3 +532,137 @@
     opacity: 0;
   }
 }
+
+/*
+  The homepage's Earth clock (EarthClock.tsx). --map is how wide the whole world
+  is; the Earth is a circle 1.1 of that in radius, seen down to 0.37 below the
+  horizon. lib/earth.ts repeats those numbers. On a phone the world is wider
+  than the screen, so that the countries stay big enough to see.
+*/
+.earth {
+  --map: min(2000px, max(106vw, min(154vw, 900px)));
+  --sky: 104px;
+  --head: 50px;
+  --middle: 50% calc(1.1 * var(--map));
+  position: relative;
+  height: calc(var(--sky) + 0.37 * var(--map));
+  margin: 1.25rem 0 -2px;
+  overflow: hidden;
+  contain: layout paint style;
+  -webkit-user-select: none;
+  user-select: none;
+}
+@media (min-width: 640px) {
+  .earth {
+    --sky: 132px;
+    --head: 76px;
+  }
+}
+.earth-sea,
+.earth-night {
+  position: absolute;
+  top: var(--sky);
+  left: 0;
+  width: 100%;
+  height: calc(0.37 * var(--map));
+}
+.earth-sea {
+  background: radial-gradient(
+    circle calc(1.1 * var(--map)) at var(--middle),
+    #041b3e 68%,
+    #0f527b 82%,
+    #3f93ae 93%,
+    #7cc3d2 100%
+  );
+}
+.earth-map {
+  position: absolute;
+  top: var(--sky);
+  left: calc(50% - 0.5 * var(--map));
+  width: var(--map);
+  max-width: none;
+  height: calc(0.49 * var(--map));
+  transform-origin: var(--middle);
+}
+.earth-night {
+  opacity: 0.74;
+}
+/* Everything outside the circle, and the way down into the dark ground below. */
+.earth-sky {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      circle calc(1.1 * var(--map)) at 50% calc(var(--sky) + 1.1 * var(--map)),
+      transparent 99.93%,
+      #e5f1f2 100%
+    ),
+    linear-gradient(to top, #041b3e 1%, rgb(4 27 62 / 0) 26%);
+}
+.earth-sun {
+  position: absolute;
+  top: var(--sky);
+  left: 50%;
+  transform-origin: 0 calc(1.1 * var(--map));
+}
+.earth-sun::before {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: calc(-0.42 * var(--head));
+  width: calc(0.84 * var(--head));
+  height: calc(0.42 * var(--head));
+  border-radius: var(--head) var(--head) 0 0;
+  background: #f2b544;
+}
+.earth-work {
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  width: 10px;
+  height: 10px;
+  outline: 1px solid rgb(4 27 62 / 0.55);
+}
+.earth-pin {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+.earth-needle {
+  position: absolute;
+  left: calc(-0.2 * var(--head));
+  width: calc(0.4 * var(--head));
+  height: 100px;
+  transform-origin: 50% 0;
+  background: #017e90;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.earth-head {
+  position: absolute;
+  top: calc(-0.5 * var(--head));
+  left: calc(-0.5 * var(--head));
+  display: grid;
+  place-items: center;
+  width: var(--head);
+  height: var(--head);
+  border: calc(0.075 * var(--head)) solid #017e90;
+  border-radius: 50%;
+  background: #fff;
+}
+.earth-text {
+  position: absolute;
+  bottom: calc(0.5 * var(--head) + 8px);
+  text-align: center;
+  white-space: nowrap;
+}
+/* The parts that move, so that moving one never repaints the Earth behind it. */
+.earth-sun,
+.earth-work,
+.earth-pin {
+  will-change: transform;
+}
+/* Nothing to see until the pins are in their places. */
+.earth:not([data-ready]) :is(.earth-pin, .earth-work, .earth-sun) {
+  visibility: hidden;
+}
