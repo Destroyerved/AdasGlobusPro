@@ -40,7 +40,7 @@ const PHOTOS: Record<string, Photo> = {
 
 /** The homepage's own photos, so it doesn't repeat one from another page. */
 export const homePhotos = {
-  roles: photo("home-roles", "Someone typing on a laptop, with charts and a calculator on the desk", "45% 60%"),
+  roles: photo("home-colleagues", "Two colleagues looking at a laptop together"),
   security: photo("home-security", "A woman with a laptop outside a locked server room", "68% 50%"),
 };
 
