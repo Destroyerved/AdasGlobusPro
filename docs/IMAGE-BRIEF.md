@@ -35,6 +35,10 @@ list replaces the generation prompts further down. Those prompts are kept for re
 
 Already real, no action: the five leadership headshots in `team/`.
 
+**28 December 2026:** rows 5 and 6 are done with real library photographs, in
+`public/assets/pages/`. See [PHOTO-CREDITS.md](../PHOTO-CREDITS.md). Photos of the
+firm's own people can replace them at any time.
+
 ### Handing the files over
 
 Put the originals in `assets-src/` under the same folder and name (for example

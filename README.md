@@ -339,12 +339,14 @@ Sixteen images were imported from adasglobus.com and converted to WebP
 (3.95 MB → 0.21 MB), including the three real leadership headshots, which are
 the only photography on the old site that could not be replaced.
 
-The sector and service photographs are **418×536 natively**, so they are used as
-card headers and sidebar panels and never stretched full-bleed.
+The service and industry pages open with real library photographs, listed in
+`lib/photos.ts`. [`PHOTO-CREDITS.md`](PHOTO-CREDITS.md) says who took each one,
+where it came from and under which licence, and does the same for the software
+logos. The older pictures in `public/assets/services/` and `industries/` were
+generated and are no longer shown.
 
-[`docs/IMAGE-BRIEF.md`](docs/IMAGE-BRIEF.md) lists what is still missing, where
-each file goes, and a ready-to-paste generation prompt for each — written for
-ChatGPT or Gemini, with the brand palette and a no-text-in-image rule baked in.
+[`docs/IMAGE-BRIEF.md`](docs/IMAGE-BRIEF.md) lists which photos of the firm's own
+people would be worth taking. Use real photographs only, no generated images.
 
 
 ## Feature flags

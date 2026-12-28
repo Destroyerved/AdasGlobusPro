@@ -3,9 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import JsonLd from "@/components/JsonLd";
 import PageBanner from "@/components/PageBanner";
-import Paper from "@/components/Paper";
 import CTA from "@/components/sections/CTA";
-import { paperFor } from "@/lib/papers";
+import { photoFor } from "@/lib/photos";
 import {
   localizePath,
   regionAlternates,
@@ -45,7 +44,6 @@ export default function ServiceDetailPageView({
   if (!service) notFound();
 
   const others = getServices(region).filter((s) => s.slug !== service.slug);
-  const paper = paperFor(slug, region);
   const serviceUrl = `${site.url}${localizePath(`/services/${service.slug}`, region)}`;
 
   return (
@@ -56,7 +54,7 @@ export default function ServiceDetailPageView({
         lead={service.summary}
         breadcrumbs={[{ name: "Services", href: "/services" }, { name: service.name }]}
         region={region}
-        aside={paper && <Paper sheet={paper} />}
+        photo={photoFor(slug)}
       />
 
       <section className="section bg-white">

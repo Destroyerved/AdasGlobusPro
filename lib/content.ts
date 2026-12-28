@@ -964,137 +964,85 @@ export const faqs: FaqGroup[] = [
 export const allFaqs = faqs.flatMap((g) => g.items);
 
 /* ---------------------------------------------------------------------------
-   Software stack — U.S. platforms only.
+   Software: the moving logo strip on the homepage and the security page.
 
-   The global site's marquee includes BGL, Reckon, Class and Cashflow Manager,
-   which are Australian SMSF and SME products with effectively no U.S. installed
-   base. Listing them to a U.S. CPA firm signals the deck was written for
-   somebody else, so they are not here.
+   The files in public/assets/software/ came from each company's own website
+   (Gusto and Sage from Wikimedia) on 28 December 2026, cropped to the ink. All
+   are vectors except Drake and Payworks, which only publish pictures.
 
-   `logo` points at a normalised vendor mark where the client already has one —
-   see scripts/build-software-logos.js. Where it is absent the tile falls back
-   to the name set as a wordmark, which is why every entry carries a `name`
-   whether or not it has artwork.
+   Look at every new file before adding it. Searches return the wrong company:
+   "Sage" finds the maths program, "ADP" a Paris airport.
 
-   ⚠️ These are third-party trademarks. They are reproduced here because the
-   client already publishes them on adasglobus.com, but each vendor has its own
-   brand-usage terms and a partner logo is not a licence to imply partnership.
-   Worth confirming before launch.
+   Five products have no logo of their own. They show their maker's symbol with
+   the product's name beside it (`symbol`), never the maker's full logo, which
+   would name the wrong thing.
+
+   Width and height are the size on screen. They're worked out from the area of
+   the logo, so a long name and a round badge carry the same weight.
    --------------------------------------------------------------------------- */
 
-export type SoftwareTool = { name: string; logo?: string };
-
-/*
-  Trimmed on the 24 August brief: "reduce the long list of platforms to the ones
-  we genuinely support."
-
-  Removed — Microsoft Dynamics, Workiva, TeamMate, Expensify and Power BI. All
-  five are large-enterprise tools that a small-to-mid U.S. CPA practice is
-  unlikely to be running, and listing a platform nobody on the bench has touched
-  is the fastest way to lose a scoping call. ⚠️ CLIENT TO CONFIRM: if any of the
-  five is genuinely supported, say so and it goes straight back — the logos are
-  already built and sitting in public/assets/software/.
-
-  Six entries are deliberately logo-less and render as typeset names. Two rules
-  produced that list, and both are worth keeping:
-
-    1. Never show a parent company's mark for a product. Lacerte is Intuit,
-       CCH Axcess is Wolters Kluwer, UltraTax CS is Thomson Reuters — and a
-       logo-by-domain lookup returns the parent every time. Putting the Wolters
-       Kluwer roundel under the label "CCH Axcess" implies a relationship with
-       the wrong entity.
-
-    2. Never show a mark you have not identified by eye. The lookup returned a
-       dark tile with a swan on it for netsuite.com, from two separate domains.
-       Whatever that is, it is not NetSuite. (An earlier pass on this same
-       script caught Aeroports de Paris for "ADP", the Buffalo Bills for
-       "Bill.com" and a PostGIS elephant for "NetSuite" — automated logo search
-       is wrong often enough that visual verification is not optional.)
-
-  SafeSend and Suralink are a softer case: both returned a plausible brand-
-  coloured icon from their own domain, but neither carries the product name and
-  both are dark tiles in a row of wordmarks. Unrecognisable and visually broken
-  is worse than typeset, so they render as names too.
-*/
-export const softwareStack: Record<string, SoftwareTool[]> = {
-  "Accounting": [
-    { name: "QuickBooks Online & Desktop", logo: "/assets/software/quickbooks.webp" },
-    { name: "Xero", logo: "/assets/software/xero.webp" },
-    { name: "Sage Intacct", logo: "/assets/software/sage.webp" },
-    { name: "NetSuite" },
-  ],
-  "Tax": [
-    { name: "UltraTax CS" },
-    { name: "Drake Tax", logo: "/assets/software/drake-tax.webp" },
-    { name: "ProSeries", logo: "/assets/software/proseries.webp" },
-    { name: "ProConnect", logo: "/assets/software/proconnect.webp" },
-    { name: "CCH Axcess" },
-    { name: "Lacerte" },
-    { name: "Taxprep" },
-    { name: "ProFile" },
-  ],
-  "Workpapers": [
-    { name: "CaseWare", logo: "/assets/software/caseware.webp" },
-    { name: "SafeSend" },
-    { name: "Suralink" },
-  ],
-  "Payroll and payables": [
-    { name: "Gusto", logo: "/assets/software/gusto.webp" },
-    { name: "ADP", logo: "/assets/software/adp.webp" },
-    { name: "Paychex", logo: "/assets/software/paychex.webp" },
-    { name: "Bill.com", logo: "/assets/software/bill-com.webp" },
-    { name: "Dext", logo: "/assets/software/dext.webp" },
-  ],
+export type SoftwareTool = {
+  name: string;
+  logo: string;
+  width: number;
+  height: number;
+  /** The picture is only the maker's symbol. Write the name next to it. */
+  symbol?: boolean;
 };
 
-/** Flat list, for the marquee. */
-export const softwareFlat: SoftwareTool[] = Object.values(softwareStack).flat();
+const tool = (name: string, file: string, width: number, height: number): SoftwareTool => ({
+  name,
+  logo: `/assets/software/${file}`,
+  width,
+  height,
+});
+const thomsonReuters = (name: string): SoftwareTool => ({
+  ...tool(name, "thomson-reuters.svg", 30, 30),
+  symbol: true,
+});
+const woltersKluwer = (name: string): SoftwareTool => ({
+  ...tool(name, "wolters-kluwer.svg", 29, 30),
+  symbol: true,
+});
 
-/** Country-specific software stacks so U.S. and Canadian firms see their own tools first. */
-export function getSoftwareStack(region?: RegionCode | null): Record<string, SoftwareTool[]> {
-  if (region === "us") {
-    return {
-      "Accounting": softwareStack["Accounting"],
-      "Tax": [
-        { name: "UltraTax CS" },
-        { name: "Drake Tax", logo: "/assets/software/drake-tax.webp" },
-        { name: "ProSeries", logo: "/assets/software/proseries.webp" },
-        { name: "ProConnect", logo: "/assets/software/proconnect.webp" },
-        { name: "CCH Axcess" },
-        { name: "Lacerte" },
-      ],
-      "Workpapers": softwareStack["Workpapers"],
-      "Payroll and payables": softwareStack["Payroll and payables"],
-    };
-  }
+const quickBooks = tool("QuickBooks Online & Desktop", "quickbooks.svg", 144, 23);
+const xero = tool("Xero", "xero.svg", 104, 28);
+const netSuite = tool("Oracle NetSuite", "netsuite.svg", 95, 35);
+const drake = tool("Drake Software", "drake-tax.webp", 162, 20);
+const proSeries = tool("Intuit ProSeries Tax", "proseries.svg", 205, 15);
+const proConnect = tool("Intuit ProConnect Tax", "proconnect.svg", 212, 14);
+const lacerte = tool("Intuit Lacerte Tax", "lacerte.svg", 200, 16);
+const proFile = tool("Intuit ProFile Tax", "profile.svg", 197, 17);
+const caseWare = tool("Caseware", "caseware.svg", 182, 18);
+const safeSend = tool("SafeSend", "safesend.svg", 143, 23);
+const suralink = tool("Suralink", "suralink.svg", 127, 26);
+const gusto = tool("Gusto", "gusto.svg", 93, 35);
+const paychex = tool("Paychex", "paychex.svg", 143, 23);
+const bill = tool("BILL", "bill-com.svg", 57, 37);
+const dext = tool("Dext", "dext.svg", 61, 38);
+const wagepoint = tool("Wagepoint", "wagepoint.svg", 140, 24);
+const payworks = tool("Payworks", "payworks.webp", 132, 39);
+const plooto = tool("Plooto", "plooto.svg", 111, 28);
+const sage = (name: string) => tool(name, "sage.svg", 68, 38);
+const adp = (name: string) => tool(name, "adp.svg", 84, 38);
+
+/** The two rows of the strip. Each country sees the software its firms use. */
+export function getSoftware(region?: RegionCode | null): SoftwareTool[][] {
   if (region === "ca") {
-    return {
-      "Accounting": [
-        { name: "QuickBooks Online & Desktop", logo: "/assets/software/quickbooks.webp" },
-        { name: "Xero", logo: "/assets/software/xero.webp" },
-        { name: "Sage", logo: "/assets/software/sage.webp" },
-        { name: "NetSuite" },
-      ],
-      "Tax": [
-        { name: "Taxprep" },
-        { name: "Cantax" },
-        { name: "ProFile" },
-        { name: "DT Max" },
-      ],
-      "Workpapers": [
-        { name: "CaseWare", logo: "/assets/software/caseware.webp" },
-        { name: "Suralink" },
-      ],
-      "Payroll and payables": [
-        { name: "Wagepoint" },
-        { name: "ADP Canada", logo: "/assets/software/adp.webp" },
-        { name: "Payworks" },
-        { name: "Plooto" },
-        { name: "Dext", logo: "/assets/software/dext.webp" },
-      ],
-    };
+    return [
+      [quickBooks, woltersKluwer("Taxprep"), wagepoint, sage("Sage"), proFile, caseWare, payworks, dext],
+      [xero, thomsonReuters("DT Max"), plooto, netSuite, woltersKluwer("Cantax"), adp("ADP Canada"), suralink],
+    ];
   }
-  return softwareStack;
+  const rows = [
+    [quickBooks, thomsonReuters("UltraTax CS"), gusto, proSeries, netSuite, caseWare, paychex, safeSend, dext],
+    [xero, drake, sage("Sage Intacct"), woltersKluwer("CCH Axcess"), adp("ADP"), lacerte, suralink, bill, proConnect],
+  ];
+  if (region === "us") return rows;
+  return [
+    [...rows[0], woltersKluwer("Taxprep")],
+    [...rows[1], proFile],
+  ];
 }
 
 /**

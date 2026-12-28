@@ -4,11 +4,10 @@ import { notFound } from "next/navigation";
 import FaqAccordion from "@/components/FaqAccordion";
 import JsonLd from "@/components/JsonLd";
 import PageBanner from "@/components/PageBanner";
-import Paper from "@/components/Paper";
 import SectionHeading from "@/components/SectionHeading";
 import CTA from "@/components/sections/CTA";
 import { getIndustries, getIndustry } from "@/lib/industries-data";
-import { paperFor } from "@/lib/papers";
+import { photoFor } from "@/lib/photos";
 import {
   localizePath,
   regionAlternates,
@@ -47,7 +46,6 @@ export default function IndustryDetailPageView({
   if (!industry) notFound();
 
   const others = getIndustries(region).filter((i) => i.slug !== industry.slug);
-  const paper = paperFor(slug, region);
   const url = `${site.url}${localizePath(`/industries/${industry.slug}`, region)}`;
 
   return (
@@ -59,7 +57,7 @@ export default function IndustryDetailPageView({
         lead={industry.summary}
         breadcrumbs={[{ name: "Industries", href: "/industries" }, { name: industry.name }]}
         region={region}
-        aside={paper && <Paper sheet={paper} />}
+        photo={photoFor(slug)}
       />
 
       <section className="section bg-white">

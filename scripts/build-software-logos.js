@@ -1,4 +1,9 @@
 /**
+ * NOT USED ANY MORE, and don't run it: it would add small, soft copies beside
+ * the sharp logos that replaced its output on 28 December 2026. The logos are
+ * now listed in lib/content.ts (getSoftware). Kept for its notes on which logo
+ * searches return the wrong company.
+ *
  * Normalises the vendor logos into a single consistent set.
  *
  *   node scripts/build-software-logos.js

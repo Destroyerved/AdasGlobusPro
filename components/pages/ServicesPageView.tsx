@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import PageBanner from "@/components/PageBanner";
-import Paper from "@/components/Paper";
 import SectionHeading from "@/components/SectionHeading";
 import CTA from "@/components/sections/CTA";
 import ServicesGrid from "@/components/sections/ServicesGrid";
 import Workflow from "@/components/sections/Workflow";
-import { paperFor } from "@/lib/papers";
+import { photoFor } from "@/lib/photos";
 import { localizePath, regionAlternates, schemaAreaServed, type RegionCode } from "@/lib/regions";
 import { getServices, getServicesIntro } from "@/lib/services-data";
 import { site } from "@/lib/site";
@@ -36,7 +35,6 @@ export function getServicesMetadata(region?: RegionCode | null): Metadata {
 export default function ServicesPageView({ region }: { region?: RegionCode | null }) {
   const intro = getServicesIntro(region);
   const list = getServices(region);
-  const paper = paperFor("dynamic-solutions-suite", region);
 
   return (
     <>
@@ -46,7 +44,7 @@ export default function ServicesPageView({ region }: { region?: RegionCode | nul
         lead={intro.body}
         breadcrumbs={[{ name: "Services" }]}
         region={region}
-        aside={paper && <Paper sheet={paper} />}
+        photo={photoFor("services")}
       />
 
       <ServicesGrid region={region} />

@@ -1,46 +1,42 @@
 import Image from "next/image";
+import Marquee from "@/components/Marquee";
 import SectionHeading from "@/components/SectionHeading";
-import { getSoftwareStack, technologyTeaser } from "@/lib/content";
+import { getSoftware, technologyTeaser } from "@/lib/content";
 import type { RegionCode } from "@/lib/regions";
 
 export default function Software({ region }: { region?: RegionCode | null }) {
   return (
-    <section className="section bg-white">
+    <section className="section overflow-hidden bg-white">
       <div className="container">
         <SectionHeading
           title={technologyTeaser.title}
           strong={technologyTeaser.strong}
           lead={technologyTeaser.body}
         />
+      </div>
 
-        <dl className="mt-12 divide-y divide-border border-y border-border">
-          {Object.entries(getSoftwareStack(region)).map(([category, tools]) => (
-            <div key={category} className="grid gap-x-10 gap-y-5 py-7 md:grid-cols-[13rem_1fr] md:items-center">
-              <dt className="text-[16px] text-ink-muted">{category}</dt>
-              <dd>
-                <ul className="flex flex-wrap items-center gap-x-9 gap-y-5">
-                  {tools.map((tool) => (
-                    <li key={tool.name} className="flex h-9 items-center">
-                      {tool.logo ? (
-                        <Image
-                          src={tool.logo}
-                          alt={tool.name}
-                          width={220}
-                          height={80}
-                          className="h-8 w-auto max-w-[7.5rem] object-contain"
-                        />
-                      ) : (
-                        <span className="whitespace-nowrap font-display text-[1.05rem] font-bold text-navy-deep">
-                          {tool.name}
-                        </span>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </dd>
-            </div>
-          ))}
-        </dl>
+      <div className="mx-auto mt-12 max-w-[1760px] space-y-9 sm:mt-14 sm:space-y-12">
+        {getSoftware(region).map((row, i) => (
+          <Marquee key={i} reverse={i === 1} seconds={row.length * 6}>
+            {row.map((tool) => (
+              <li key={tool.name} className="mx-6 flex h-10 shrink-0 items-center gap-2.5 sm:mx-9">
+                <Image
+                  src={tool.logo}
+                  alt={tool.symbol ? "" : tool.name}
+                  width={tool.width}
+                  height={tool.height}
+                  unoptimized
+                  className="max-w-none [@media(max-width:639px)]:[zoom:0.86]"
+                />
+                {tool.symbol && (
+                  <span className="whitespace-nowrap font-display text-[1.3rem] font-semibold tracking-[-0.02em] text-navy-deep [@media(max-width:639px)]:text-[1.15rem]">
+                    {tool.name}
+                  </span>
+                )}
+              </li>
+            ))}
+          </Marquee>
+        ))}
       </div>
     </section>
   );

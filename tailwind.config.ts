@@ -143,11 +143,7 @@ export default {
         },
         marquee: {
           "0%": { transform: "translateX(0)" },
-          "100%": { transform: "translateX(-50%)" },
-        },
-        "marquee-reverse": {
-          "0%": { transform: "translateX(-50%)" },
-          "100%": { transform: "translateX(0)" },
+          "100%": { transform: "translateX(-100%)" },
         },
         /*
           Drift replaces the orbit rotation the old globe justified. The 2026
@@ -177,7 +173,6 @@ export default {
       animation: {
         "fade-in-up": "fade-in-up 0.6s ease-out forwards",
         marquee: "marquee 38s linear infinite",
-        "marquee-reverse": "marquee-reverse 44s linear infinite",
         drift: "drift 24s linear infinite",
         "drift-slow": "drift 44s linear infinite",
         breathe: "breathe 9s ease-in-out infinite",

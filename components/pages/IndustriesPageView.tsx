@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import PageBanner from "@/components/PageBanner";
-import Paper from "@/components/Paper";
 import CTA from "@/components/sections/CTA";
 import IndustriesGrid from "@/components/sections/IndustriesGrid";
 import { getIndustries, industriesIntro } from "@/lib/industries-data";
-import { paperFor } from "@/lib/papers";
+import { cityPhoto } from "@/lib/photos";
 import { localizePath, regionAlternates, type RegionCode } from "@/lib/regions";
 import { site } from "@/lib/site";
 
@@ -20,7 +19,6 @@ export function getIndustriesMetadata(region?: RegionCode | null): Metadata {
 
 export default function IndustriesPageView({ region }: { region?: RegionCode | null }) {
   const list = getIndustries(region);
-  const paper = paperFor("qsr-restaurants-food-chains", region);
 
   return (
     <>
@@ -30,7 +28,7 @@ export default function IndustriesPageView({ region }: { region?: RegionCode | n
         lead={industriesIntro}
         breadcrumbs={[{ name: "Industries" }]}
         region={region}
-        aside={paper && <Paper sheet={paper} />}
+        photo={cityPhoto(region)}
       />
 
       <IndustriesGrid region={region} />
