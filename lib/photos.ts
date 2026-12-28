@@ -1,7 +1,8 @@
 import type { RegionCode } from "@/lib/regions";
 
 /**
- * The photographs at the top of the service and industry pages.
+ * The photographs at the top of the service and industry pages, and two on
+ * the homepage.
  *
  * All of them are real photographs from free libraries; PHOTO-CREDITS.md
  * says who took each one and where it came from. None shows the firm's own
@@ -35,6 +36,12 @@ const PHOTOS: Record<string, Photo> = {
   hospitality: photo("hospitality", "A made-up hotel room with a lamp on the bedside table", "40% 60%"),
   "qsr-restaurants-food-chains": photo("qsr-restaurants-food-chains", "A cook chopping vegetables in a restaurant kitchen", "62% 40%"),
   "e-commerce": photo("e-commerce", "Someone packing an order into a cardboard box", "50% 40%"),
+};
+
+/** The homepage's own photos, so it doesn't repeat one from another page. */
+export const homePhotos = {
+  roles: photo("home-roles", "Someone typing on a laptop, with charts and a calculator on the desk", "45% 60%"),
+  security: photo("home-security", "A woman with a laptop outside a locked server room", "68% 50%"),
 };
 
 /** The photo for a service or industry page, by its slug. */

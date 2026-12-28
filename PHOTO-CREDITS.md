@@ -22,6 +22,8 @@ Collected 28 December 2026, then cropped to 3:2 and cooled very slightly.
 | `hospitality` | Shopify Partners, 2017 | [Burst: hotel-room-bed](https://www.shopify.com/stock-photos/photos/hotel-room-bed) | Burst |
 | `qsr-restaurants-food-chains` | Toa Heftiba, 2017 | [Commons: Michael](https://commons.wikimedia.org/wiki/File:Michael_(Unsplash).jpg) | CC0 |
 | `e-commerce` | Samantha Hurley | [Burst: young-man-preparing-a-package-for-fulfillment](https://www.shopify.com/stock-photos/photos/young-man-preparing-a-package-for-fulfillment) | Burst |
+| `home-roles` | Shopify Partners | [Burst: office-staff-typing-on-laptop](https://www.shopify.com/stock-photos/photos/office-staff-typing-on-laptop) | Burst |
+| `home-security` | not named, "women in tech" | [Nappy](https://images.nappy.co/photo/dLPSy--CI7dK09oRo0179.jpg) | CC0 |
 
 The people in these pictures don't work for ADAS Globus Pro. Never caption them
 as the team or as clients. Photos of the real office would be better still.
