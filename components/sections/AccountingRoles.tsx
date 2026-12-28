@@ -39,20 +39,16 @@ export default function AccountingRoles({
     <section id="roles" className="section scroll-mt-24 bg-white">
       <div className="container">
         {standalone && (
-          /* The photo starts where the second column of the list does. */
-          <div className="mb-10 grid gap-x-10 gap-y-8 lg:mb-12 lg:grid-cols-[17rem_1fr]">
-            <div className="flex flex-col justify-between gap-5">
-              <SectionHeading title={rolesIntro.title} strong={rolesIntro.strong} />
-              <p className="max-w-2xl text-[16.5px] leading-[1.65] text-ink-muted">{rolesIntro.lead}</p>
-            </div>
-            <div className="relative aspect-[16/9] bg-[#DDE6EA] lg:aspect-[21/8]">
+          /* The photo has no frame: the two of them stand on the line above the list. */
+          <div className="grid gap-x-10 gap-y-6 lg:grid-cols-2 lg:items-end">
+            <SectionHeading title={rolesIntro.title} strong={rolesIntro.strong} lead={rolesIntro.lead} className="lg:pb-14" />
+            <div className="photo-stand relative mx-auto aspect-[11/10] w-full max-w-[26rem] lg:-mt-10 lg:mr-0">
               <Image
                 src={homePhotos.roles.src}
                 alt={homePhotos.roles.alt}
                 fill
-                sizes="(min-width: 1536px) 940px, (min-width: 1024px) 65vw, 92vw"
+                sizes="(min-width: 460px) 416px, 92vw"
                 className="object-cover"
-                style={{ objectPosition: homePhotos.roles.focus }}
               />
             </div>
           </div>
