@@ -499,3 +499,36 @@
     opacity: 0.35;
   }
 }
+
+/*
+  A photo that fades into the page on the side next to the text: below it on a
+  phone, to its left on a wide screen. The steps make the fade start and end
+  gently, so there is no visible band.
+*/
+.photo-melt {
+  --melt: transparent, rgb(0 0 0 / 0.04) 8%, rgb(0 0 0 / 0.16) 16%, rgb(0 0 0 / 0.5) 30%, rgb(0 0 0 / 0.84) 44%,
+    rgb(0 0 0 / 0.96) 52%, #000 60%;
+  -webkit-mask-image: linear-gradient(to top, var(--melt));
+  mask-image: linear-gradient(to top, var(--melt));
+}
+@media (min-width: 1024px) {
+  .photo-melt {
+    -webkit-mask-image: linear-gradient(to right, var(--melt));
+    mask-image: linear-gradient(to right, var(--melt));
+  }
+}
+/* It also comes in softly as it's scrolled into view, where browsers can do that. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .photo-melt {
+      animation: photo-melt-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+  }
+}
+@keyframes photo-melt-in {
+  from {
+    opacity: 0;
+  }
+}
