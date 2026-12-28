@@ -479,10 +479,21 @@ export const features = {
   regionSwitcher: "tabs" as "dropdown" | "tabs" | false,
 } as const;
 
+/** The left side of a full-width menu, beside its list of pages. */
+export type NavPanel = {
+  title: string;
+  text: string;
+  all: { label: string; href: string };
+};
+
 export type NavItem = {
   name: string;
   href: string;
+  /** The pages in this item's menu. `panel` goes with it. */
   dropdown?: RegionLink[];
+  panel?: NavPanel;
+  /** Pages the wide menu also lists. The phone menu has them at the top level. */
+  extra?: RegionLink[];
   /**
    * Set on the services item. The header swaps `dropdown` for the selected
    * country's list from lib/regions.ts; `dropdown` itself is the U.S. list,
@@ -504,6 +515,11 @@ export const navItems: NavItem[] = [
         blurb: "Secure remote desktop, restricted access, 24/7 monitoring",
       },
     ],
+    panel: {
+      title: "About the firm",
+      text: "Started in 2020 by three practicing Chartered Accountants.",
+      all: { label: "Contact and offices", href: "/contact" },
+    },
   },
   {
     name: "Services",
@@ -511,17 +527,62 @@ export const navItems: NavItem[] = [
     /* Per country since 17 October. The lists live in lib/regions.ts. */
     dropdown: getRegion(defaultRegion).services,
     regional: true,
+    extra: [
+      {
+        name: "Accounting roles",
+        href: "/accounting-roles",
+        blurb: "From bookkeepers to controllers, part-time or full-time",
+      },
+    ],
+    panel: {
+      /* The header shows the country's own title here: "Services for U.S. firms". */
+      title: "Services",
+      text: "Done by our own staff, in your software, and checked three times.",
+      all: { label: "All services", href: "/services" },
+    },
   },
   /*
-    Industries left the top nav on the 24 August brief — the client's outreach
-    and LinkedIn job posts are role-shaped, so "Accounting Roles" is the heading
-    a visitor arrives expecting.
-
-    The industry pages themselves are untouched and still reachable, from the
-    footer and from /industries. They carry real search intent ("outsourced
-    accounting for restaurants") that would be thrown away by deleting them, and
-    the client asked to reduce the emphasis rather than remove the content.
+    Industries left the top nav on the 24 August brief and came back on
+    28 December 2026, when the client asked for this menu. The names and
+    addresses are written out because lib/industries-data.ts holds every
+    industry page's text, and the header would send all of it to the browser.
   */
+  {
+    name: "Industries",
+    href: "/industries",
+    dropdown: [
+      {
+        name: "Manufacturing",
+        href: "/industries/manufacturing",
+        blurb: "Cost accounting, inventory valuation and reporting by plant",
+      },
+      {
+        name: "Technology and SaaS",
+        href: "/industries/it-software-tech-services",
+        blurb: "Revenue recognition, stock compensation and consolidation",
+      },
+      {
+        name: "Hospitality",
+        href: "/industries/hospitality",
+        blurb: "Night audit, results by department and tipped payroll",
+      },
+      {
+        name: "Restaurants and QSR",
+        href: "/industries/qsr-restaurants-food-chains",
+        blurb: "Results by location, weekly prime cost and franchise reporting",
+      },
+      {
+        name: "E-commerce and D2C",
+        href: "/industries/e-commerce",
+        blurb: "Payouts by channel, landed cost and sales tax",
+      },
+    ],
+    panel: {
+      title: "Industries we know well",
+      text: "Our accountants know the rules, the software and the reports people ask for.",
+      all: { label: "All industries", href: "/industries" },
+    },
+  },
   { name: "Roles", href: "/accounting-roles" },
   { name: "FAQs", href: "/faqs" },
   ...(features.insights ? [{ name: "Articles", href: "/blog" }] : []),
