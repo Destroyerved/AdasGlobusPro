@@ -298,6 +298,27 @@ on `/ca`, and turns out to be the view from an office window. It is wrapped arou
 - **The header's height** is repeated in `story.css` as `--st-header`. Change both together.
 - Without JavaScript the steps read as plain text, and with reduced motion each step is a still picture.
 
+### Homepage Earth clock
+
+"Your workday ends. Your progress does not." stands over a curved Earth with a pin on the visitor's
+city and one on Ahmedabad. The sun on the horizon is a handle: drag it, and the night moves over one
+office and off the other while the work crosses over and comes back.
+
+| To change | Edit |
+|---|---|
+| The cities and their time zones, and why Winnipeg, Edmonton and Vancouver have a fixed one | [`lib/cities.ts`](lib/cities.ts) |
+| The line under the Earth for each part of the day | `coverage.moments` in [`lib/content.ts`](lib/content.ts) |
+| The map's colors, and when the work leaves and comes back | [`lib/earth.ts`](lib/earth.ts) |
+| The coastlines, drawn by hand for this. India as the Survey of India draws it | [`lib/world-map.ts`](lib/world-map.ts) |
+| The size of the Earth, the pins and the sun | `.earth` in [`app/globals.css`](app/globals.css) |
+| Dragging, the keyboard and the buttons | [`EarthClock.tsx`](components/sections/EarthClock.tsx) |
+
+- `/us` lights up the United States and India, `/ca` Canada and India, and `/` all three.
+- The daylight is the real one for the date. The hours when work is passed on and returned are only an
+  illustration: a 9 to 5 day in the visitor's city.
+- The map loads when the section comes near the screen, and nothing is drawn while it stands still,
+  apart from the time moving on.
+
 ---
 
 ## Things a reviewer should know
@@ -340,9 +361,9 @@ Sixteen images were imported from adasglobus.com and converted to WebP
 the only photography on the old site that could not be replaced.
 
 The service and industry pages open with real library photographs, listed in
-`lib/photos.ts`. [`PHOTO-CREDITS.md`](PHOTO-CREDITS.md) says who took each one,
-where it came from and under which licence, and does the same for the software
-logos. The older pictures in `public/assets/services/` and `industries/` were
+`lib/photos.ts` with two for the homepage. [`PHOTO-CREDITS.md`](PHOTO-CREDITS.md)
+says who took each one, where it came from and under which licence, and does the
+same for the software logos. The older pictures in `public/assets/services/` and `industries/` were
 generated and are no longer shown.
 
 [`docs/IMAGE-BRIEF.md`](docs/IMAGE-BRIEF.md) lists which photos of the firm's own
