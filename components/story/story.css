@@ -1,0 +1,409 @@
+/* ==========================================================================
+   Homepage story: the hero's skyline and the scroll story under it.
+
+   Everything is kept inside .story, so its short class names cannot reach the
+   rest of the site. Tailwind is not used for the drawings because their sizes
+   are counted in drawing units (--u) that motion.ts sets.
+
+   .is-live is set before the first paint by the small script in HomeStory.tsx.
+   Without it (no script) the hero shows as usual and the story reads as plain
+   text under it. .is-set means motion.ts has put every layer in its place.
+   ========================================================================== */
+.story .tor {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  perspective: 1000px;
+  perspective-origin: 50% 45%;
+  /* Soft side edges, so the scene never shows a hard cut as it turns */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+.story .tor-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.story .tor-scene { position: relative; width: 100%; aspect-ratio: 720 / 440; transform-style: preserve-3d; will-change: transform; }
+.story .tor-layer { position: absolute; inset: 0; transform: translate3d(0, 0, var(--z, 0px)) scale(var(--s, 1)); backface-visibility: hidden; }
+.story .tor-layer > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+/* Sky: a teal haze, a dusk tint, a sunset glow and the sun, which sets behind the city */
+.story .tor-haze, .story .tor-dusk, .story .tor-ember { position: absolute; inset: 0; }
+.story .tor-haze { background: radial-gradient(ellipse 58% 52% at 52% 70%, rgba(0, 163, 163, .1), rgba(0, 163, 163, 0)); }
+.story .tor-dusk { background: radial-gradient(ellipse 62% 58% at 50% 72%, rgba(30, 70, 140, .26), rgba(30, 70, 140, 0)); opacity: 0; }
+.story .tor-ember { background: radial-gradient(ellipse 34% 26% at 37% 76%, rgba(255, 190, 150, .4), rgba(255, 190, 150, 0)); opacity: 0; }
+.story .tor-sunclip { position: absolute; left: 0; right: 0; top: -20%; height: 94%; overflow: hidden; }
+.story .tor-sun { position: absolute; left: 26.9%; top: 40%; width: 19%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 42% 40%, #F6FCFC, #CBE7EA); }
+
+.story .tor-far path { fill: #E2E9F2; }
+
+/* Night: navy copies of the buildings fade in over them, then the windows light up. motion.ts fades these. */
+.story .tor-night, .story .tor-lit { opacity: 0; }
+.story .tor-night > svg { opacity: .55; }
+.story .tor-night--mid > svg { opacity: .42; }
+.story .tor-night--far > svg { opacity: 1; }
+.story .tor-night--far path { fill: #24507F; stroke: #24507F; stroke-width: 1.5; }
+.story .tor-glow { position: absolute; width: 20%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(70, 215, 215, .5), rgba(70, 215, 215, 0)); opacity: 0; }
+.story .tor-beacon { position: absolute; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: #FF5A5F; box-shadow: 0 0 6px 2px rgba(255, 90, 95, .5); opacity: .3; }
+
+/* Lake: ripples drift and a sailboat crosses slowly */
+.story .tor-ripples { position: absolute; left: 0; right: 0; bottom: 0; overflow: hidden; -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent); }
+.story .tor-ripples-track { width: 200%; height: 100%; }
+.story .tor-ripples-track svg { display: block; width: 100%; height: 100%; }
+.story .tor-ripples line { stroke: #C3D3E4; stroke-width: 1; stroke-linecap: round; }
+.story .tor-boat { position: absolute; left: 0; width: 100%; }
+.story .tor-boat svg { position: absolute; left: -4%; bottom: 0; width: 2.6%; transform: translateY(78%); }
+
+/* The scene rises back to front, once, when the story is set */
+.story.is-set .tor-layer { animation: tor-rise 1.6s var(--st-ease) var(--d, 0s) backwards; }
+.story.is-set .tor-fade { animation: tor-rise 1.6s var(--st-ease) var(--d, 0s) backwards, tor-show 1.2s ease var(--d, 0s) backwards; }
+@keyframes tor-rise { from { transform: translate3d(0, 28px, var(--z, 0px)) scale(var(--s, 1)); } }
+@keyframes tor-show { from { opacity: 0; } }
+.story.is-set .tor-beacon { animation: tor-blink 2.4s ease-in-out infinite; }
+.story.is-set .tor-ripples-track { animation: tor-drift 48s linear infinite; }
+.story.is-set .tor-boat { animation: tor-sail 64s linear -22s infinite; }
+@keyframes tor-blink { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
+@keyframes tor-drift { to { transform: translate3d(-50%, 0, 0); } }
+@keyframes tor-sail { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(108%, 0, 0); } }
+
+/* Only the endless ones stop off screen. A held entrance would leave the city invisible. */
+.story .tor.is-paused :is(.tor-beacon, .tor-ripples-track, .tor-boat) { animation-play-state: paused; }
+
+/* The words, in the site's own type. Without the script they are plain headings and paragraphs. */
+.story .step h2 { font-weight: 300; letter-spacing: -.028em; color: inherit; }
+.story .step h2 strong { font-weight: 700; }
+.story .step-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 4px; }
+/* As wide as the site's .container, without its padding, because the steps are placed from its edges */
+.story .story-wrap { width: min(100% - 2.5rem, 1256px); margin-inline: auto; }
+@media (min-width: 1024px) { .story .story-wrap { width: min(100% - 4rem, 1256px); } }
+.story .story-end { position: absolute; bottom: 0; left: 0; }
+.story .story-hero { display: grid; align-items: center; }
+@media (min-width: 901px) { .story .story-hero { grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr); gap: 48px; } }
+
+.story {
+  /* --stage-h is always in view. A phone's address bar slides away and uncovers a little more, up to --stage-full. */
+  --stage-min: 460px;
+  --st-header: 81px; /* the sticky header with its bottom line: h-20, then h-24 from md. Keep in step with Header.tsx */
+  --stage-h: max(var(--stage-min), 100svh - var(--st-header));
+  --stage-full: max(var(--stage-h), 100lvh - var(--st-header));
+  --bar-h: 92px;
+  --st-bg: #FBFCFB;
+  --st-ink: hsl(var(--navy-deep));
+  --st-ink-2: hsl(var(--ink-muted));
+  --st-primary: hsl(var(--teal));
+  --st-primary-ink: hsl(var(--teal-deep));
+  --st-cyan: hsl(var(--accent-light));
+  --st-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  border-bottom: 1px solid hsl(var(--border) / .7);
+  background: var(--st-bg);
+}
+@media (min-width: 768px) { .story { --st-header: 97px; } }
+
+/* --------------------------------------------------------------------------
+   Without the script
+   -------------------------------------------------------------------------- */
+.story:not(.is-live) :is(.story-art, .story-bar, .story-slot) { display: none; }
+.story:not(.is-live) .story-steps { display: grid; gap: 56px; padding-block: 72px; }
+.story:not(.is-live) .step { display: grid; gap: 12px; max-width: 640px; }
+
+/* --------------------------------------------------------------------------
+   Stage: pinned under the header while the story scrolls
+   -------------------------------------------------------------------------- */
+.story.is-live .story-track { height: calc(var(--screens, 10) * 100svh + var(--stage-full)); }
+.story.is-live .story-stage {
+  position: sticky;
+  top: var(--st-header);
+  height: var(--stage-full);
+  overflow: hidden;
+  background: var(--st-bg);
+}
+.story .story-art, .story .room, .story .room-in { position: absolute; inset: 0; }
+.story .room, .story .room-in { transform-origin: 0 0; will-change: transform; }
+.story .story-art { isolation: isolate; }
+/* Left out of the layout while motion.ts measures the page, so all of it is worked out once, not at every step */
+.story.is-live:not(.is-set) .story-art { display: none; }
+/* The clocks have no time to show yet either */
+.story.is-live:not(.is-set) .story-bar { visibility: hidden; }
+/* On a slow connection a phone can reach the stage first. After a moment it shows the first step's words. */
+@media (max-width: 900px) { .story.is-live:not(.is-set) .step:first-child { animation: story-late .4s 2s both; } }
+@keyframes story-late { from { opacity: 0; } to { opacity: 1; } }
+/* Switched on by motion.ts once the page has settled, or as soon as you scroll */
+.story.is-live .room--office > .cam > :not(.office-sky, .is-up), .story.is-live .room--centre:not(.is-up) { display: none; }
+.story .room--office { z-index: 1; }
+.story .globe, .story .pin { z-index: 3; }
+/* The wall runs far past the stage, so a shrinking room never shows its edge */
+.story .wall { position: absolute; inset: -200%; background: var(--wall); will-change: transform, opacity; }
+.story .room--centre { --wall: #F1F8F9; --floor: #DCE8EA; --skirting: #EDF4F5; visibility: hidden; }
+.story .globe { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
+
+/* Layers. Each is one finished picture that only slides, scales and fades. --u is one drawing unit, set by motion.ts. */
+.story .cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+.story .ink, .story .office-air, .story .office-sky { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); }
+.story .ink { overflow: visible; will-change: transform, opacity; }
+.story .stack { position: absolute; left: 0; top: 0; will-change: transform, opacity; }
+.story .folder { transform-origin: calc(82 * var(--u)) calc(16 * var(--u)); }
+.story [data-part="frame"] { transform-origin: 50% 48.200%; }
+.story [data-part="card"] { transform-origin: 50% 50%; }
+.story .floor { position: absolute; left: calc(-4000 * var(--u)); top: calc(678 * var(--u)); width: calc(9000 * var(--u)); height: calc(3000 * var(--u)); background: var(--floor); will-change: transform, opacity; }
+.story .floor::before { content: ""; display: block; height: calc(12 * var(--u)); background: var(--skirting); }
+.story .wall--night, .story .office-air, .story .ink--night { opacity: 0; }
+.story .is-moving :is(.sway, .blink) { animation-play-state: paused; }
+
+/* Your office by day, and the darker copies that fade in over it as the sun goes down */
+.story .room--office {
+  --wall: #FBFCFB; --floor: #E9EEEF; --skirting: #F4F7F7; --shade: rgba(15, 40, 70, .1);
+  --frame: #FFFFFF; --edge: #CBD6DC; --desk: #EAD6B8; --desk-edge: #D2B990; --leg: #B9C5CF;
+  --metal: #B4C2CE; --bezel: #1D3049; --keys: #F4F7F9; --paper: #FFFFFF; --tray: #8FA3B5;
+  --file-a: #E9CE97; --file-b: #86B8AE; --file-c: #9FB6D4;
+  --chair: #2E4A70; --chair-2: #3B5B86; --leaf: #6DB39A; --leaf-2: #8CC9B1; --pot: #DCE4E8;
+}
+.story .wall--night, .story .ink--night {
+  --wall: #0B2142; --floor: #071730; --skirting: #12305A;
+  --frame: #1A3A68; --edge: #0C2447; --desk: #51597A; --desk-edge: #3A4365; --leg: #1C3963;
+  --metal: #33527F; --bezel: #050F20; --keys: #7088AE; --paper: #B4C4DE; --tray: #48648F;
+  --file-a: #A08F68; --file-b: #4A8087; --file-c: #5E7BA8;
+  --chair: #122C52; --chair-2: #193763; --leaf: #2A6467; --leaf-2: #357476; --pot: #3F5C8A;
+}
+
+/* The sky behind the window, and the skyline in front of it */
+.story .office-air { background: linear-gradient(#D3EAF3, #F6FBFB); will-change: opacity; }
+.story .office-air--night { background: linear-gradient(#0A2550, #2A5C8C); }
+.story .office-sky { overflow: hidden; transform-origin: 0 0; will-change: transform; }
+.story .office-city { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+.story.is-live :is(.tor-layer, .tor-sun, .tor-dusk, .tor-ember, .tor-glow) { will-change: transform, opacity; }
+/* The window sill hides the water, so its loops stop */
+.story .tor.is-view :is(.tor-ripples, .tor-boat) { visibility: hidden; }
+.story .tor.is-view :is(.tor-ripples-track, .tor-boat) { animation: none; }
+/* The hero's soft side edges are strips of wall over the skyline here, not a mask: they can fade out with no redrawing */
+.story.is-live .tor { -webkit-mask-image: none; mask-image: none; }
+.story .city-edge { position: absolute; inset: -4% -6%; background: linear-gradient(90deg, var(--wall) 5.4%, transparent 11.6%, transparent 88.4%, var(--wall) 94.6%); will-change: opacity; }
+
+/* Words drawn in the rooms */
+.story .folder-name { font-size: 8px; font-weight: 600; fill: #3A4653; }
+
+/* The screen on your desk. 1em is ten drawing units, so everything on it scales with the room. */
+.story .screen, .story .return { font-size: calc(10 * var(--u)); line-height: 1; color: #24384F; font-variant-numeric: tabular-nums; }
+.story .screen { contain: strict; overflow: hidden; background: #fff; border-radius: .3em; }
+.story .screen p, .story .return p, .story .sheet pre { margin: 0; font-family: inherit; }
+.story .screen b, .story .return b { font-weight: 650; color: #0F1B2A; }
+.story .screen-bar { display: flex; justify-content: space-between; padding: .7em 1em; height: 2.4em; background: #E4ECEF; font-size: 1em; }
+.story .job { position: absolute; left: 0; top: calc(2.4em + var(--row) * 3.3em); display: grid; grid-template-columns: 1fr auto; align-content: center; gap: .45em .4em; width: 11.8em; height: 3.3em; padding: 0 .8em 0 .9em; background: #F5F8F9; box-shadow: inset -1px -1px #DDE5E9; }
+.story .job b { font-size: 1em; }
+.story .job span, .story .job em { font-size: .88em; font-style: normal; color: #55636F; }
+.story .job { white-space: nowrap; }
+.story .job em { grid-column: 1 / -1; }
+.story .job.is-open { background: #fff; box-shadow: inset 0 -1px #DDE5E9; }
+.story .job[data-state="queued"] em { color: #0B4F8C; }
+.story .job[data-state="busy"] em { color: #00606E; font-weight: 600; }
+.story .job[data-state="ready"] em { color: #00606E; }
+.story .job[data-state="ready"] em::after { content: " \2713"; }
+.story .job[data-state="question"] em { color: #8A4B00; font-weight: 650; }
+
+/* One return. The amounts are uncovered a line at a time, and every total is ruled off like a ledger. */
+.story .sheet { --line: 1.65em; display: none; }
+.story .screen .sheet { position: absolute; left: 11.8em; top: 2.4em; right: 0; bottom: 0; padding: 0 2.3em 0 1.1em; }
+.story .sheet.is-open, .story .return .sheet { display: block; }
+.story .sheet-head { display: flex; justify-content: space-between; align-items: center; height: 3em; }
+.story .sheet-head b { font-size: 1.2em; }
+.story .sheet-head span { color: #55636F; }
+.story .sheet-body { position: relative; isolation: isolate; line-height: var(--line); }
+.story .sheet pre { white-space: pre; }
+.story .sheet-amounts, .story .sheet-ticks { position: absolute; top: 0; right: 0; }
+.story .sheet-amounts { padding-left: 1em; text-align: right; --filled: 0; clip-path: inset(0 -1em calc(100% - var(--filled) * var(--line) - .24em) 0); }
+.story .sheet-ticks { right: -1.35em; color: #00778A; opacity: 0; }
+.story .sheet:is([data-state="ready"], [data-state="question"]) .sheet-ticks { opacity: 1; }
+.story .sheet-ticks b { color: #8A4B00; }
+.story .sheet-amounts u { position: absolute; right: 0; top: calc(var(--row) * var(--line)); width: 5.4em; height: var(--line); border-top: 1px solid #24384F; }
+.story .sheet-amounts u.is-end { height: calc(var(--line) + .3em); border-bottom: 3px double #24384F; }
+.story .sheet mark { position: absolute; left: -.5em; right: -1.7em; top: calc(var(--row) * var(--line)); height: var(--line); background: #FCE3A8; opacity: 0; z-index: -1; }
+.story .sheet[data-state="question"] mark { opacity: 1; }
+
+/* The same return on the team's side, with a box for each sign-off */
+.story .return { position: absolute; left: calc(-83 * var(--u)); top: calc(-98 * var(--u)); width: calc(166 * var(--u)); padding: 0 1em; background: #fff; border-radius: .3em; box-shadow: 0 0 0 1px #D3DDE2, 0 .9em 1.6em -.6em rgba(15, 40, 60, .28); will-change: transform, opacity; }
+.story .return .sheet { --line: 1.49em; font-size: .97em; letter-spacing: -.01em; }
+.story .return .sheet-ticks { display: none; }
+.story .return .sheet mark { right: -.5em; }
+.story .signoff { display: grid; grid-template-columns: repeat(3, 1fr); margin: .7em -1em 0 !important; border-top: 1px solid #D3DDE2; }
+.story .signoff span { display: grid; justify-items: center; gap: .3em; padding: .6em 0 .7em; font-size: .86em; color: #55636F; }
+.story .signoff span + span { box-shadow: inset 1px 0 #D3DDE2; }
+.story .signoff svg { width: 1.9em; height: 1.5em; fill: none; stroke: var(--st-primary); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; will-change: transform; }
+.story .ask { position: absolute; left: calc(100% - .1em); top: 4.15em; padding: .65em .9em; background: #F2B544; color: #3E2700; font-size: 1.2em; font-weight: 650; line-height: 1.25; white-space: nowrap; border-radius: .2em; transform-origin: 0 40%; will-change: transform; }
+.story .ask::before { content: ""; position: absolute; right: 100%; top: .9em; border: .5em solid transparent; border-right-color: #F2B544; border-left: 0; }
+
+/* The phone version: larger type, and the screen shows the return or the list of clients, not both.
+   motion.ts decides when (.is-small) and works out the pointer's place from the same sizes (PAGE). */
+.story .monitor { transform: translate(560px, 520px) scale(var(--grown, 1)) translate(-560px, -520px); transform-origin: 0 0; }
+.story.is-small .screen { font-size: calc(18 * var(--u)); }
+.story.is-small .screen-bar { height: 2.1em; padding: .55em .9em; }
+.story.is-small .job { top: calc(2.1em + var(--row) * 1.74em); grid-template-columns: 1fr auto; width: 100%; height: 1.74em; padding: 0 .9em; box-shadow: inset 0 -1px #DDE5E9; }
+.story.is-small .job b { font-size: 1em; }
+.story.is-small .job span { display: none; }
+.story.is-small .job em { grid-column: auto; font-size: .92em; }
+.story.is-small .screen .sheet { --line: 1.62em; left: 0; top: 2.1em; padding: 0 2em 0 .9em; }
+.story.is-small .screen .sheet-head { height: 2.1em; }
+.story.is-small .screen .sheet-head b { font-size: 1.1em; }
+.story.is-small .screen .sheet-body { height: calc(5 * var(--line)); clip-path: inset(0 -2em); }
+.story.is-small .screen.shows-return .job, .story.is-small .screen:not(.shows-return) .sheet { display: none; }
+/* The card stops at taxable income, which leaves room for type you can read */
+.story.is-small .return .sheet { --line: 1.47em; font-size: .95em; }
+.story.is-small .return .sheet-head { height: 2.74em; }
+.story.is-small .return .sheet-body { height: calc(6 * var(--line)); clip-path: inset(0 -1em); }
+.story.is-small .return .signoff { margin-top: .5em !important; }
+.story.is-side .ask { left: auto; right: calc(100% - .1em); transform-origin: 100% 40%; }
+.story.is-side .ask::before { right: auto; left: 100%; border: .5em solid transparent; border-left-color: #F2B544; border-right: 0; }
+.story .tray-tag { transform-box: fill-box; transform-origin: center; }
+.story.is-small .tray-tag { transform: scale(1.35); }
+.story.is-small .role text { font-size: 27px; }
+
+.story .tray-label { font-size: 13px; font-weight: 650; fill: #33475B; }
+.story .role text { font-size: 19px; font-weight: 500; fill: #55636F; }
+.story .role.is-on text { font-weight: 650; fill: var(--st-primary-ink); }
+
+/* Small signs of life. Each is a layer of its own that runs only while it can be seen, because even a hidden
+   animation makes the browser work on every frame. They stop for reduced motion. */
+.story .sway { animation: st-sway 4.6s ease-in-out infinite; }
+.story .sway--1 { animation-delay: -1.4s; }
+.story .sway--2 { animation-delay: -2.8s; }
+.story .blink { transform-box: fill-box; transform-origin: center; animation: st-blink 5.4s linear calc(var(--k) * -1.9s) infinite; }
+@keyframes st-blink { 0%, 96%, 100% { transform: none; } 98% { transform: scaleY(.08); } }
+@keyframes st-sway { 0%, 100% { transform: none; } 50% { transform: translateY(2.500px); } }
+.story .steam { opacity: .7; visibility: hidden; }
+.story .steam.is-on { visibility: inherit; animation: st-steam 3.2s ease-in-out infinite; }
+@keyframes st-steam { 0%, 100% { opacity: .25; transform: translateY(3px); } 50% { opacity: .85; transform: none; } }
+
+/* Places on the globe */
+.story .pin { position: absolute; left: 0; top: 0; visibility: hidden; color: #fff; white-space: nowrap; }
+.story .pin.is-on { visibility: visible; }
+.story .pin, .story .pin b { will-change: transform; }
+.story .pin i { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border: 3px solid #fff; border-radius: 50%; background: var(--st-primary); }
+.story .pin i::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid var(--st-cyan); }
+.story .pin.is-on i::after { animation: st-ping 2.2s ease-out infinite; }
+@keyframes st-ping { from { transform: scale(1); opacity: .9; } to { transform: scale(3.4); opacity: 0; } }
+.story .pin b { position: absolute; bottom: 16px; left: 0; transform: translateX(-50%); padding: 6px 12px; border-radius: 6px; background: #fff; color: var(--st-ink); font-size: 15px; font-weight: 600; line-height: 1.3; }
+.story .pin--there i { background: #F2B544; }
+.story .pin small { display: block; margin-top: 1px; font-size: .86em; font-weight: 500; color: #55636F; }
+
+/* --------------------------------------------------------------------------
+   Words
+   -------------------------------------------------------------------------- */
+.story.is-live .story-hero { position: relative; z-index: 3; }
+.story.is-live .story-steps { position: absolute; z-index: 2; inset: 0 0 auto; height: calc(var(--stage-h) - var(--bar-h)); margin-inline: auto; pointer-events: none; }
+.story.is-live .step {
+  position: absolute;
+  left: 0;
+  top: 44%;
+  display: grid;
+  gap: 22px;
+  width: min(35vw, 470px);
+  opacity: 0;
+  transform: translateY(calc(-50% + 16px));
+  transition: opacity .3s, transform .6s var(--st-ease);
+}
+.story.is-live .step.is-on { opacity: 1; transform: translateY(-50%); }
+.story.is-live .step.is-on :is(a) { pointer-events: auto; }
+.story .step h2 { font-size: clamp(2rem, 1rem + 2.35vw, 3.25rem); line-height: 1.07; }
+.story .step p { max-width: 27em; font-size: clamp(1.0625rem, .95rem + .4vw, 1.25rem); line-height: 1.55; text-wrap: pretty; color: var(--st-ink-2); }
+.story.is-live .is-dark .step { color: #fff; }
+.story.is-live .is-dark .step p { color: rgba(255, 255, 255, .8); }
+
+/* --------------------------------------------------------------------------
+   Two clocks, and whose daytime it is
+   -------------------------------------------------------------------------- */
+.story.is-live .story-bar { contain: layout paint style; position: absolute; z-index: 3; inset: calc(var(--stage-h) - var(--bar-h)) 0 auto; height: var(--bar-h); will-change: transform; color: var(--st-ink); }
+.story .story-bar.is-dark { color: #fff; }
+.story .story-bar-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(20px, 3.5vw, 52px); height: 100%; }
+.story .story-clocks { position: relative; display: grid; gap: 4px; --words: 270px; }
+.story .story-clock { display: grid; grid-template-columns: 120px 96px 1fr; align-items: baseline; width: 100%; padding-left: 0; position: relative; }
+.story .story-clock > span, .story .story-clock small { font-size: 15px; line-height: 1.5; opacity: .82; }
+.story .story-clock time { font-size: 1.1875rem; font-weight: 500; letter-spacing: -.02em; line-height: 1.5; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* The figures and the marker change all the time, so they are finished pictures that slide. Nothing is redrawn. */
+.story .reel { display: inline-block; height: 1.5em; overflow: hidden; vertical-align: top; font-weight: inherit; }
+.story .reel i { display: block; font-style: normal; will-change: transform; }
+.story .reel s { display: block; height: 1.5em; text-decoration: none; }
+.story .reel--hour { width: 2ch; text-align: right; }
+.story .reel--half { margin-left: .28em; }
+.story .story-now i { will-change: transform; }
+.story .strip { position: absolute; left: var(--words); right: 0; top: calc(50% - 4px); height: 8px; border-radius: 4px; --day: #F2B544; --dark: #8FA0B2; }
+.story .is-dark .strip { --dark: rgba(255, 255, 255, .24); }
+/* 5:00 PM to 9:00 AM Eastern, in April. Dusk is near 8 PM and dawn near 6:30 AM; the sun is up in Ahmedabad by 9 PM Eastern. */
+.story .strip--home { background: linear-gradient(90deg, var(--day) 17%, var(--dark) 23%, var(--dark) 81%, var(--day) 88%); }
+.story .strip--there { background: linear-gradient(90deg, var(--dark) 21%, var(--day) 27%); }
+.story .story-now { position: absolute; left: var(--words); right: 0; top: 0; bottom: 0; pointer-events: none; }
+.story .story-now i { position: absolute; inset: 0; }
+.story .story-now i::before { content: ""; position: absolute; left: -2px; top: 2px; bottom: 2px; width: 3px; border-radius: 2px; background: currentColor; }
+.story .story-skip { padding-block: 12px; text-decoration: underline; font-size: 15px; font-weight: 600; text-underline-offset: 4px; text-decoration-thickness: 1px; white-space: nowrap; }
+
+/* --------------------------------------------------------------------------
+   Desktop: the hero copy lies over the stage and scrolls away as normal
+   -------------------------------------------------------------------------- */
+@media (min-width: 901px) {
+  .story.is-live .story-hero { position: absolute; inset: 0 0 auto; min-height: calc(var(--stage-h) - 44px); margin-inline: auto; pointer-events: none; }
+  .story.is-live .story-hero [data-copy] { padding-block: 32px 88px; pointer-events: auto; }
+  .story .story-slot { width: 116%; max-width: 780px; margin-left: -2%; aspect-ratio: 720 / 440; }
+}
+@media (min-width: 901px) and (max-height: 760px) {
+  .story .story-hero h1 { font-size: clamp(2.4rem, 1.2rem + 2.6vw, 3.4rem); }
+}
+
+/* --------------------------------------------------------------------------
+   Phones and tablets: the hero copy comes first, then the stage with the
+   words on top and the picture underneath
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .story { --bar-h: 74px; --stage-min: 380px; }
+  .story .story-slot { display: none; }
+  .story.is-live .story-hero [data-copy] { padding-bottom: 20px; }
+  .story.is-live .step { top: 20px; right: 0; width: auto; max-width: 34rem; gap: 10px; transform: translateY(12px); }
+  .story.is-live .step.is-on { transform: none; }
+  .story .step h2 { font-size: clamp(1.75rem, 1.1rem + 2.800vw, 2.6rem); }
+  .story .step p { font-size: 1.0625rem; line-height: 1.5; }
+  .story .step .step-actions { gap: 10px 22px; }
+  .story .story-bar-inner { gap: 18px; }
+  .story .story-clocks { gap: 2px; --words: 198px; }
+  .story .story-clock { grid-template-columns: 110px 80px; }
+  .story .story-clock > span, .story .story-skip { font-size: 14px; }
+  .story .story-clock time { font-size: 1rem; }
+  .story .story-clock small, .story .story-skip span { display: none; }
+  .story .pin b { font-size: 14px; }
+}
+@media (max-width: 640px) {
+  .story .step .step-actions { gap: 10px 16px; }
+  .story .step .step-start { padding: 0 18px; font-size: 15px; }
+  .story .step .step-more { padding-block: 10px; }
+}
+/* Both links fit on one line down to 360 wide */
+@media (max-width: 389px) {
+  .story .step .step-start { padding-inline: 15px; }
+  .story .step .step-more svg { display: none; }
+}
+@media (max-width: 345px) {
+  .story .step .step-actions { gap: 10px 12px; }
+  .story .step .step-start { font-size: 14px; }
+  .story .step .step-start svg { display: none; }
+}
+/* A short phone, such as an iPhone SE: smaller words, so the picture keeps its size */
+@media (max-width: 640px) and (max-height: 620px) and (orientation: portrait) {
+  .story { --bar-h: 64px; }
+  .story.is-live .step { top: 14px; gap: 7px; }
+  .story .step h2 { font-size: 1.5rem; }
+  .story .step p { font-size: .9375rem; line-height: 1.42; }
+}
+/* A phone on its side: words on the left, picture on the right. motion.ts tests the same condition. */
+@media (max-width: 900px) and (max-height: 500px) and (orientation: landscape) {
+  .story { --bar-h: 56px; --stage-min: 0px; }
+  .story.is-live .story-bar { right: auto; width: 46vw; }
+  .story.is-live .step { top: 14px; right: auto; width: 43vw; gap: 8px; }
+  .story .step h2 { font-size: 1.375rem; }
+  .story .step p { font-size: .9375rem; line-height: 1.4; }
+  .story .step .step-actions { gap: 0 14px; }
+  .story .step .step-start { height: 42px; padding-inline: 16px; font-size: 14px; }
+  .story .step .step-more { font-size: 14px; }
+  .story .step .step-actions svg { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story.is-live .step { transform: translateY(-50%); }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 900px) {
+  .story.is-live .step { transform: none; }
+}

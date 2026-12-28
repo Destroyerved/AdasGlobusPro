@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useStoryPlaying } from "@/lib/story-playing";
+import { cn } from "@/lib/utils";
 
 type Flake = {
   x: number;
@@ -70,9 +72,14 @@ function createSnowSprite(dpr: number) {
  *
  * Pre-rendered sprite stamping keeps animation smooth at 60–120fps alongside
  * momentum scrolling while remaining pointer-events-none.
+ *
+ * It stops while the homepage story is on screen: the story is set in April.
  */
 export default function ChristmasEffect() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const storyPlaying = useStoryPlaying();
+  const held = useRef(storyPlaying);
+  held.current = storyPlaying;
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -141,7 +148,7 @@ export default function ChristmasEffect() {
 
     const tick = (now: number) => {
       rafId = requestAnimationFrame(tick);
-      if (paused) return;
+      if (paused || held.current) return;
 
       const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
       lastTime = now;
@@ -187,7 +194,10 @@ export default function ChristmasEffect() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[55]"
+      className={cn(
+        "pointer-events-none fixed inset-0 z-[55] transition-[opacity,visibility] duration-500",
+        storyPlaying && "invisible opacity-0"
+      )}
     />
   );
 }

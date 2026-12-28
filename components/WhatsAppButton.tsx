@@ -4,16 +4,19 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { site } from "@/lib/site";
 import { EASE } from "@/lib/motion";
+import { useStoryPlaying } from "@/lib/story-playing";
 
 /**
  * Floating WhatsApp action, carried over from the live site.
  *
  * Held back until the visitor has scrolled past the first screen: on landing,
  * the hero already offers two CTAs and a third floating one competes with them
- * rather than adding a route.
+ * rather than adding a route. On the homepage it also waits for the scroll
+ * story to finish, where it would sit on the clocks.
  */
 export default function WhatsAppButton() {
   const [visible, setVisible] = useState(false);
+  const storyPlaying = useStoryPlaying();
 
   useEffect(() => {
     const onScroll = () => setVisible(window.scrollY > window.innerHeight * 0.6);
@@ -28,7 +31,7 @@ export default function WhatsAppButton() {
 
   return (
     <AnimatePresence>
-      {visible && (
+      {visible && !storyPlaying && (
         <motion.a
           href={href}
           target="_blank"

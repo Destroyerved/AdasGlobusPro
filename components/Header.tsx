@@ -231,9 +231,15 @@ export default function Header() {
 
             {/* Country switch. Full-size from lg; beside the menu button below
                 that, compact, so a phone visitor can still see it without
-                opening the drawer. */}
+                opening the drawer. Narrow phones have no room for the small
+                flags: they pushed the menu button off the screen. Below 350px
+                the switch is only in the drawer. */}
             {switcher === "tabs" && (
-              <RegionTabs region={region} onChange={setRegion} className="mr-1 inline-flex" />
+              <RegionTabs
+                region={region}
+                onChange={setRegion}
+                className="mr-1 inline-flex [@media(max-width:349px)]:hidden [@media(max-width:429px)]:[&_button>svg]:hidden [@media(max-width:379px)]:[&_button]:px-2"
+              />
             )}
             {switcher === "dropdown" && (
               <>

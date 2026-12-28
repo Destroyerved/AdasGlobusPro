@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Marquee from "@/components/Marquee";
 import Reveal, { RevealGroup, RevealItem } from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 import { getSoftwareStack, getTechnologyTeaser, type SoftwareTool } from "@/lib/content";
@@ -101,21 +102,11 @@ export default function Software({
 
       <Reveal className="mt-12 space-y-4">
         {rows.map((row, i) => (
-          <div key={i} className="mask-fade-x pause-on-hover flex overflow-hidden">
-            <div
-              className={`flex shrink-0 gap-4 pr-4 ${
-                i === 0 ? "animate-marquee" : "animate-marquee-reverse"
-              }`}
-            >
-              {[...row, ...row, ...row].map((tool, j) => (
-                <Tool
-                  key={`${tool.name}-${j}`}
-                  tool={tool}
-                  className="hover:border-brand/30"
-                />
-              ))}
-            </div>
-          </div>
+          <Marquee key={i} reverse={i === 1}>
+            {[...row, ...row, ...row].map((tool, j) => (
+              <Tool key={`${tool.name}-${j}`} tool={tool} className="hover:border-brand/30" />
+            ))}
+          </Marquee>
         ))}
       </Reveal>
     </section>

@@ -8,6 +8,7 @@ import SectionHeading from "@/components/SectionHeading";
 import { testimonials, testimonialsNote } from "@/lib/content";
 import { EASE } from "@/lib/motion";
 import { localizePath, type RegionCode } from "@/lib/regions";
+import { useStoryPlaying } from "@/lib/story-playing";
 import { cn } from "@/lib/utils";
 
 /**
@@ -36,6 +37,8 @@ export default function Testimonials({ region }: { region?: RegionCode | null })
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const [engaged, setEngaged] = useState(false);
+  /* Changing a slide nobody can see still makes the browser lay the page out */
+  const storyPlaying = useStoryPlaying();
 
   const go = useCallback((next: number, dir: number) => {
     setDirection(dir);
@@ -43,13 +46,13 @@ export default function Testimonials({ region }: { region?: RegionCode | null })
   }, []);
 
   useEffect(() => {
-    if (engaged) return;
+    if (engaged || storyPlaying) return;
     const id = setInterval(() => {
       setDirection(1);
       setIndex((i) => (i + 1) % testimonials.length);
     }, 7000);
     return () => clearInterval(id);
-  }, [engaged]);
+  }, [engaged, storyPlaying]);
 
   const interact = (fn: () => void) => {
     setEngaged(true);
@@ -60,7 +63,8 @@ export default function Testimonials({ region }: { region?: RegionCode | null })
   const anyAnonymous = testimonials.some((t) => !t.attribution);
 
   return (
-    <section className="section bg-slate-50">
+    // Clipped, because a quote sliding in would widen the page on a phone
+    <section className="section overflow-x-clip bg-slate-50">
       <div className="container">
         <SectionHeading
           eyebrow="Client Voices"

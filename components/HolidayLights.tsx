@@ -1,5 +1,8 @@
 "use client";
 
+import { useStoryPlaying } from "@/lib/story-playing";
+import { cn } from "@/lib/utils";
+
 const BULB_COLORS = [
   { fill: "#DC2626", glow: "rgba(220, 38, 38, 0.55)" },
   { fill: "#F59E0B", glow: "rgba(245, 158, 11, 0.55)" },
@@ -17,12 +20,20 @@ const LIGHTS = Array.from({ length: 32 }, (_, index) => ({
 
 /**
  * Delicate twinkling holiday light strand along the bottom hairline of the header.
+ *
+ * The bulbs hold still while the homepage story plays: the browser repaints the
+ * strand on every frame they twinkle, which made the story stutter on phones.
  */
 export default function HolidayLights() {
+  const storyPlaying = useStoryPlaying();
+
   return (
     <div
       aria-hidden="true"
-      className="holiday-lights pointer-events-none absolute inset-x-0 -bottom-[11px] z-10 h-[12px] overflow-hidden"
+      className={cn(
+        "holiday-lights pointer-events-none absolute inset-x-0 -bottom-[11px] z-10 h-[12px] overflow-hidden",
+        storyPlaying && "[&_.holiday-bulb]:[animation-play-state:paused]"
+      )}
     >
       <svg
         className="h-full w-full"

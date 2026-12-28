@@ -38,7 +38,7 @@ from the index in the other's favour.
 | Framework | Next.js 14 (App Router) |
 | Styling | Tailwind CSS + CSS custom properties |
 | Animation | framer-motion, variants centralised in [`lib/motion.ts`](lib/motion.ts) |
-| Scrolling | Lenis momentum smoothing ([`SmoothScroll.tsx`](components/SmoothScroll.tsx)) |
+| Scrolling | Lenis momentum smoothing, native on touch devices ([`SmoothScroll.tsx`](components/SmoothScroll.tsx)) |
 | Database / Auth / Storage | Supabase |
 | Rich text | TipTap |
 | Validation | Zod |
@@ -275,6 +275,28 @@ The globe is gone, so the orbit-ring motif went with it. Dark bands now use
 `.bg-chevrons` and the `drift` / `breathe` animations: angled plates cut to
 the A's own slope, travelling along the same diagonal. Nothing rotates, because
 nothing in the mark does.
+
+### Homepage story
+
+The homepage opens with a scroll story in [`components/story/`](components/story/): one night at a
+CPA firm, from 5:00 PM to 9:00 AM. The skyline beside the hero copy is New York on `/us` and Toronto
+on `/ca`, and turns out to be the view from an office window. It is wrapped around the hero copy in
+[`Hero.tsx`](components/sections/Hero.tsx).
+
+| To change | Edit |
+|---|---|
+| The words and the two clocks | [`HomeStory.tsx`](components/story/HomeStory.tsx) |
+| The clients and amounts on the screen (made up, but each return adds up) | [`returns.ts`](components/story/returns.ts) |
+| The office, the delivery center and the team | [`rooms.ts`](components/story/rooms.ts), [`skyline.ts`](components/story/skyline.ts) |
+| What moves, and when | [`motion.ts`](components/story/motion.ts), [`globe.ts`](components/story/globe.ts) |
+
+- **Checking one moment:** run `agpStoryTo(5.4)` in the browser console. Steps are 1 to 7, and 0 is the hero.
+- **Keeping it smooth:** a frame may only move, scale or fade a finished layer. Animating a size, a
+  color or a path makes the browser draw a large picture again on every frame.
+- **While it plays**, the snowfall, the twinkling bulbs and the WhatsApp button hold back
+  ([`lib/story-playing.ts`](lib/story-playing.ts)).
+- **The header's height** is repeated in `story.css` as `--st-header`. Change both together.
+- Without JavaScript the steps read as plain text, and with reduced motion each step is a still picture.
 
 ---
 
