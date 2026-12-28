@@ -224,6 +224,14 @@ export const coverage = {
   lead: "While your office is closed, your offshore team keeps working on your accounting tasks. By the time you start your next business day, much of the work is ready for your review.",
   overlap:
     "Some of our working hours overlap with yours, so you can talk a question through the same day.",
+  /** What the Earth clock says at each part of the visitor's day. */
+  moments: {
+    morning: "Good morning. Much of the work is ready for your review.",
+    afternoon: "Your office is open. Pass on what you'd like done overnight.",
+    evening: "Your workday ends. What you passed on is with your offshore team.",
+    night: "Your office is closed, and your offshore team keeps working on your accounting tasks.",
+    weekend: "It's the weekend for your office. Drag the sun to see a working day.",
+  },
 };
 
 export const freeTrial = {
