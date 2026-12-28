@@ -517,6 +517,18 @@
     mask-image: linear-gradient(to right, var(--melt));
   }
 }
+/*
+  A photo with a white background, standing on the line below it: the sides and
+  the top fade into the page.
+*/
+.photo-stand {
+  --sides: linear-gradient(to right, transparent, #000 18%, #000 88%, transparent);
+  --top: linear-gradient(to bottom, transparent, #000 9%);
+  -webkit-mask-image: var(--sides), var(--top);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--sides), var(--top);
+  mask-composite: intersect;
+}
 /* It also comes in softly as it's scrolled into view, where browsers can do that. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
