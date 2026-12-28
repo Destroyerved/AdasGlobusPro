@@ -215,7 +215,7 @@ export default function TrialContactBand({ region }: { region?: RegionCode | nul
     >
       {/* Top-right architectural glass tiles */}
       <span
-        className="pointer-events-none absolute right-0 top-0 grid h-[132px] w-[132px] grid-cols-3 grid-rows-3"
+        className="pointer-events-none absolute right-0 top-0 hidden sm:grid h-[132px] w-[132px] grid-cols-3 grid-rows-3"
         aria-hidden="true"
       >
         <i className="col-start-3 row-start-1 bg-[#0A2B52]" />

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import FaqAccordion from "@/components/FaqAccordion";
 import JsonLd from "@/components/JsonLd";
 import PageBanner from "@/components/PageBanner";
-import Reveal from "@/components/Reveal";
 import CTA from "@/components/sections/CTA";
 import { allFaqs, faqs } from "@/lib/content";
 import { localizePath, regionAlternates, type RegionCode } from "@/lib/regions";
@@ -10,9 +9,9 @@ import { site } from "@/lib/site";
 
 export function getFaqsMetadata(region?: RegionCode | null): Metadata {
   return {
-    title: "FAQs: Engagement, Security, Pricing and Support",
+    title: "FAQs: How We Work, Security, Quality and Pricing",
     description:
-      "Answers on what ADAS Globus Pro does, who we serve, how engagements are structured, how client data is protected, how pricing works and how we communicate.",
+      "What ADAS Globus Pro does, who we work with, how onboarding, busy season and reviews work, how client data is protected, and how we charge.",
     alternates: regionAlternates("/faqs", region),
   };
 }
@@ -23,9 +22,9 @@ export default function FaqsPageView({ region }: { region?: RegionCode | null })
   return (
     <>
       <PageBanner
-        eyebrow="FAQs"
-        title="Questions Firms Ask Before They Engage Us"
-        lead="If something here is not covered, ask directly. A senior member of the advisory team will answer within one business day."
+        title="Questions firms ask"
+        strong="before they start"
+        lead="If yours isn't here, send it to us. We answer within one business day."
         breadcrumbs={[{ name: "FAQs" }]}
         region={region}
       />
@@ -34,41 +33,27 @@ export default function FaqsPageView({ region }: { region?: RegionCode | null })
         <div className="container">
           <div className="grid gap-12 lg:grid-cols-[16rem_1fr] lg:gap-16">
             <aside className="lg:sticky lg:top-28 lg:self-start">
-              <Reveal>
-                <p className="text-[12px] font-bold uppercase tracking-[0.16em] text-ink-muted">
-                  Jump to
-                </p>
-                <nav className="mt-5" aria-label="FAQ sections">
-                  <ul className="space-y-1">
+                <nav aria-label="FAQ sections">
+                  <ul className="flex flex-wrap gap-x-6 gap-y-2.5 lg:block lg:space-y-2.5">
                     {faqs.map((group) => (
                       <li key={group.group}>
                         <a
                           href={`#${slug(group.group)}`}
-                          className="group flex items-center justify-between rounded-lg px-3 py-2.5 text-[14px] font-medium text-navy-deep transition-colors hover:bg-slate-50 hover:text-brand"
+                          className="text-[16px] text-teal-deep underline-offset-4 hover:underline"
                         >
                           {group.group}
-                          <span className="text-[12px] text-slate-400">
-                            {group.items.length}
-                          </span>
                         </a>
                       </li>
                     ))}
                   </ul>
                 </nav>
-              </Reveal>
             </aside>
 
             <div className="space-y-14">
               {faqs.map((group) => (
                 <section key={group.group} id={slug(group.group)} className="scroll-mt-32">
-                  <Reveal>
-                    <h2 className="text-xl font-extrabold text-navy-deep sm:text-2xl">
-                      {group.group}
-                    </h2>
-                  </Reveal>
-                  <div className="mt-6">
-                    <FaqAccordion items={group.items} />
-                  </div>
+                  <h2 className="mb-5 text-[1.5rem] font-bold text-navy-deep">{group.group}</h2>
+                  <FaqAccordion items={group.items} />
                 </section>
               ))}
             </div>

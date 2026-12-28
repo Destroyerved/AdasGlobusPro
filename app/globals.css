@@ -34,9 +34,9 @@
       tokens keep that chroma. Restraint comes from how much surface area each
       colour is allowed, not from dulling it.
 
-   3. There is no globe any more, so the orbit-ring motif went with it. Dark
-      bands use .bg-chevrons instead — a repeating diagonal cut at the A's own
-      slope. See the utilities layer.
+   3. Colour is flat. The gradients, glows and background patterns were
+      removed in December 2026. A dark band is plain navy, with components/Tiles.tsx in
+      one corner if it needs something.
 
    Every foreground/background pair below was measured, not eyeballed. The
    ratios quoted in the comments are actual WCAG figures.
@@ -143,50 +143,6 @@
     /* On-navy variant. 8.0:1 against navy-deep, so safe for body-sized text. */
     --emerald-mint: 152 58% 62%;
 
-    /*
-      Gradients.
-
-      --gradient-brand is the monogram's own sweep: deep teal, through the A's
-      teal, into the G's bright blue, landing on the P's navy. It is the one
-      place the full range appears together, which is why it belongs to the hero
-      and the dark bands rather than to small components.
-    */
-    --gradient-navy: linear-gradient(135deg, hsl(215 88% 13%) 0%, hsl(210 96% 20%) 100%);
-    --gradient-brand: linear-gradient(
-      100deg,
-      hsl(195 100% 19%) 0%,
-      hsl(183 99% 31%) 24%,
-      hsl(200 99% 42%) 55%,
-      hsl(206 99% 34%) 78%,
-      hsl(215 88% 13%) 100%
-    );
-    /* Vertical accent, for rules and thin fills. */
-    --gradient-accent: linear-gradient(180deg, hsl(184 85% 52%) 0%, hsl(188 99% 30%) 100%);
-    /* The CTA fill. */
-    --gradient-accent-x: linear-gradient(
-      100deg,
-      hsl(184 96% 40%) 0%,
-      hsl(185 96% 37%) 52%,
-      hsl(191 96% 35%) 100%
-    );
-    /*
-      CTA hover. Brighter than the resting state, not darker.
-
-      Darkening is the first instinct and it is wrong here, exactly as it was
-      with the gold this replaces: the label is navy, so a darker fill closes
-      the gap between text and background. Measured, the resting gradient gives
-      navy-on-cyan 6.0:1 and a darkened hover drops it below 5:1, while this
-      brighter ramp lifts it to 8.5:1. The button gets more legible at the
-      moment the reader is about to click it.
-    */
-    --gradient-accent-x-hover: linear-gradient(
-      100deg,
-      hsl(184 92% 48%) 0%,
-      hsl(185 92% 45%) 52%,
-      hsl(191 92% 43%) 100%
-    );
-    /* Card hover edge — teal into blue, the mark's own direction of travel. */
-    --gradient-edge: linear-gradient(130deg, hsl(183 99% 31%) 0%, hsl(200 99% 42%) 50%, hsl(206 99% 34%) 100%);
   }
 
   @media (min-width: 768px) {
@@ -256,108 +212,18 @@
     @apply py-12 md:py-16 lg:py-20;
   }
 
-  /* The eyebrow above section headings — small caps, teal rule, wide tracking. */
-  .eyebrow {
-    @apply inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.18em] text-brand;
-  }
-  .eyebrow::before {
-    content: "";
-    @apply h-px w-7 bg-gradient-to-r from-teal-light to-teal-light/20;
-  }
-  .eyebrow-on-dark {
-    @apply text-accent-light;
-  }
-  .eyebrow-on-dark::before {
-    @apply from-accent-light to-accent-light/20;
-  }
-
-  /*
-    Accent text gradient for the emphasised span in a heading. Needs an explicit
-    colour fallback: if background-clip is unsupported the text would otherwise
-    inherit transparent and vanish entirely.
-  */
-  .text-gradient-accent {
-    color: hsl(var(--teal));
-  }
-  /*
-    On-dark variant. The gold this replaced was bright enough to work on both
-    white and navy from one set of stops; the accent is not — the values tuned
-    for text on white sit around 26-33% lightness and drop to roughly 2:1
-    against navy-deep, which is unreadable. Anything on a dark band uses this
-    instead, running accent-light into sky for 8.9:1.
-  */
-  .text-gradient-accent-on-dark {
-    color: hsl(var(--accent-light));
-  }
-  .text-gradient-brand {
-    color: hsl(var(--brand));
-  }
-
-  @supports (-webkit-background-clip: text) or (background-clip: text) {
-    /*
-      Note this runs teal -> cyan rather than reusing --gradient-accent-x. The
-      CTA gradient is tuned for a navy label sitting on top of it; as *text* on
-      white the same values are too light, so the heading variant starts darker
-      and never crosses 46% lightness.
-    */
-    .text-gradient-accent {
-      background: linear-gradient(100deg, hsl(188 99% 26%) 0%, hsl(195 100% 24%) 50%, hsl(206 99% 33%) 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-    .text-gradient-accent-on-dark {
-      background: linear-gradient(100deg, hsl(184 85% 58%) 0%, hsl(190 90% 54%) 50%, hsl(200 99% 55%) 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-    .text-gradient-brand {
-      background: var(--gradient-brand);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-  }
-
-  /*
-    Card with a gradient edge that only resolves on hover. The border is painted
-    as a masked background rather than a border-image so the radius is honoured
-    on every browser we support.
-  */
-  .card-edge {
-    @apply relative rounded-lg border border-border bg-white transition-[box-shadow,transform] duration-300;
-  }
-  .card-edge::before {
-    content: "";
-    background: var(--gradient-edge);
-    -webkit-mask:
-      linear-gradient(#fff 0 0) content-box,
-      linear-gradient(#fff 0 0);
-    mask:
-      linear-gradient(#fff 0 0) content-box,
-      linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    @apply pointer-events-none absolute inset-0 rounded-[inherit] border border-transparent p-px opacity-0 transition-opacity duration-300;
-  }
-  .card-edge:hover::before {
-    @apply opacity-100;
-  }
-
   /* Long-form body copy rendered from the CMS. */
   .prose-adas {
-    @apply text-[15.5px] leading-[1.75] text-ink-muted;
+    @apply break-words text-[17px] leading-[1.7] text-ink-muted;
   }
   /*
     Article headings. The site-wide heading rule (tracking-tight + balanced
     wrapping) suits short marketing headlines but squeezed long question-style
     H2s in articles and broke them into odd short lines. Here: near-normal
-    tracking, natural "pretty" wrapping, and a teal rule so each section is
-    easy to find when scanning.
+    tracking and natural "pretty" wrapping.
   */
   .prose-adas h2 {
-    @apply mb-4 mt-12 border-l-4 border-accent pl-4 text-[1.45rem] font-bold leading-snug tracking-[-0.005em] text-navy-deep sm:text-[1.6rem];
+    @apply mb-4 mt-12 text-[1.45rem] font-bold leading-snug tracking-[-0.005em] text-navy-deep sm:text-[1.6rem];
     text-wrap: pretty;
   }
   .prose-adas > h2:first-child {
@@ -384,44 +250,20 @@
     @apply mb-4 list-decimal space-y-2 pl-5 marker:font-semibold marker:text-brand;
   }
   .prose-adas a {
-    @apply font-medium text-brand underline underline-offset-2 hover:text-brand-light;
+    @apply font-medium text-teal-deep underline underline-offset-2 hover:text-teal;
   }
   .prose-adas strong {
     @apply font-semibold text-navy-deep;
   }
   .prose-adas img {
-    @apply my-8 h-auto w-full rounded-xl;
+    @apply my-8 h-auto w-full;
   }
   .prose-adas blockquote {
-    @apply my-6 border-l-[3px] border-accent pl-5 italic text-navy;
+    @apply my-6 pl-6 text-[1.15em] text-navy-deep;
   }
 }
 
 @layer utilities {
-  /* A hairline grid, for dark bands that would otherwise read as flat ink. */
-  .bg-grid {
-    background-image:
-      linear-gradient(hsl(0 0% 100% / 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(0 0% 100% / 0.05) 1px, transparent 1px);
-    background-size: 56px 56px;
-  }
-
-  /*
-    Chevron field — the geometric motif that replaces the orbit rings the old
-    globe justified. The new monogram is built from an angled A and a squared
-    P, so the background echoes that: a repeating diagonal at the A's own slope,
-    not a circle. Decorative, always behind a wash.
-  */
-  .bg-chevrons {
-    background-image: repeating-linear-gradient(
-      118deg,
-      hsl(0 0% 100% / 0.045) 0px,
-      hsl(0 0% 100% / 0.045) 1px,
-      transparent 1px,
-      transparent 22px
-    );
-  }
-
   /* Marquee edge fade — keeps logo strips from colliding with the container. */
   .mask-fade-x {
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);

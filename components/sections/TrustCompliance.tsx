@@ -1,107 +1,45 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import Reveal, { RevealGroup, RevealItem } from "@/components/Reveal";
+import { Check } from "lucide-react";
+import ArrowLink from "@/components/ArrowLink";
 import SectionHeading from "@/components/SectionHeading";
 import { certifications, trustStrip } from "@/lib/content";
-import { getIcon } from "@/lib/icons";
 import { localizePath, type RegionCode } from "@/lib/regions";
 import { features } from "@/lib/site";
 
 export default function TrustCompliance({ region }: { region?: RegionCode | null }) {
-  const published = features.certifications
-    ? certifications.filter((c) => c.published)
-    : [];
+  const published = features.certifications ? certifications.filter((c) => c.published) : [];
 
   return (
-    <section className="section bg-slate-50">
-      <div className="container">
-        <SectionHeading
-          eyebrow={trustStrip.eyebrow}
-          title="Your Clients' Data, Under"
-          accent="Controls You Can Verify"
-          lead={trustStrip.lead}
-          align="center"
-        />
-
-        {published.length > 0 && (
-          <RevealGroup className="mx-auto mt-12 grid max-w-4xl gap-4 sm:grid-cols-2">
-            {published.map((cert) => {
-              const Icon = getIcon(cert.icon);
-              return (
-                <RevealItem
-                  key={cert.name}
-                  className="flex gap-4 rounded-2xl border border-emerald-mint/40 bg-white p-6 shadow-card sm:p-7"
-                >
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald/10 text-emerald">
-                    <Icon className="h-6 w-6" aria-hidden="true" />
-                  </span>
-
-                  <div className="min-w-0">
-                    <p className="text-[16px] font-extrabold leading-tight text-navy-deep">
-                      {cert.name}
-                      <span className="ml-2 align-middle text-[11px] font-bold uppercase tracking-[0.1em] text-emerald">
-                        Certified
-                      </span>
-                    </p>
-                    <p className="mt-1 text-[13px] font-semibold text-accent-dark">
-                      {cert.scope}
-                    </p>
-                    <p className="mt-2.5 text-[13.5px] leading-[1.65] text-ink-muted">
-                      {cert.detail}
-                    </p>
-
-                    {(cert.certificateNo || cert.registrar) && (
-                      <p className="mt-3 border-t border-border pt-3 text-[12px] text-slate-500">
-                        {cert.certificateNo && (
-                          <span className="font-medium">
-                            Certificate {cert.certificateNo}
-                          </span>
-                        )}
-                        {cert.certificateNo && cert.registrar && " · "}
-                        {cert.registrar && <span>Issued by {cert.registrar}</span>}
-                      </p>
-                    )}
-                  </div>
-                </RevealItem>
-              );
-            })}
-          </RevealGroup>
-        )}
-
-        <Reveal className="mt-10">
-          <p className="text-center text-[12px] font-bold uppercase tracking-[0.16em] text-brand">
-            And the controls those audits cover
-          </p>
-        </Reveal>
-
-        <RevealGroup className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-          {trustStrip.items.map((item) => {
-            const Icon = getIcon(item.icon);
-            return (
-              <RevealItem
-                key={item.title}
-                className="flex flex-col items-center gap-3 rounded-xl border border-border bg-white px-4 py-6 text-center transition-colors hover:border-accent/50"
-              >
-                <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-brand/10 text-brand">
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <span className="text-[13.5px] font-semibold leading-snug text-navy-deep">
-                  {item.title}
-                </span>
-              </RevealItem>
-            );
-          })}
-        </RevealGroup>
-
-        <Reveal className="mt-8 text-center">
-          <Link
-            href={localizePath(trustStrip.cta.href, region)}
-            className="inline-flex items-center gap-2 text-[14px] font-bold text-brand transition-colors hover:text-accent-dark"
-          >
+    <section className="section bg-[#F3F6F7]">
+      <div className="container grid gap-12 lg:grid-cols-2 lg:gap-20">
+        <div>
+          <SectionHeading title={trustStrip.title} strong={trustStrip.strong} lead={trustStrip.lead} />
+          <ArrowLink href={localizePath(trustStrip.cta.href, region)} className="mt-7">
             {trustStrip.cta.label}
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </Reveal>
+          </ArrowLink>
+        </div>
+
+        <div>
+          <ul className="divide-y divide-navy-deep/10 border-y border-navy-deep/10">
+            {trustStrip.items.map((item) => (
+              <li key={item} className="flex gap-3.5 py-3.5 text-[16.5px] text-navy-deep">
+                <Check className="mt-1 h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
+                {item}
+              </li>
+            ))}
+          </ul>
+          {published.length > 0 && (
+            <p className="mt-6 text-[16px] leading-[1.6] text-ink-muted">
+              Certified to{" "}
+              {published.map((cert, i) => (
+                <span key={cert.name}>
+                  {i > 0 && " and "}
+                  <strong className="font-semibold text-navy-deep">{cert.name}</strong>
+                </span>
+              ))}
+              . Ask, and we&apos;ll send the documents for your file.
+            </p>
+          )}
+        </div>
       </div>
     </section>
   );

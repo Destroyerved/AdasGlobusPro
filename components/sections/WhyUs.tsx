@@ -1,59 +1,21 @@
-import { RevealGroup, RevealItem } from "@/components/Reveal";
-import SectionHeading from "@/components/SectionHeading";
 import { getWhyUs } from "@/lib/content";
-import { getIcon } from "@/lib/icons";
 import type { RegionCode } from "@/lib/regions";
 
+/** Who runs the firm, the software and the training: one to a row, no heading. */
 export default function WhyUs({ region }: { region?: RegionCode | null }) {
-  const items = getWhyUs(region);
-
   return (
-    <section className="section relative overflow-hidden bg-navy-deep">
-      <div className="absolute inset-0 bg-grid opacity-40" aria-hidden="true" />
-      <div
-        className="pointer-events-none absolute -left-32 top-1/4 h-[26rem] w-[26rem] transform-gpu rounded-full opacity-20 blur-[110px]"
-        style={{ backgroundImage: "var(--gradient-brand)" }}
-        aria-hidden="true"
-      />
-
-      <div className="container relative">
-        <SectionHeading
-          eyebrow="Why ADAS Globus Pro"
-          title="Three Reasons Firms"
-          accent="Choose Us"
-          lead="Offshore capacity is easy to buy and hard to integrate. These are the commitments that decide whether an engagement becomes part of your practice or another vendor to manage."
-          onDark
-          align="center"
-        />
-
-        <RevealGroup className="mt-14 grid gap-5 lg:grid-cols-3">
-          {items.map((item, i) => {
-            const Icon = getIcon(item.icon);
-            return (
-              <RevealItem
-                key={item.title}
-                className="group relative overflow-hidden rounded-xl border border-white/10 bg-white/[0.04] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:bg-white/[0.07] sm:p-8"
-              >
-                <span
-                  className="pointer-events-none absolute -right-2 -top-5 font-display text-[5.5rem] font-extrabold leading-none text-white/[0.045] transition-colors duration-300 group-hover:text-accent/10"
-                  aria-hidden="true"
-                >
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-
-                <span className="relative flex h-12 w-12 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-accent-light transition-colors duration-300 group-hover:border-accent/40 group-hover:bg-accent/10">
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </span>
-
-                <h3 className="relative mt-6 text-lg font-bold text-white">{item.title}</h3>
-                <p className="relative mt-3 text-[14.5px] leading-[1.75] text-white/65">
-                  {item.body}
-                </p>
-              </RevealItem>
-            );
-          })}
-        </RevealGroup>
-      </div>
+    <section className="section bg-white">
+      <ul className="container">
+        {getWhyUs(region).map((item) => (
+          <li
+            key={item.title}
+            className="grid gap-x-10 gap-y-2.5 border-t border-border py-8 last:border-b lg:grid-cols-[27rem_1fr] lg:items-baseline lg:gap-x-12"
+          >
+            <h2 className="text-[1.5rem] font-bold leading-snug text-navy-deep">{item.title}</h2>
+            <p className="max-w-[42em] text-[17px] leading-[1.65] text-ink-muted">{item.body}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

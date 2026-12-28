@@ -96,7 +96,7 @@ export default function WorkloadChart({ region }: { region?: RegionCode | null }
           viewBox={`0 0 ${W} ${H}`}
           className="h-auto w-full select-none overflow-visible"
           role="img"
-          aria-label={`Monthly preparer workload peaking at ${peakRatio}x year-round capacity in ${peakDatum.full}`}
+          aria-label={`Monthly preparer workload peaking at ${peakRatio} times the year-round team in ${peakDatum.full}`}
           onMouseLeave={() => setHovered(null)}
         >
           {/* Horizontal gridlines */}
@@ -115,31 +115,21 @@ export default function WorkloadChart({ region }: { region?: RegionCode | null }
                 x={pad.l - 8}
                 y={y(v) + 4}
                 textAnchor="end"
-                className="fill-ink-muted text-[10.5px] tabular-nums"
+                className="fill-ink-muted text-[10.5px] tabular-nums [@media(max-width:639px)]:text-[17px]"
               >
                 {v}
               </text>
             </g>
           ))}
 
-          {/* Baseline annotation */}
-          <text
-            x={pad.l + band * 7.8}
-            y={y(BASELINE) - 7}
-            textAnchor="middle"
-            className="fill-ink-muted text-[10.5px] font-medium"
-          >
-            Year-round capacity
-          </text>
-
           {/* Peak annotation */}
           <text
             x={pad.l + band * (peakIndex + 0.5)}
             y={y(peakDatum.base + peakDatum.seasonal) - 10}
             textAnchor="middle"
-            className="fill-teal-deep text-[11px] font-bold"
+            className="fill-teal-deep text-[11px] font-bold [@media(max-width:639px)]:text-[18px]"
           >
-            {peakRatio}× capacity
+            {peakRatio}× the year-round team
           </text>
 
           {/* Bars */}
@@ -205,8 +195,8 @@ export default function WorkloadChart({ region }: { region?: RegionCode | null }
                   textAnchor="middle"
                   className={
                     isActive
-                      ? "fill-navy-deep text-[11px] font-bold"
-                      : "fill-ink-muted text-[10.5px] font-medium"
+                      ? "fill-navy-deep text-[11px] font-bold [@media(max-width:639px)]:text-[17px]"
+                      : "fill-ink-muted text-[10.5px] font-medium [@media(max-width:639px)]:text-[17px]"
                   }
                 >
                   {row.month}
@@ -238,7 +228,7 @@ export default function WorkloadChart({ region }: { region?: RegionCode | null }
             </>
           ) : (
             <>
-              <span>Hover any month to inspect year-round vs. seasonal capacity</span>
+              <span>Point at a month, or tap it, for its numbers</span>
               <span className="font-semibold text-teal-deep">
                 Peak ({peakDatum.month}): {peakDatum.base + peakDatum.seasonal}
               </span>

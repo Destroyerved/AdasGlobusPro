@@ -25,9 +25,9 @@ const INDUSTRY_LINKS = [
 
 const COMPANY_LINKS = [
   { name: "About us", href: "/about" },
-  { name: "Leadership", href: "/team" },
-  { name: "Technology and security", href: "/technology-and-security" },
-  ...(features.insights ? [{ name: "Insights", href: "/blog" }] : []),
+  { name: "Our team", href: "/team" },
+  { name: "Security", href: "/technology-and-security" },
+  ...(features.insights ? [{ name: "Articles", href: "/blog" }] : []),
   { name: "FAQs", href: "/faqs" },
   { name: "Contact", href: "/contact" },
 ] as const;
@@ -48,7 +48,7 @@ export default function FooterClient({ overridePhone }: { overridePhone?: string
   return (
     <footer className="bg-[#06121F] text-[15px] text-white/70">
       <div className="container py-16 md:py-20">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.5fr_repeat(4,minmax(0,1fr))]">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.35fr_1.1fr_0.95fr_0.65fr_1.1fr]">
           {/* Brand */}
           <div>
             <Link href={hrefFor("/")} className="inline-flex" aria-label={`${site.name} home`}>
@@ -173,9 +173,7 @@ export default function FooterClient({ overridePhone }: { overridePhone?: string
         <ul className="mt-12 grid gap-6 border-t border-white/10 pt-8 text-[14px] leading-[1.55] sm:grid-cols-2 lg:grid-cols-4">
           {orderedOffices.map((office) => (
             <li key={office.id}>
-              <p className="mb-1.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-white">
-                {office.role}
-              </p>
+              <p className="mb-1 font-semibold text-white">{office.role}</p>
               <p className="text-white/70">{office.address}</p>
               {office.phone && (
                 <a

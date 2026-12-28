@@ -24,7 +24,7 @@ export default function AboutTeaser({
             <div className="relative mx-auto aspect-square w-full max-w-[30rem]">
               <div
                 className="absolute inset-0 rounded-full opacity-[0.07]"
-                style={{ backgroundImage: "var(--gradient-brand)" }}
+                style={{ backgroundColor: "hsl(var(--teal))" }}
                 aria-hidden="true"
               />
               <div
@@ -60,9 +60,8 @@ export default function AboutTeaser({
 
           <div className="order-1 lg:order-2">
             <SectionHeading
-              eyebrow={aboutTeaser.eyebrow}
-              title="Your Offshore Accounting Division,"
-              accent="Not Another Vendor to Manage"
+              title="Your offshore"
+              strong="accounting team"
             />
 
             <RevealGroup as="ul" className="mt-8 space-y-5">

@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import { CalendarDays, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
-import CountryCode from "@/components/CountryCode";
 import JsonLd from "@/components/JsonLd";
+import Offices from "@/components/Offices";
 import PageBanner from "@/components/PageBanner";
-import Reveal, { RevealGroup, RevealItem } from "@/components/Reveal";
 import { Button } from "@/components/ui/Button";
 import {
   localizePath,
@@ -12,7 +10,7 @@ import {
   type RegionCode,
 } from "@/lib/regions";
 import { bookingPageExists, bookingUrl, getSettings } from "@/lib/settings";
-import { offices, officesForRegion, phoneForRegion, site } from "@/lib/site";
+import { phoneForRegion, site } from "@/lib/site";
 
 export function getContactMetadata(region?: RegionCode | null): Metadata {
   const title =
@@ -25,7 +23,7 @@ export function getContactMetadata(region?: RegionCode | null): Metadata {
   return {
     title,
     description:
-      "Tell us your volumes, your software and your review protocol. A senior member of the advisory team responds within one business day with a proposed engagement structure.",
+      "Tell us which role you need and which software you use. We reply within one business day with a price and a start date.",
     alternates: regionAlternates("/contact", region),
   };
 }
@@ -35,8 +33,6 @@ export default async function ContactPageView({ region }: { region?: RegionCode 
   const phoneLines = region
     ? [phoneForRegion(region, settings.phone)]
     : [phoneForRegion("us", settings.phone), phoneForRegion("ca")];
-  const northAmericanOffices = officesForRegion(region).filter((office) => office.code !== "IN");
-  const deliveryCentres = offices.filter((office) => office.code === "IN");
   const canonicalUrl = `${site.url}${localizePath("/contact", region)}`;
 
   const candidate = bookingUrl(settings.calendly);
@@ -45,151 +41,60 @@ export default async function ContactPageView({ region }: { region?: RegionCode 
   return (
     <>
       <PageBanner
-        eyebrow="Talk to Us"
-        title="Tell Us the Role You Cannot Fill"
-        lead="Not a sales script. Tell us the role, the volumes, the software and the review standard you work to, and we will come back with a cost and a start date, or tell you honestly if we are not the right fit. Then prove it with three days of free work."
-        breadcrumbs={[{ name: "Talk to Us" }]}
+        title="Tell us which role"
+        strong="you can't fill"
+        lead="We'll come back within one business day with a price and a start date, or tell you if we're not the right fit. Then you can try us for three days, free."
+        breadcrumbs={[{ name: "Contact" }]}
         region={region}
       />
 
       <section className="section bg-white">
-        <div className="container">
-          <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
-            <Reveal>
-              <h2 className="text-2xl font-extrabold text-navy-deep">Send us the details</h2>
-              <p className="mt-3 text-[15px] leading-relaxed text-ink-muted">
-                Fields marked <span className="text-accent-dark">*</span> are required.
-              </p>
-              <div className="mt-8">
-                <ContactForm region={region} />
-              </div>
-            </Reveal>
+        <div className="container grid gap-14 lg:grid-cols-[1.25fr_0.75fr] lg:gap-20">
+          <ContactForm region={region} />
 
-            <aside className="space-y-5">
-              {booking ? (
-                <Reveal className="rounded-2xl border border-border bg-white p-7 shadow-soft">
-                  <h2 className="text-[12px] font-bold uppercase tracking-[0.16em] text-ink-muted">
-                    Book a call
-                  </h2>
-                  <p className="mt-3 text-[13.5px] leading-relaxed text-ink-muted">
-                    Prefer to talk it through? Pick a time that suits you and a senior
-                    member of the advisory team will be on the call.
-                  </p>
-                  <Button href={booking} variant="brand" className="mt-5 w-full">
-                    <CalendarDays className="h-4 w-4" aria-hidden="true" />
-                    Schedule a meeting
-                  </Button>
-                </Reveal>
-              ) : null}
-
-              <Reveal className="rounded-2xl border border-border bg-slate-50 p-7">
-                <h2 className="text-[12px] font-bold uppercase tracking-[0.16em] text-ink-muted">
-                  Direct lines
-                </h2>
-                <ul className="mt-5 space-y-4">
-                  <li>
-                    <a
-                      href={site.emailHref}
-                      className="group flex items-center gap-3.5 text-[14.5px] font-medium text-navy-deep transition-colors hover:text-brand"
-                    >
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white text-brand shadow-soft">
-                        <Mail className="h-4 w-4" aria-hidden="true" />
-                      </span>
-                      {site.email}
-                    </a>
-                  </li>
-                  {phoneLines.map((line) => (
-                    <li key={line.phoneHref}>
-                      <a
-                        href={line.phoneHref}
-                        className="group flex items-center gap-3.5 text-[14.5px] font-medium text-navy-deep transition-colors hover:text-brand"
-                      >
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white text-brand shadow-soft">
-                          <Phone className="h-4 w-4" aria-hidden="true" />
-                        </span>
-                        <span>
-                          {phoneLines.length > 1 && (
-                            <span className="block text-[11px] font-bold uppercase tracking-[0.12em] text-ink-muted">
-                              {line.label}
-                            </span>
-                          )}
-                          {line.phone}
-                        </span>
-                      </a>
-                    </li>
-                  ))}
-                  <li>
-                    <a
-                      href={site.whatsapp}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="group flex items-center gap-3.5 text-[14.5px] font-medium text-navy-deep transition-colors hover:text-brand"
-                    >
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white text-emerald shadow-soft">
-                        <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                      </span>
-                      WhatsApp
-                    </a>
-                  </li>
-                </ul>
-
-                <p className="mt-6 flex items-start gap-2.5 border-t border-border pt-5 text-[13px] leading-relaxed text-ink-muted">
-                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-accent-dark" aria-hidden="true" />
-                  Time-zone aligned delivery with extended support beyond standard business
-                  hours. Response within one business day.
+          <aside>
+            {booking && (
+              <div className="mb-10">
+                <h2 className="text-[1.35rem] font-bold text-navy-deep">Rather talk?</h2>
+                <p className="mt-2 text-[16px] leading-[1.6] text-ink-muted">
+                  Pick a time, and one of the people who run the firm will call you.
                 </p>
-              </Reveal>
+                <Button href={booking} variant="outline" className="mt-5 rounded-full border-teal/80 text-teal-deep">
+                  Book a call
+                </Button>
+              </div>
+            )}
 
-              <RevealGroup className="space-y-4">
-                {northAmericanOffices.map((office) => (
-                  <RevealItem
-                    key={office.id}
-                    className="rounded-2xl border border-border bg-white p-6"
-                  >
-                    <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-accent-dark">
-                      {office.role}
-                    </p>
-                    <h3 className="mt-2 flex items-center gap-2.5 text-[13px] font-bold uppercase tracking-[0.14em] text-navy-deep">
-                      <CountryCode code={office.code} />
-                      {office.city}
-                    </h3>
-                    <p className="mt-3 flex gap-2.5 text-[13.5px] leading-relaxed text-ink-muted">
-                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-                      {office.address}
-                    </p>
-                    {office.phone && (
-                      <a
-                        href={office.phoneHref}
-                        className="mt-2.5 inline-block text-[13.5px] font-semibold text-brand hover:text-brand-light"
-                      >
-                        {office.phone}
-                      </a>
-                    )}
-                  </RevealItem>
-                ))}
+            <h2 className="text-[1.35rem] font-bold text-navy-deep">Call or write</h2>
+            <ul className="mt-4 divide-y divide-border border-y border-border text-[16.5px]">
+              {phoneLines.map((line) => (
+                <li key={line.phoneHref} className="py-3">
+                  <a href={line.phoneHref} className="text-teal-deep underline-offset-4 hover:underline">
+                    {line.phone}
+                  </a>
+                  {phoneLines.length > 1 && <span className="ml-2.5 text-ink-muted">{line.label}</span>}
+                </li>
+              ))}
+              <li className="py-3">
+                <a href={site.emailHref} className="text-teal-deep underline-offset-4 hover:underline">
+                  {site.email}
+                </a>
+              </li>
+              <li className="py-3">
+                <a
+                  href={site.whatsapp}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-teal-deep underline-offset-4 hover:underline"
+                >
+                  WhatsApp
+                </a>
+              </li>
+            </ul>
 
-                <RevealItem className="rounded-2xl border border-border bg-white p-6">
-                  <h3 className="flex items-center gap-2.5 text-[13px] font-bold uppercase tracking-[0.14em] text-navy-deep">
-                    <CountryCode code="IN" />
-                    Ahmedabad, India
-                  </h3>
-                  <ul className="mt-4 space-y-4 border-t border-border pt-4">
-                    {deliveryCentres.map((office) => (
-                      <li key={office.id}>
-                        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-accent-dark">
-                          {office.role}
-                        </p>
-                        <p className="mt-1.5 flex gap-2.5 text-[13.5px] leading-relaxed text-ink-muted">
-                          <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-                          {office.address}
-                        </p>
-                      </li>
-                    ))}
-                  </ul>
-                </RevealItem>
-              </RevealGroup>
-            </aside>
-          </div>
+            <h2 className="mt-12 text-[1.35rem] font-bold text-navy-deep">Offices</h2>
+            <Offices region={region} className="mt-5 gap-y-6" />
+          </aside>
         </div>
       </section>
 

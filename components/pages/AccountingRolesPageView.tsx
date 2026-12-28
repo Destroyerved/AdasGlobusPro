@@ -21,7 +21,7 @@ export function getAccountingRolesMetadata(region?: RegionCode | null): Metadata
   return {
     title,
     description:
-      "Bookkeepers, accountants, tax preparers, reviewers, AP/AR, payroll and audit support: trained professionals who work inside your software. Part-time, full-time or seasonal.",
+      "Bookkeepers, accountants, tax preparers, reviewers, AP, AR, payroll and audit support staff who work in your software. Part-time, full-time or seasonal.",
     alternates: regionAlternates("/accounting-roles", region),
   };
 }
@@ -33,15 +33,15 @@ export default function AccountingRolesPageView({ region }: { region?: RegionCod
   return (
     <>
       <PageBanner
-        eyebrow="Part-Time · Full-Time · Seasonal"
-        title="The Roles We Support"
+        title={rolesIntro.title}
+        strong={rolesIntro.strong}
         lead={rolesIntro.lead}
-        breadcrumbs={[{ name: "Accounting Roles" }]}
+        breadcrumbs={[{ name: "Roles" }]}
         region={region}
       />
 
-      <AccountingRoles showCta={false} showEngagements={false} region={region} />
-      <EngagementModels />
+      <AccountingRoles standalone={false} region={region} />
+      <EngagementModels region={region} />
       <CostAdvantage region={region} />
       <FreeTrial region={region} />
       <CTA region={region} />

@@ -17,11 +17,8 @@ export default function Usps() {
     <section className="section bg-slate-50">
       <div className="container">
         <SectionHeading
-          eyebrow="Our Commitments"
-          title="What You Get on Every Engagement,"
-          accent="Not Just the Big Ones"
-          lead="Not aspirations. These are the standing terms of how we work, applied from the first week to the smallest account."
-          align="center"
+          title="What you get"
+          strong="on every account"
         />
 
         <RevealGroup

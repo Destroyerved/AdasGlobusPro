@@ -72,17 +72,17 @@ export default function PrivacyPolicyPageView({ region }: { region?: RegionCode 
   return (
     <>
       <PageBanner
-        eyebrow="Legal"
-        title="Privacy Policy"
+        title="Privacy"
+        strong="policy"
         lead="How we handle information submitted through this website."
-        breadcrumbs={[{ name: "Privacy Policy" }]}
+        breadcrumbs={[{ name: "Privacy policy" }]}
         region={region}
       />
 
       <section className="section bg-white">
         <div className="container">
           <div className="mx-auto max-w-[46rem]">
-            <p className="rounded-xl border border-accent/30 bg-accent/5 p-5 text-[13.5px] leading-relaxed text-ink-muted">
+            <p className="border-y border-border py-5 text-[15.5px] leading-[1.65] text-ink-muted">
               <strong className="font-semibold text-navy-deep">Draft pending legal review.</strong>{" "}
               This policy accurately describes what this website does with the information
               you submit. It has not yet been reviewed by counsel against every jurisdiction

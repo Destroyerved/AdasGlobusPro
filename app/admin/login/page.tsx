@@ -12,14 +12,6 @@ export const metadata: Metadata = {
 export default function LoginPage() {
   return (
     <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-navy-deep px-5 py-16">
-      <div
-        className="absolute inset-0"
-        style={{ backgroundImage: "var(--gradient-brand)" }}
-        aria-hidden="true"
-      />
-      <div className="absolute inset-0 bg-navy-deep/80" aria-hidden="true" />
-      <div className="absolute inset-0 bg-grid opacity-40" aria-hidden="true" />
-
       <div className="relative w-full max-w-md">
         <Link href="/" className="flex justify-center" aria-label="ADAS Globus Pro home">
           <Logo size="lg" tone="dark" />
@@ -28,7 +20,7 @@ export default function LoginPage() {
         <div className="mt-8 rounded-2xl border border-white/10 bg-white p-8 shadow-lift">
           <h1 className="text-xl font-extrabold text-navy-deep">Admin sign in</h1>
           <p className="mt-2 text-[13.5px] text-ink-muted">
-            Manage leads, insights and site settings.
+            Manage leads, articles and site settings.
           </p>
 
           <div className="mt-7">

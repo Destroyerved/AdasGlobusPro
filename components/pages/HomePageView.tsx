@@ -4,7 +4,6 @@ import AccountingRoles from "@/components/sections/AccountingRoles";
 import BusySeason from "@/components/sections/BusySeason";
 import CostAdvantage from "@/components/sections/CostAdvantage";
 import Coverage from "@/components/sections/Coverage";
-import FreeTrial from "@/components/sections/FreeTrial";
 import Hero from "@/components/sections/Hero";
 import Software from "@/components/sections/Software";
 import Testimonials from "@/components/sections/Testimonials";
@@ -13,7 +12,7 @@ import TrustCompliance from "@/components/sections/TrustCompliance";
 import WhyUs from "@/components/sections/WhyUs";
 import Workflow from "@/components/sections/Workflow";
 import { regionAlternates, schemaAreaServed, type RegionCode } from "@/lib/regions";
-import { figure, getSettings, splitFigure } from "@/lib/settings";
+import { figure, getSettings } from "@/lib/settings";
 import { offices, phoneForRegion, phonesByRegion, site } from "@/lib/site";
 
 export function getHomeMetadata(region?: RegionCode | null): Metadata {
@@ -21,7 +20,7 @@ export function getHomeMetadata(region?: RegionCode | null): Metadata {
     return {
       title: { absolute: `${site.name} | Accounting for U.S. CPA and Accounting Firms` },
       description:
-        "ADAS Globus Pro gives U.S. CPA firms offshore accountants, bookkeepers and tax preparers trained on US GAAP, IRS returns and SALT inside your own software.",
+        "ADAS Globus Pro gives U.S. CPA firms offshore accountants, bookkeepers and tax preparers who know US GAAP, IRS returns and state tax, and work in your software.",
       alternates: regionAlternates("/", "us"),
     };
   }
@@ -29,7 +28,7 @@ export function getHomeMetadata(region?: RegionCode | null): Metadata {
     return {
       title: { absolute: `${site.name} | Accounting for Canadian CPA and Accounting Firms` },
       description:
-        "ADAS Globus Pro gives Canadian CPA firms offshore accountants, bookkeepers and tax preparers trained on CRA compliance, ASPE, T1/T2/T3 and GST/HST.",
+        "ADAS Globus Pro gives Canadian CPA firms offshore accountants, bookkeepers and tax preparers who know ASPE, CRA rules, T1, T2 and T3 returns and GST/HST.",
       alternates: regionAlternates("/", "ca"),
     };
   }
@@ -53,13 +52,12 @@ export default async function HomePageView({ region }: { region?: RegionCode | n
       <WhyUs region={region} />
       <Workflow />
       <Coverage
-        clients={splitFigure(settings.clients)}
-        transactions={splitFigure(settings.transactions)}
+        clients={figure(settings.clients)}
+        transactions={figure(settings.transactions)}
         accuracy={figure(settings.accuracy)}
         region={region}
       />
       <Software region={region} />
-      <FreeTrial region={region} />
       <Testimonials region={region} />
       <TrialContactBand region={region} />
 
@@ -97,7 +95,7 @@ export default async function HomePageView({ region }: { region?: RegionCode | n
               "IRS tax preparation",
               "CRA tax preparation",
               "Canadian T1, T2 and T3 returns",
-              "Seasonal accounting capacity",
+              "Seasonal accounting staff",
             ],
           },
           {

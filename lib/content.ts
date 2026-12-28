@@ -32,7 +32,7 @@
  *
  *  3. ADAS Globus Pro is not a CPA firm and does not sign, file or issue opinions.
  *     Copy must never imply otherwise — the client firm keeps the engagement,
- *     the judgement and the sign-off. The FAQ "Are you a CPA firm?" is the one
+ *     the judgment and the sign-off. The FAQ "Are you a CPA firm?" is the one
  *     place that now says so outright.
  */
 
@@ -68,14 +68,14 @@ export function getHeroContent(region?: RegionCode | null) {
     return {
       ...hero,
       headlineBold: "without adding U.S. headcount",
-      lead: "Trained bookkeepers, accountants and tax preparers versed in U.S. GAAP, IRS filings and multi-state SALT who work in your software and follow your checklists. Bring them on part-time, full-time or just for tax season.",
+      lead: "Bookkeepers, accountants and tax preparers who know U.S. GAAP, IRS forms and multi-state returns. They work in your software and follow your checklists. Bring them on part-time, full-time or just for tax season.",
     };
   }
   if (region === "ca") {
     return {
       ...hero,
       headlineBold: "without adding Canadian headcount",
-      lead: "Trained bookkeepers, accountants and tax preparers versed in CRA compliance, ASPE and T1/T2 returns who work in your software and follow your checklists. Bring them on part-time, full-time or just for tax season.",
+      lead: "Bookkeepers, accountants and tax preparers who know ASPE, CRA rules and T1 and T2 returns. They work in your software and follow your checklists. Bring them on part-time, full-time or just for tax season.",
     };
   }
   return hero;
@@ -103,20 +103,17 @@ export const aboutTeaser = {
  */
 export const whyUs = [
   {
-    title: "Built and Run by Chartered Accountants",
-    body: "The firm is owned and led by practicing CAs, so the people setting the review standard have sat on your side of it. That is the difference between a staffing vendor sending you a CV and a firm sending you someone who already knows what a clean workpaper looks like.",
-    icon: "Landmark",
+    title: "Chartered Accountants run the firm",
+    body: "The owners are practicing Chartered Accountants. Whoever sets the review standard for your work has closed books and reviewed returns, so you can talk to us the way you talk to your own staff.",
   },
   {
-    title: "Native to Your Software",
-    body: "We work inside the environment you already run (QuickBooks, Xero, Sage Intacct, NetSuite) and the tax stack on top of it: UltraTax CS, Drake, ProSeries, Lacerte, CCH Axcess, Taxprep, Cantax and ProFile. No migration, no new chart of accounts, nothing your clients would notice.",
-    icon: "Plug",
+    title: "We work in your software",
+    body: "QuickBooks, Xero, Sage Intacct and NetSuite for the books. UltraTax CS, Drake, ProSeries, Lacerte and CCH Axcess for U.S. returns, and Taxprep, Cantax and ProFile for Canadian ones. Nothing has to be migrated, and your chart of accounts stays as it is.",
   },
   {
-    /* Title and body are the client's own wording, from the 17 October document. */
-    title: "Trained on U.S. & Canadian Standards",
-    body: "U.S. GAAP, IRS requirements, CRA guidance, and Canadian accounting standards from day one, including the complexities that matter: multi-state and multi-province compliance, tax reporting, cross-border considerations, and the documentation depth expected by professional reviewers.",
-    icon: "BadgeCheck",
+    /* Drawn from the client's own wording of 17 October, shortened. */
+    title: "Trained on U.S. and Canadian standards",
+    body: "U.S. GAAP and IRS rules, Canadian accounting standards and CRA guidance, returns for several states or provinces, cross-border work, and the documentation a professional reviewer expects.",
   },
 ];
 
@@ -126,12 +123,11 @@ export function getWhyUs(region?: RegionCode | null) {
       whyUs[0],
       {
         ...whyUs[1],
-        body: "We work inside the environment you already run (QuickBooks, Xero, Sage Intacct, NetSuite) and the U.S. tax stack on top of it: UltraTax CS, Drake, ProSeries, ProConnect, Lacerte and CCH Axcess. No migration, no new chart of accounts, nothing your clients would notice.",
+        body: "QuickBooks, Xero, Sage Intacct and NetSuite for the books. UltraTax CS, Drake, ProSeries, ProConnect, Lacerte and CCH Axcess for the returns. Nothing has to be migrated, and your chart of accounts stays as it is.",
       },
       {
-        title: "Trained on U.S. GAAP & IRS Standards",
-        body: "U.S. GAAP, IRS filing rules and AICPA workpaper expectations from day one, including multi-state SALT nexus, 1099/W-2 filings, and the documentation depth expected by U.S. partners and peer reviewers.",
-        icon: "BadgeCheck",
+        title: "Trained on U.S. GAAP and IRS rules",
+        body: "That includes multi-state returns and nexus, 1099s and W-2s, and the workpaper detail that AICPA standards and your peer reviewer expect.",
       },
     ];
   }
@@ -140,12 +136,11 @@ export function getWhyUs(region?: RegionCode | null) {
       whyUs[0],
       {
         ...whyUs[1],
-        body: "We work inside the environment you already run (QuickBooks Online, Xero, Sage, NetSuite, CaseWare) and the Canadian tax stack on top of it: Taxprep, Cantax, ProFile and DT Max. No migration, no new chart of accounts, nothing your clients would notice.",
+        body: "QuickBooks Online, Xero, Sage and NetSuite for the books, CaseWare for the files, and Taxprep, Cantax, ProFile and DT Max for the returns. Nothing has to be migrated, and your chart of accounts stays as it is.",
       },
       {
-        title: "Trained on Canadian & CRA Standards",
-        body: "ASPE, IFRS, CRA compliance and provincial rules from day one, including T1/T2/T3 preparation, GIFI mapping, GST/HST/QST reconciliations, T4/T5 slips, and the documentation depth expected by Canadian reviewers.",
-        icon: "BadgeCheck",
+        title: "Trained on Canadian standards and CRA rules",
+        body: "That includes ASPE and IFRS, T1, T2 and T3 returns, GIFI, GST/HST and QST, T4 and T5 slips, and the documentation a Canadian reviewer expects.",
       },
     ];
   }
@@ -160,11 +155,11 @@ export function getWhyUs(region?: RegionCode | null) {
  * likely to earn the call.
  */
 export const busySeason = {
-  eyebrow: "The Hiring Problem",
-  heading: "You Cannot Hire for April and Pay for It All Year",
-  body: "Between the January 31 information-return deadline and the April filing deadlines, a practice in the U.S. or Canada needs roughly twice the preparer capacity it can justify employing for the other eight months. Hire for the peak and you carry the cost through the trough. Do not hire, and you turn work away or burn out the people you have, and experienced preparers are the hardest role in the profession to fill right now.",
+  title: "Tax season needs more people",
+  strong: "than the rest of the year",
+  body: "Between the end of January and the end of April, a firm in the U.S. or Canada needs about twice the preparers it can keep busy for the other eight months. Hire for the peak and you pay them through the summer. Don't hire, and you turn work away or wear out the people you have.",
   resolution:
-    "Seasonal capacity solves the arithmetic. Bring people on in January and stand them down in May, staffed by professionals who learned your templates in the autumn so week one is productive rather than instructional.",
+    "Our seasonal staff start with you in January and finish in May. Where we can, they learn your templates in the fall, so their first week is spent on returns.",
   /* The filing calendar that sat beside this text was removed on the client's
      21 October document. See components/sections/BusySeason.tsx. */
 };
@@ -173,26 +168,21 @@ export function getBusySeasonContent(region?: RegionCode | null) {
   if (region === "us") {
     return {
       ...busySeason,
-      accentHeading: "Decide Your Year",
-      body: "Between the January 31 W-2 and 1099 deadline, the March 17 S-Corp and partnership deadlines, and April 15, a U.S. practice needs roughly twice the preparer capacity it can justify carrying for the other eight months. Hire for the peak and you carry the cost through the trough. Do not hire, and you turn work away or burn out the people you have.",
+      body: "W-2s and 1099s are due January 31, S corporation and partnership returns in mid-March, and individual returns on April 15. For those months a firm needs about twice the preparers it can keep busy for the other eight. Hire for the peak and you pay them through the summer. Don't hire, and you turn work away or wear out the people you have.",
     };
   }
   if (region === "ca") {
     return {
       ...busySeason,
-      accentHeading: "Decide Your Year",
-      body: "Between the end-of-February T4 and T5 slip deadline, March 31 trust filings, April 30 T1 deadlines and staggered corporate T2 year-ends, a Canadian practice needs surge preparer capacity it cannot justify carrying year-round. Hire for the peak and you carry the cost through the quiet months. Do not hire, and partners end up preparing returns instead of advising clients.",
+      body: "T4 and T5 slips are due at the end of February, trust returns at the end of March and personal returns on April 30, with T2s in between. For those months a firm needs more preparers than it can keep busy the rest of the year. Hire for the peak and you pay them through the quiet months. Don't hire, and partners end up preparing returns themselves.",
       resolution:
-        "Seasonal capacity solves the arithmetic. Bring people on ahead of February slip deadlines and stand them down after tax season, staffed by professionals who learned your templates in the autumn so week one is productive rather than instructional.",
+        "Our seasonal staff start with you ahead of the February slip deadline and finish after tax season. Where we can, they learn your templates in the fall, so their first week is spent on returns.",
     };
   }
-  return {
-    ...busySeason,
-    accentHeading: "Decide Your Year",
-  };
+  return busySeason;
 }
 
-/** "Our USPs — Operational Commitments Embedded Into Every Engagement" */
+/** Unused since the homepage dropped the section (components/sections/Usps.tsx). */
 export const usps = [
   {
     title: "Dedicated Engagement Manager",
@@ -217,249 +207,115 @@ export const usps = [
 ];
 
 export const technologyTeaser = {
-  eyebrow: "Software",
-  /* Split for SectionHeading, which renders the accent half in the gradient. */
-  title: "We Work in",
-  accent: "Your Software",
-  body: "Our professionals work in the platforms U.S. and Canadian firms actually run: general ledger, tax preparation, workpapers and payroll. You do not migrate, you do not retrain your staff, and your clients never see a change in how their work is handled.",
+  title: "We work in",
+  strong: "the software you already use",
+  body: "General ledger, tax, workpapers and payroll. If yours isn't here, ask us: these are the ones we get asked for most.",
 };
 
 /**
- * The overnight band: "Your Workday Ends. Your Progress Does Not."
- *
- * Rewritten on the client's 21 October document from their recommended copy
- * (which they said could be rephrased). Their text, and where it went:
- *
- *   heading     "Your Workday Ends. Your Progress Does Not."  (verbatim)
- *   subheading  their first paragraph, with "your US office" made "your
- *               office" because the site now serves Canada too
- *   cycle[3]    their second paragraph, on overlapping working hours
- *   tagline     "Less waiting. Faster turnaround. More time to focus on your
- *               clients."  (verbatim)
- *
- * The four-step cycle stayed because it shows the claim rather than stating
- * it; its steps were rewritten to tell the client's version. Their copy is
- * also more modest than what it replaced: "much of the work is ready", not
- * "completed work is waiting".
+ * The overnight band. The heading and first paragraph are the client's own
+ * words (21 October document); `overlap` shortens their second paragraph. The
+ * four-step cycle that used to follow is now the scroll story at the top of the
+ * homepage, so it is not told twice.
  */
 export const coverage = {
-  eyebrow: "How the Day Works",
-  heading: "Your Workday Ends.",
-  accent: "Your Progress Does Not.",
-  subheading:
-    "While your office is closed, your offshore team keeps working on your accounting tasks. By the time you start your next business day, much of the work is ready for your review.",
-  tagline: "Less waiting. Faster turnaround. More time to focus on your clients.",
-  kicker: "Coverage across U.S. and Canadian time zones, Atlantic through Pacific.",
-  cycle: [
-    {
-      time: "5:00 PM",
-      zone: "Your office",
-      label: "Hand-off",
-      body: "Your workday ends. You queue the work: returns to prepare, reconciliations to clear, workpapers to build.",
-    },
-    {
-      time: "Overnight",
-      zone: "Our team",
-      label: "Working",
-      body: "Your offshore team keeps going while your office is closed, in your software and against your checklists.",
-    },
-    {
-      time: "9:00 AM",
-      zone: "Your office",
-      label: "Ready",
-      body: "Much of the work is ready for your review when your next business day starts, with open items flagged in writing.",
-    },
-    {
-      time: "Overlap",
-      zone: "Shared hours",
-      label: "Connect",
-      body: "With overlapping working hours, you can discuss questions, share feedback and clarify next steps without waiting another full day.",
-    },
-  ],
+  title: "Your workday ends.",
+  strong: "Your progress does not.",
+  lead: "While your office is closed, your offshore team keeps working on your accounting tasks. By the time you start your next business day, much of the work is ready for your review.",
+  overlap:
+    "Some of our working hours overlap with yours, so you can talk a question through the same day.",
 };
 
-export function getCoverageContent(region?: RegionCode | null) {
-  if (region === "us") {
-    return {
-      ...coverage,
-      kicker: "Coverage across all four continental U.S. time zones, Eastern through Pacific.",
-    };
-  }
-  if (region === "ca") {
-    return {
-      ...coverage,
-      kicker: "Coverage across Canadian time zones, Atlantic through Pacific.",
-    };
-  }
-  return coverage;
-}
-
 export const freeTrial = {
-  eyebrow: "Try Before You Commit",
-  heading: "Three Days of Real Work, Free",
-  subheading: "3-Day Free Trial",
-  body: "Give us live work, whether a set of returns, a month's bookkeeping or a batch of reconciliations, and we do it at our cost. You review the output with your own reviewer, against your own standard, before any money changes hands.",
-  cta: { label: "Start Your 3-Day Free Trial", href: "/contact" },
+  title: "Try us for three days,",
+  strong: "free",
+  body: "Give us real work: a set of returns, a month of bookkeeping or a batch of reconciliations. We do it at our cost, and your own reviewer decides whether it's good enough.",
+  cta: { label: "Start a 3-day free trial", href: "/contact" },
   points: [
-    "Real work, not a sample file",
-    "Your software, your templates",
-    "Assessed by your own reviewer",
-    "No card, no commitment",
+    "We work on live files",
+    "In your software, with your templates",
+    "Your reviewer checks the result",
+    "No card and no commitment",
   ],
 };
 
 /**
- * Testimonials — reproduced verbatim from the client's own site.
+ * Client quotes.
  *
- * Attributed by role, not by name, because that is how the client published
- * them. Do not invent names, and do not reword the quotes to fit the U.S.
- * framing: a testimonial that has been edited is no longer a testimonial.
+ * Empty on purpose. The three quotes that were here were rewritten for this
+ * site in August 2026. Two of them became a different person saying a different
+ * thing ("the close is now three days shorter"), and there is no record of a
+ * client approving any of it. The wording before that is in commit dd68d3d.
+ *
+ * Add a quote only when a client has said it and agreed in writing to be named.
+ * It then appears on the homepage by itself, above the offer of a reference call.
  */
-/*
-  Testimonials, and the credibility problem underneath them.
-
-  The brief asks to "improve testimonial credibility". The biggest lever is a
-  real name and firm against each quote, and we do not have permission for that
-  yet — so the second lever is the one applied here: stop pretending we do.
-
-  What changed:
-
-    · The wording moved off the AI framing. The second quote used to praise
-      "AI-augmented workflows", which worked directly against the brief's
-      request to stop looking like an AI company.
-
-    · The fake monogram is gone. The carousel used to derive initials from the
-      role string and render them in a gradient circle, so "CPA Firm, United
-      States" became a "CF" avatar that reads as a named person's monogram.
-      Dressing an anonymous quote as an attributed one is the specific thing
-      that makes a partner discount the whole section.
-
-    · The anonymity is now stated, alongside an offer of a reference call. A
-      CPA firm values discretion — being told "our clients asked not to be
-      named, and we will introduce you to one" is more persuasive than a vague
-      title over a fake avatar, and it moves the reader toward a conversation
-      rather than toward scrolling past.
-
-  ⚠️ Two things still need the client:
-
-    1. Sign-off on the rewritten wording. These read as things a client said.
-       If the originals were the clients' own words then ours are not, and
-       putting words in a firm's mouth is not a decision to make on their
-       behalf. If the originals were agency-written placeholders — which the
-       register strongly suggests — ours can stand.
-
-    2. Permission to attribute. Set `attribution` on any entry below and that
-       card switches to a real monogram and a named cite automatically; the
-       anonymity note hides itself once every quote is attributed. One
-       attributed quote outperforms three anonymous ones.
-*/
-
 export type Testimonial = {
   quote: string;
-  /** Job title while anonymous; the person's name once attribution is granted. */
-  name: string;
-  /** Firm descriptor while anonymous; the firm's actual name once granted. */
+  person: string;
+  /** For example "Partner". */
   role: string;
-  /**
-   * Set only when the client has written permission to name them. Presence of
-   * this flag is what switches the card from icon to monogram, so it must never
-   * be set speculatively.
-   */
-  attribution?: { person: string; firm: string; location?: string };
+  firm: string;
+  location?: string;
 };
 
-export const testimonials: Testimonial[] = [
-  {
-    quote:
-      "They work like part of our team rather than a supplier we have to manage. Our templates, our review protocol, our deadlines, and a named person we can call when something needs a decision.",
-    name: "Managing Partner",
-    role: "Regional CPA Firm",
-  },
-  {
-    quote:
-      "We could not hire a senior accountant in our market at any sensible price. ADAS placed one inside two weeks, working in our own system, and the close is now three days shorter than it was.",
-    name: "Managing Partner",
-    role: "CPA Firm, United States",
-  },
-  {
-    quote:
-      "We took them on for the season and kept them. Two tax preparers through April, both trained on our templates in the autumn, both productive from week one instead of week four.",
-    name: "Partner",
-    role: "Public Accounting Practice",
-  },
-];
+export const testimonials: Testimonial[] = [];
 
-/*
-  Shown under the carousel while any quote is unattributed. Hides itself once
-  every entry carries `attribution`.
-*/
-export const testimonialsNote = {
-  body: "Our clients are named on request, not on the website. Most CPA firms would rather not advertise that they use offshore capacity, and we respect that.",
-  offer: "Ask us and we will arrange a reference call with a firm running work like yours.",
+export const reference = {
+  title: "Talk to a firm",
+  strong: "that already works with us",
+  body: "We don't publish our clients' names. Ask, and we'll set up a call with a firm that sends us work like yours.",
   cta: { label: "Ask for a reference", href: "/contact" },
-};
-
-export const homeCta = {
-  heading: "Short of Accounting Staff?",
-  body: "Tell us the role you cannot fill and the software you run. We will tell you what it costs, how quickly we can start, and honestly whether we are the right fit, then prove it with three days of free work.",
-  cta: { label: "Start Your 3-Day Free Trial", href: "/contact" },
 };
 
 /** The band that closes every interior page. */
 export const buildCta = {
-  heading: "Let's Talk About the Role You Need Filled",
-  body: "A short conversation, then three days of free work so you can judge the output yourself.",
-  cta: { label: "Talk to Us", href: "/contact" },
+  title: "Which role",
+  strong: "do you need filled?",
+  body: "Tell us what you need and which software you use. We'll come back with a price and a start date, and you can try us for three days, free.",
+  cta: { label: "Talk to us", href: "/contact" },
 };
 
 /* ---------------------------------------------------------------------------
-   About / Who We Are/* ---------------------------------------------------------------------------
    About / Who We Are
    --------------------------------------------------------------------------- */
 
 export const about = {
-  heading: "Built for the Way U.S. and Canadian Accounting Firms Actually Work",
-  lead: "Offshore support fails when it is bolted on. It works when it is shaped around a firm's existing software, templates, review layers and deadlines, which is what we were built to do.",
-
   facts: [
     { value: "2020", label: "Founded" },
-    { value: "15+", label: "Years combined leadership experience" },
-    { value: "1,000+", label: "Engagements completed" },
     { value: "120+", label: "Accounting professionals" },
+    { value: "15+", label: "Years of combined leadership experience" },
+    { value: "1,000+", label: "Engagements completed" },
     { value: "50,000+", label: "Transactions processed monthly" },
-    { value: "3", label: "Review layers before delivery" },
+    { value: "3", label: "Checks before work reaches you" },
   ],
 
   story: {
-    eyebrow: "Our Story",
-    heading: "Started by Chartered Accountants Who Had Done the Work",
+    title: "Started in 2020",
+    strong: "by three Chartered Accountants",
     paragraphs: [
-      "ADAS Globus Pro was founded in 2020 by three practicing Chartered Accountants who had spent their careers inside audit, tax and financial reporting engagements, and had seen from the inside why offshore arrangements so often disappoint.",
-      "The pattern was consistent. Work came back technically defensible but structurally wrong: right numbers, wrong templates; complete files, no documentation trail; capacity delivered, review burden increased. Firms ended up paying for support and then paying again in partner time to make it usable.",
-      "So the firm was built the other way round. Templates, checklists, review layers and communication protocols are set up before any live work is touched, and the professionals assigned to a client learn that firm's conventions during onboarding rather than during busy season. The measure of success is simple: work that comes back ready to review, not ready to redo.",
+      "ADAS Globus Pro was founded by three practicing Chartered Accountants who had spent their careers in audit, tax and financial reporting. They had seen how offshore work usually goes wrong.",
+      "The numbers came back right, but in the wrong template. Files were finished with nothing to show how. The firm paid for the help, then paid again in partner time to make it usable.",
+      "So we set up your templates, checklists and review steps before anyone touches live work. The people assigned to you learn how your firm does things before busy season starts.",
     ],
   },
 
-  vision: {
-    heading: "Vision",
-    body: "To be the staffing partner U.S. and Canadian CPA firms choose on merit rather than on price: recognised for the quality of the professionals we place, for functioning as a genuine extension of the practices we serve, and for partnerships built on trust and professional ethics rather than on contract length.",
-  },
-  mission: {
-    heading: "Mission",
-    body: "To give U.S. and Canadian CPA, accounting and tax firms qualified accounting staff they cannot hire locally: trained on U.S. and Canadian standards, working inside your systems, supervised by Chartered Accountants, and held to Professional Integrity, Operational Excellence and Accountability on every engagement.",
-  },
+  vision: "To be the firm U.S. and Canadian CPAs choose for the quality of its people, and stay with because they trust it.",
+  mission:
+    "To give CPA, accounting and tax firms the qualified staff they can't hire locally, trained on U.S. and Canadian standards and supervised by Chartered Accountants.",
 
+  /* The ten names are the client's. */
   values: [
-    { name: "Professional Integrity", body: "We say what the work actually is, including when it is not going well." },
-    { name: "Operational Excellence", body: "Standardised workflows and checklist governance on every engagement." },
-    { name: "Client-Centric Collaboration", body: "Your conventions, your templates, your review protocol." },
-    { name: "Accountability", body: "A named engagement manager, and visible open items." },
-    { name: "Continuous Advancement", body: "Ongoing training on U.S. and Canadian standards and platform releases." },
-    { name: "Client Commitment", body: "Long-term relationships over transactional engagements." },
-    { name: "Confidentiality & Data Security", body: "A locked-down delivery environment and individually signed NDAs." },
-    { name: "Innovation & Technology", body: "Automation where it removes error, humans where judgement matters." },
-    { name: "Teamwork & Collaboration", body: "Built-in backup so leave and illness never stall a deadline." },
-    { name: "Professionalism", body: "Communication discipline your partners can put in front of a client." },
+    { name: "Professional integrity", body: "We tell you how the work is going, including when it's going badly." },
+    { name: "Operational excellence", body: "Every job runs to a written checklist." },
+    { name: "Client-centric collaboration", body: "We use your templates and your review process." },
+    { name: "Accountability", body: "One named manager answers for your work." },
+    { name: "Continuous advancement", body: "People are retrained when standards or software change." },
+    { name: "Client commitment", body: "We want to work with you for years." },
+    { name: "Confidentiality and data security", body: "Everyone signs an NDA, and no client data is saved on our computers." },
+    { name: "Innovation and technology", body: "Software does the matching, and an accountant checks it." },
+    { name: "Teamwork and collaboration", body: "A trained second person covers leave and illness." },
+    { name: "Professionalism", body: "You could forward our emails to your client." },
   ],
 };
 
@@ -471,8 +327,9 @@ export const about = {
 
 export const team = {
   hero: {
-    heading: "The Bench Behind Every Engagement",
-    lead: "People buy people. Here is who leads the firm, how the team is structured, and how many pairs of eyes a deliverable passes before it reaches yours.",
+    title: "The people",
+    strong: "behind your work",
+    lead: "Who runs the firm, how the team is set up, and who checks your work before you see it.",
   },
 
   /*
@@ -512,7 +369,7 @@ export const team = {
       chartered: true,
       credential: "CPA & Chartered Accountant",
       linkedin: "https://www.linkedin.com/in/casmitshahadas",
-      bio: "Leads the tax and compliance practice across individual, corporate, partnership and non-profit returns, and owns the technical review standard applied to every return before it leaves the delivery centre.",
+      bio: "Runs the tax practice: individual, corporate, partnership and non-profit returns. Sets the review every return has to pass before it leaves us.",
     },
     {
       name: "CA Devarshi Shah",
@@ -522,7 +379,7 @@ export const team = {
       icon: "ShieldCheck",
       chartered: true,
       linkedin: "https://www.linkedin.com/in/ca-devarshi-shah-a72b577",
-      bio: "Leads audit support and assurance delivery, including working-paper standards, substantive testing procedures and the documentation quality that a peer reviewer will hold the file to.",
+      bio: "Runs audit support. Decides how workpapers are built, how testing is documented, and what a file needs before a peer reviewer sees it.",
     },
     {
       name: "CPA/CA Arpit Shah",
@@ -533,7 +390,7 @@ export const team = {
       chartered: true,
       credential: "CPA & Chartered Accountant",
       linkedin: "https://www.linkedin.com/in/ca-arpit-shah-4a94813b",
-      bio: "Leads accounting, finance and CFO services, including month-end close delivery, management reporting and the outsourced-CFO work a growing client needs, along with the onboarding process that maps a firm's templates and conventions before live work begins.",
+      bio: "Runs accounting, finance and CFO services: month-end close, management reporting and outsourced CFO work. Also runs onboarding, where we learn your templates before live work starts.",
     },
     {
       name: "Ritesh Prajapati",
@@ -560,45 +417,26 @@ export const team = {
     },
   ],
 
-  /**
-   * CLIENT TO CONFIRM — the composition figures below are the only numbers on
-   * this page not published by the client. They are consistent with the "120+
-   * global employees" figure the client does publish, but the split between
-   * grades is an assumption and should be checked before launch.
-   */
+  /* The grades are an assumption the client has not confirmed. */
   composition: [
-    { grade: "Engagement Managers & Reviewers", detail: "Qualified accountants who own client relationships and final internal review" },
-    { grade: "Senior Accountants & Tax Seniors", detail: "Preparation of complex returns, close packages and audit sections" },
-    { grade: "Staff Accountants & Tax Associates", detail: "Transaction processing, reconciliations, schedule preparation" },
-    { grade: "Quality & Compliance", detail: "Checklist governance, security controls, platform and standards training" },
+    { grade: "Engagement managers and reviewers", detail: "Look after your account and do the final review" },
+    { grade: "Senior accountants and tax seniors", detail: "Prepare complex returns, month-end closes and audit sections" },
+    { grade: "Staff accountants and tax associates", detail: "Process transactions, reconcile accounts and build schedules" },
+    { grade: "Quality and compliance", detail: "Look after checklists, security controls and training" },
   ],
 
   reviewLayers: [
-    {
-      step: "Preparer",
-      body: "Completes the work in your software, against your templates and checklist.",
-    },
-    {
-      step: "Reviewer",
-      body: "Independent technical review of the numbers, the documentation and the standard the file has to meet.",
-    },
-    {
-      step: "Engagement Manager",
-      body: "Final internal sign-off, open items written up, and the status note that reaches your desk.",
-    },
-    {
-      step: "Your Firm",
-      body: "Your reviewer holds final judgement and sign-off. Nothing is filed or issued by us.",
-    },
+    { step: "Preparer", body: "Does the work in your software, against your templates and checklist." },
+    { step: "Reviewer", body: "Checks the numbers and the documentation. Didn't prepare the file." },
+    { step: "Engagement manager", body: "Signs it off and writes up any open questions for you." },
+    { step: "Your firm", body: "Your reviewer has the final say. We don't file or issue anything." },
   ],
 
   credentials: [
-    "Chartered Accountant-led practice leadership",
-    "Professionals trained on U.S. GAAP, IRS requirements, CRA guidance and Canadian accounting standards",
-    "AICPA and PCAOB standards applied to audit-support work",
-    "Continuous training on platform releases and annual tax law changes",
-    "Individually signed confidentiality agreements",
-    "A controlled delivery environment with monitored, least-privilege access",
+    "U.S. GAAP and IRS rules, Canadian accounting standards and CRA guidance",
+    "AICPA and PCAOB standards for audit support",
+    "Tax law changes every year, and new software releases",
+    "Your own templates and checklists, before any live work",
   ],
 };
 
@@ -609,30 +447,33 @@ export const team = {
 
 export const engagementModels = [
   {
-    name: "Part-Time",
-    body: "Set hours each week against an agreed scope. The commonest starting point: enough capacity to clear the backlog without committing to a full seat.",
-    bestFor: "Firms testing the model, or steady overflow",
-    icon: "Clock",
+    name: "Part-time",
+    body: "Set hours each week for an agreed list of work. Most firms start here.",
+    bestFor: "A steady overflow, or a first try",
   },
   {
-    name: "Full-Time",
-    body: "A professional assigned exclusively to your firm, working your hours and your queue. Same person every day, learning your clients as they go.",
-    bestFor: "Consistent year-round volume",
-    icon: "UserCheck",
+    name: "Full-time",
+    body: "One person who works only for your firm, in your hours. The same person every day.",
+    bestFor: "Steady work all year",
   },
   {
     name: "Seasonal",
-    body: "Capacity that arrives in January and stands down in May, staffed where possible by professionals who learned your templates during the autumn.",
-    bestFor: "January to April filing season",
-    icon: "CalendarCheck",
+    body: "Starts in January and finishes in May. Where we can, someone who learned your templates in the fall.",
+    bestFor: "Tax season",
   },
   {
-    name: "Dedicated Team",
-    body: "A multi-grade bench of preparers, seniors and a reviewer, for firms building a permanent offshore function rather than filling a gap.",
-    bestFor: "Firms building lasting capacity",
-    icon: "Users2",
+    name: "Dedicated team",
+    body: "Preparers, seniors and a reviewer who work only for you.",
+    bestFor: "A permanent offshore team",
   },
 ];
+
+export function getEngagementModels(region?: RegionCode | null) {
+  if (region !== "ca") return engagementModels;
+  return engagementModels.map((model) =>
+    model.name === "Seasonal" ? { ...model, body: model.body.replace("January", "February") } : model
+  );
+}
 
 /* ---------------------------------------------------------------------------
    Accounting roles — the primary "what we do" on this site.
@@ -646,78 +487,70 @@ export const engagementModels = [
 export type AccountingRole = {
   name: string;
   body: string;
-  /** What this person typically owns week to week. */
-  tasks: string[];
-  icon: string;
+  /** What this person does week to week. */
+  tasks: string;
 };
 
 export const rolesIntro = {
-  /* "Accounting" removed at the client's request (27 October). */
-  eyebrow: "The Roles We Support",
-  heading: "The People You Cannot Hire Fast Enough",
-  lead: "Every role below is an employed, trained and supervised member of our team who works inside your systems as part of yours, available part-time, full-time or for the season.",
+  /* "The Roles We Support" is the client's title (27 October). */
+  title: "The roles",
+  strong: "we support",
+  lead: "Everyone here is employed, trained and supervised by us. They work in your software as part of your team.",
 };
 
 export const accountingRoles: AccountingRole[] = [
   {
     name: "Bookkeepers",
-    body: "Day-to-day transaction processing and reconciliations, so the books are current when you need them rather than in the week before a deadline.",
-    tasks: ["Transaction coding", "Bank and card reconciliation", "Month-end tie-outs"],
-    icon: "Calculator",
+    body: "Keep the books current every week, so there's no catching up before a deadline.",
+    tasks: "Transaction coding, bank and card reconciliations, month-end tie-outs",
   },
   {
-    name: "Staff & Junior Accountants",
-    body: "Schedule preparation, journals and close support for firms whose seniors are spending too much time on work a staff accountant should own.",
-    tasks: ["Supporting schedules", "Journal entries", "Close checklist"],
-    icon: "ClipboardList",
+    name: "Staff and junior accountants",
+    body: "Prepare the schedules and journals your seniors shouldn't be spending time on.",
+    tasks: "Supporting schedules, journal entries, close checklists",
   },
   {
-    name: "Senior Accountants",
-    body: "Full month-end close, management accounts and the judgement calls that come with them, reporting into your manager or controller.",
-    tasks: ["Full close ownership", "Management accounts", "Variance analysis"],
-    icon: "BarChart3",
+    name: "Senior accountants",
+    body: "Run the month-end close and report to your manager or controller.",
+    tasks: "Full close, management accounts, variance analysis",
   },
   {
-    name: "AP / AR Specialists",
-    body: "Invoice processing, approval workflows, collections support and ageing analysis for firms running client accounting services at volume.",
-    tasks: ["Invoice processing", "Payment runs", "Ageing and collections"],
-    icon: "Workflow",
+    name: "AP and AR specialists",
+    body: "Process invoices, get approvals, run payments and chase what's owed.",
+    tasks: "Invoice processing, payment runs, aging and collections",
   },
   {
-    name: "Payroll Support",
-    body: "Payroll processing and filings across federal, state, provincial and local jurisdictions, including multi-state, multi-province and shift-based workforces.",
-    tasks: ["Payroll runs", "940 / 941 filings", "W-2, 1099 and T4 slips"],
-    icon: "Users",
+    name: "Payroll support",
+    body: "Run payroll and file it with federal, state, provincial and local authorities, including for shift workers.",
+    tasks: "Payroll runs, Forms 940 and 941, W-2s, 1099s and T4s",
   },
   {
-    name: "Audit Support",
-    body: "Working papers, substantive testing and control documentation prepared to your firm's own methodology and templates.",
-    tasks: ["Working papers", "Substantive testing", "Control documentation"],
-    icon: "ShieldCheck",
+    name: "Audit support",
+    body: "Prepare workpapers and testing in your methodology and templates.",
+    tasks: "Workpapers, substantive testing, control documentation",
   },
   {
-    name: "Accounting Managers & Controllers",
-    body: "Controller-level oversight for firms that need someone owning the close and the reporting calendar rather than executing individual tasks.",
-    tasks: ["Close ownership", "Reporting calendar", "Reviewing our own team"],
-    icon: "Landmark",
+    name: "Accounting managers and controllers",
+    body: "Take charge of the close and the reporting calendar, and review the rest of the team.",
+    tasks: "Close, reporting calendar, review",
   },
 ];
 
 export function getAccountingRoles(region?: RegionCode | null): AccountingRole[] {
   return accountingRoles.map((role) => {
-    if (role.name !== "Payroll Support") return role;
+    if (role.name !== "Payroll support") return role;
     if (region === "us") {
       return {
         ...role,
-        body: "Payroll processing and filings across federal, state and local jurisdictions, including multi-state and shift-based workforces.",
-        tasks: ["Payroll runs", "940 / 941 filings", "W-2 and 1099 filings"],
+        body: "Run payroll and file it with federal, state and local authorities, including for shift workers and staff in several states.",
+        tasks: "Payroll runs, Forms 940 and 941, W-2s and 1099s",
       };
     }
     if (region === "ca") {
       return {
         ...role,
-        body: "Payroll processing and remittances across federal and provincial jurisdictions, including multi-province and shift-based workforces.",
-        tasks: ["Payroll runs", "PD7A remittances", "T4, T4A and T5 slips"],
+        body: "Run payroll and remit to federal and provincial authorities, including for shift workers and staff in several provinces.",
+        tasks: "Payroll runs, PD7A remittances, T4, T4A and T5 slips",
       };
     }
     return role;
@@ -725,66 +558,31 @@ export function getAccountingRoles(region?: RegionCode | null): AccountingRole[]
 }
 
 /**
- * Tax preparation and review, for both countries.
- *
- * Replaces the separate "Tax Preparers" and "Tax Reviewers" cards, per the
- * client's 17 October document: one card in the layout of their mockup, a U.S.
- * column and a Canadian column, each headed "Preparation & Review" rather than
- * the mockup's "Tax Preparers". It sits in the roles grid where the two old
- * cards were, two columns wide. See components/sections/AccountingRoles.tsx.
- *
- * The heading and the "Form numbers" and "Key focus" rows are the mockup's.
- * Its body copy is not: it said "our software is built to help you", and ADAS
- * Globus Pro does not sell software. The professionals work in the firm's own.
- *
- * No task chips, unlike the other role cards. The card is already taller than
- * the one beside it in the grid, and the chips pushed the gap past what the
- * neighbouring card could absorb; the review step they named is in each
- * country's copy instead.
+ * Tax preparation and review, for both countries, one entry per country as the
+ * client's 17 October mockup had it. It sits in the list of roles.
  */
 export const taxDesk = {
-  eyebrow: "Tax Preparers & Reviewers",
-  heading: "Trusted by Professionals in the U.S. and Canada",
-  lead: "Return preparation and a second technical review for firms in both countries, inside your own tax software.",
-  icon: "Receipt",
+  name: "Tax preparers and reviewers",
+  body: "Prepare returns in your tax software. A second person reviews each one before you see it.",
   countries: [
     {
       code: "US" as CountryIso,
       region: "us" as RegionCode,
-      title: "U.S. Tax Preparation & Review",
-      body: "Returns across 1040, 1120, 1120-S, 1065, 1041 and 990, prepared review-ready with diagnostics cleared, then given a second technical review before they reach your partner.",
+      title: "U.S. returns",
       forms: "1040, 1120, 1120-S, 1065, 1041 and 990",
-      focus: "Faster workflow and IRS compliance",
     },
     {
       code: "CA" as CountryIso,
       region: "ca" as RegionCode,
-      title: "Canadian Tax Preparation & Review",
-      body: "Returns for T1, T2 and T3, covering individuals, corporations and trusts, prepared to CRA requirements, then given a second technical review before they reach your partner.",
-      forms: "T1, T2 and T3 (individuals, corporations and trusts)",
-      focus: "Accuracy and CRA compliance",
+      title: "Canadian returns",
+      forms: "T1, T2 and T3, for individuals, corporations and trusts",
     },
   ],
 };
 
 export function getTaxDesk(region?: RegionCode | null) {
-  if (region === "us") {
-    return {
-      ...taxDesk,
-      heading: "U.S. Tax Preparation & Review",
-      lead: "Review-ready federal, multi-state and specialist returns prepared in your U.S. tax software and checked by a second reviewer.",
-      countries: [taxDesk.countries[0]],
-    };
-  }
-  if (region === "ca") {
-    return {
-      ...taxDesk,
-      heading: "Canadian Tax Preparation & Review",
-      lead: "Review-ready T1, T2, T3, T5013 and GST/HST returns prepared in your Canadian tax software and checked to CRA requirements.",
-      countries: [taxDesk.countries[1]],
-    };
-  }
-  return taxDesk;
+  if (!region) return taxDesk;
+  return { ...taxDesk, countries: taxDesk.countries.filter((c) => c.region === region) };
 }
 
 /* ---------------------------------------------------------------------------
@@ -806,7 +604,7 @@ export const costAdvantage = {
   avoided: [
     {
       item: "Benefits and payroll taxes",
-      note: "Health cover, 401(k) or RRSP match, FICA, CPP and EI",
+      note: "Health insurance, 401(k) or RRSP match, FICA, CPP and EI",
     },
     {
       item: "Recruiting",
@@ -833,7 +631,7 @@ export function getCostAdvantageContent(region?: RegionCode | null) {
     return {
       ...costAdvantage,
       avoided: [
-        { item: "Benefits and payroll taxes", note: "Health cover, 401(k) match, FICA" },
+        { item: "Benefits and payroll taxes", note: "Health insurance, 401(k) match, FICA" },
         ...costAdvantage.avoided.slice(1),
       ],
     };
@@ -858,60 +656,37 @@ export function getCostAdvantageContent(region?: RegionCode | null) {
    --------------------------------------------------------------------------- */
 
 export const technology = {
-  heading: "Security & Technology",
-  subheading:
-    "Your Clients' Financial Data, Handled Under Controls a CPA Firm Can Put in Front of a Peer Reviewer",
-  intro: [
-    "The first question a partner asks is not what software we run. It is where the data goes, who can reach it, and what happens on the day someone leaves. Those are the answers below.",
-    "Our professionals work in a locked-down remote environment: your systems, our controls, nothing resting on a local machine. The technology matters, but it is in service of that, not the other way round.",
-  ],
+  title: "How we protect",
+  strong: "your clients' data",
+  lead: "Partners ask us three things first: where the data goes, who can reach it, and what happens when someone leaves. Here are the answers.",
+  description:
+    "Where client data sits, who can reach it and what stops it leaving: secure remote desktop, disabled USB ports, restricted access, 24/7 monitoring, SOC 2 and ISO/IEC 27001.",
 
-  /*
-    The real, physical controls the client named in the 24 August brief. These
-    are specific and checkable, which is exactly why they replaced the previous
-    generic "enterprise-grade security" copy.
-  */
+  /* The physical controls the client named in the 24 August brief. */
   controls: [
     {
-      title: "Secure remote desktop environment",
-      body: "Work happens inside a controlled remote session against your systems. No client data is stored on the workstation in front of the professional.",
-      icon: "Cloud",
+      title: "Secure remote desktop",
+      body: "Our people work on your systems through a controlled remote session. No client data is stored on the computer in front of them.",
     },
     {
       title: "USB and data ports disabled",
-      body: "Removable media is blocked at the device level. There is no route for a file to leave on a memory stick.",
-      icon: "Lock",
+      body: "Removable drives are blocked on every machine, so a file can't be copied to a memory stick.",
     },
     {
-      title: "Restricted physical access",
-      body: "The delivery floor is access-controlled. Entry is limited to staff assigned to client work.",
-      icon: "KeyRound",
+      title: "Restricted access to the floor",
+      body: "Only staff assigned to client work can enter the area where it's done.",
     },
     {
       title: "24/7 monitoring",
-      body: "The environment is monitored around the clock, so an anomaly is caught when it happens rather than at the next review.",
-      icon: "ShieldCheck",
+      body: "The environment is watched around the clock, so something unusual is picked up when it happens.",
     },
     {
-      title: "Confidentiality agreements and access control",
-      body: "NDAs signed at organisation level and individually by every professional on your engagement, with least-privilege access provisioned per engagement and revoked on exit.",
-      icon: "FileSignature",
+      title: "NDAs and limited access",
+      body: "The firm signs a confidentiality agreement, and so does every person on your work. Each one gets only the access the job needs, and loses it when they leave.",
     },
     {
-      title: "Layered review before delivery",
-      body: "Preparer, reviewer and engagement manager sign off before anything reaches your desk.",
-      icon: "CheckCheck",
-    },
-  ],
-
-  capabilities: [
-    { title: "Remote access to your own environment", icon: "Plug" },
-    { title: "General ledger, tax, payroll and workpaper platforms", icon: "Database" },
-    { title: "Multi-entity, multi-state and multi-province reporting", icon: "Layers" },
-    { title: "Reporting packs to your format and calendar", icon: "BarChart3" },
-    {
-      title: "Automation used where it removes error, not as a selling point",
-      icon: "Sparkles",
+      title: "Three checks before delivery",
+      body: "The preparer, a reviewer and the engagement manager sign off before anything reaches you.",
     },
   ],
 };
@@ -986,7 +761,7 @@ export const certifications: Certification[] = [
     name: "AICPA / SOC 2",
     scope: "Security, availability and confidentiality",
     detail:
-      "An independent auditor has tested the controls we describe on this page, rather than taking our word for them.",
+      "An independent auditor has tested the controls we describe here.",
     icon: "BadgeCheck",
     /* ⚠️ CLIENT TO SUPPLY: report type (Type I or Type II), the period covered
        and the auditing firm. A CPA firm will ask for the report itself during
@@ -995,9 +770,9 @@ export const certifications: Certification[] = [
   },
   {
     name: "ISO/IEC 27001",
-    scope: "Information Security Management",
+    scope: "Information security management",
     detail:
-      "The international standard for managing information security: documented policy, assessed risk, defined controls, and an audit that checks we still follow them.",
+      "The international standard for managing information security, with an audit that checks we still follow it.",
     icon: "ShieldCheck",
     /* ⚠️ CLIENT TO SUPPLY: certificate number and the issuing registrar. Set
        them here and the verification line appears on both badges. */
@@ -1013,57 +788,51 @@ export const certifications: Certification[] = [
    --------------------------------------------------------------------------- */
 
 export const trustStrip = {
-  eyebrow: "Trust & Compliance",
-  heading: "Your Clients' Data, Under Controls You Can Verify",
-  lead: "Every professional works inside a locked-down environment. Nothing rests on a local machine, and nothing leaves on a memory stick.",
+  title: "What protects",
+  strong: "your clients' data",
+  lead: "Our people work on your systems in a locked-down environment. Nothing is saved on their computers, and nothing leaves on a memory stick.",
   items: [
-    { title: "Secure remote desktop environment", icon: "Cloud" },
-    { title: "USB and data ports disabled", icon: "Lock" },
-    { title: "Restricted physical access", icon: "KeyRound" },
-    { title: "24/7 monitoring", icon: "ShieldCheck" },
-    { title: "NDAs and least-privilege access control", icon: "FileSignature" },
+    "Secure remote desktop",
+    "USB and data ports disabled",
+    "Restricted access to the floor",
+    "24/7 monitoring",
+    "NDAs, and access limited to what the job needs",
   ],
   cta: { label: "How we handle your data", href: "/technology-and-security" },
 };
 
 /* ---------------------------------------------------------------------------
-   How we work/* ---------------------------------------------------------------------------
-   How we work/* ---------------------------------------------------------------------------
    How we work
    --------------------------------------------------------------------------- */
 
 export const workflow = {
-  eyebrow: "How It Works",
-  /* Split for SectionHeading, which renders the accent half in the gradient. */
-  title: "From First Call to",
-  accent: "Working Together",
-  lead: "No long procurement exercise. A conversation, a free trial, then capacity.",
+  title: "What happens",
+  strong: "after you call",
   steps: [
     {
-      title: "Talk to Us",
-      duration: "Day 1",
-      body: "Tell us the role, the volume and the software. We tell you honestly whether we can help and what it would cost.",
+      when: "Day 1",
+      title: "We talk",
+      body: "You tell us the role, the volume and the software. We tell you the price, or tell you it isn't a fit.",
     },
     {
-      title: "3-Day Free Trial",
-      duration: "Days 2 to 5",
-      body: "We take on real work at our cost. You judge the output against your own standard, with your own reviewer, before any money changes hands.",
+      when: "Days 2 to 5",
+      title: "Three free days",
+      body: "We do real work for you at our cost. Your own reviewer checks it against your own standard.",
     },
     {
-      title: "Match and Onboard",
-      duration: "Weeks 1 to 2",
-      body: "Your professional is selected, signs engagement-level NDAs, and is briefed on your templates, checklists and conventions before touching live work.",
+      when: "Weeks 1 to 2",
+      title: "We match and onboard",
+      body: "We pick the right person. They sign an NDA and learn your templates and checklists before any live work.",
     },
     {
-      title: "Working Together",
-      duration: "Ongoing",
-      body: "Daily timesheets, a weekly task plan and a named engagement manager. Volume flexes with your season; the review protocol does not change.",
+      when: "After that",
+      title: "Work starts",
+      body: "You get a timesheet every day, a task plan every week and one named manager to call.",
     },
   ],
 };
 
 /* ---------------------------------------------------------------------------
-   FAQs/* ---------------------------------------------------------------------------
    FAQs — grouped, expanded, and rewritten for U.S. questions. The global
    site's set is generic; a U.S. partner's real objections are about
    confidentiality rules, peer review, data location and who signs.
@@ -1076,116 +845,116 @@ export const faqs: FaqGroup[] = [
     group: "General",
     items: [
       {
-        q: "What does ADAS Globus Pro actually do?",
-        a: "We give U.S. and Canadian CPA, accounting and tax firms qualified accounting staff (bookkeepers, accountants, tax preparers, reviewers, payroll and audit support) who work inside your software as part of your team. Part-time, full-time or just for the season. The work is prepared to your templates and returned for your review.",
+        q: "What does ADAS Globus Pro do?",
+        a: "We give CPA, accounting and tax firms in the U.S. and Canada qualified accounting staff: bookkeepers, accountants, tax preparers and reviewers, payroll and audit support. They work in your software and use your templates, and the work comes back to you for review. You can have them part-time, full-time or for the season.",
       },
       {
         q: "Are you a CPA firm?",
-        a: "No. ADAS Globus Pro is a staffing partner, not a licensed CPA firm. We do not sign returns, issue audit opinions, or practice public accounting in any U.S. state or Canadian province. Your firm keeps the client relationship, the professional judgement and the final sign-off on everything we prepare.",
+        a: "No. ADAS Globus Pro is a staffing partner, not a licensed CPA firm. We do not sign returns, issue audit opinions, or practice public accounting in any U.S. state or Canadian province. Your firm keeps the client relationship, the professional judgment and the final sign-off on everything we prepare.",
       },
       {
         q: "Who are your typical clients?",
-        a: "CPA firms, accounting firms and tax practices in the U.S. and Canada, most commonly between two and fifty professionals, where the partners are doing preparation work because the firm cannot hire fast enough. We also support corporate finance teams, but CPA and tax firms are the core of what we do.",
+        a: "CPA firms, accounting firms and tax practices, usually with two to fifty professionals, where partners are preparing returns because the firm can't hire fast enough. We also work with corporate finance teams.",
       },
       {
         q: "Who runs ADAS Globus Pro?",
-        a: "Chartered Accountants. The firm is owned and run by qualified CAs, not by a sales organisation with an accounting department attached. It matters day to day: the person setting your review protocol has closed books and reviewed returns, so scoping conversations happen in your vocabulary and the work is supervised by someone who can tell good output from plausible output.",
+        a: "Practicing Chartered Accountants own and run it. The person who sets up your review process has closed books and reviewed returns, and knows what good work looks like.",
       },
     ],
   },
   {
-    group: "Working Together",
+    group: "Working together",
     items: [
       {
         q: "Do we have to change our software?",
-        a: "No, that is the point. We work inside your existing environment: QuickBooks Online or Desktop, Xero, Sage Intacct, NetSuite, and the tax stack on top of it, such as UltraTax, Drake, ProSeries, Lacerte and CCH Axcess. There is no migration, no parallel chart of accounts, and nothing your clients would notice.",
+        a: "No. We work in what you have: QuickBooks Online or Desktop, Xero, Sage Intacct or NetSuite for the books, and UltraTax, Drake, ProSeries, Lacerte, CCH Axcess, Taxprep or ProFile for returns. There's nothing to migrate, and your clients won't notice a change.",
       },
       {
         q: "How long does onboarding take?",
-        a: "Days rather than months. The 3-day free trial normally happens in the first week, so you have judged our output before onboarding properly begins. From there, a professional is matched, briefed on your templates and working on live volume inside two weeks.",
+        a: "About two weeks. The free trial usually happens in the first week, so you've seen our work before onboarding starts. Then we match someone to you, teach them your templates and start on live work.",
       },
       {
-        q: "What engagement models do you offer?",
-        a: "Four: part-time against an agreed scope, full-time exclusively to your firm, seasonal for the January-to-April peak, and a dedicated multi-grade team for firms building a permanent offshore function. Part-time is the commonest starting point. Most firms do not need a whole seat on day one.",
+        q: "What are the ways to work with you?",
+        a: "Four: part-time for an agreed list of work, full-time for your firm only, seasonal for tax season, or a dedicated team with its own preparers, seniors and reviewer. Most firms start part-time.",
       },
       {
         q: "How do we communicate day to day?",
-        a: "Through a named engagement manager, in whichever channel your firm already uses: email, Teams, Slack or your practice management tool. You receive daily timesheets and a weekly task plan, so the work is visible without you having to ask.",
+        a: "Through one named manager, by email, Teams, Slack or whatever your firm uses. You get a timesheet every day and a task plan every week.",
       },
       {
-        q: "Can you handle busy-season volume?",
-        a: "Yes, and it is the most common reason firms engage us. Capacity scales into January and back out in May. Where possible the professionals staffing your season are the ones who learned your templates during the autumn, so they are productive from the first week rather than the fourth.",
+        q: "Can you handle busy season?",
+        a: "Yes, and it's the most common reason firms come to us. Extra people start in January and finish in May. Where we can, we give you people who learned your templates in the fall, so they're useful in the first week.",
       },
       {
-        q: "What if the work is not up to our standard?",
-        a: "The free trial exists precisely so you find that out before committing anything. If the output does not meet your standard in those three days, you walk away having spent nothing. In a live engagement, rework on our error is on us, and repeat issues are addressed at the engagement-manager level rather than passed back to the preparer.",
+        q: "What if the work isn't up to our standard?",
+        a: "If you see that in the three-day trial, you walk away having paid nothing. After that, we redo our own mistakes at our cost. If a problem repeats, the engagement manager deals with it.",
       },
     ],
   },
   {
-    group: "Security & Confidentiality",
+    group: "Security and confidentiality",
     items: [
       {
-        q: "Where does our client data actually sit?",
-        a: "Inside your systems, or in a cloud environment you have approved. We do not take copies onto local devices, personal storage or removable media. Access is provisioned per engagement on a least-privilege basis, reviewed when assignments change, and revoked on exit.",
+        q: "Where is our client data kept?",
+        a: "In your systems, or in a cloud environment you have approved. We don't copy it to our computers, personal storage or removable drives. Each person gets only the access the job needs, and loses it when they leave the job.",
       },
       {
-        q: "How does this work with our confidentiality obligations?",
-        a: "Confidentiality agreements are signed at organisation level and individually by every professional assigned to your engagement. Firms subject to AICPA or provincial CPA confidentiality rules around disclosing client information to a third-party service provider should follow their own client-consent process, and we will supply whatever documentation your compliance review requires.",
+        q: "How does this fit with our confidentiality obligations?",
+        a: "We sign a confidentiality agreement as a firm, and so does every person assigned to you. If AICPA or provincial CPA rules require you to get client consent before sharing information with a service provider, follow your own process. We'll give you whatever documents your compliance review needs.",
       },
       {
-        q: "What physical and technical controls are in place?",
-        a: "Work happens in a secure remote desktop environment against your systems, so no client data rests on the workstation in front of the professional. USB and data ports are disabled at device level, the delivery floor is access-controlled and limited to staff assigned to client work, and the environment is monitored 24/7. Access is provisioned per engagement on a least-privilege basis and revoked on exit.",
+        q: "What controls do you have in place?",
+        a: "Work happens in a secure remote desktop on your systems, so no client data is stored on the computer in front of our staff. USB and data ports are disabled. Only people assigned to client work can enter the floor, and the environment is monitored 24/7.",
       },
       {
         q: "What certifications do you hold?",
-        a: "AICPA/SOC 2 and ISO/IEC 27001. SOC 2 means an independent auditor has tested the controls described on this page rather than taking our word for them; ISO/IEC 27001 is the international standard for information security management: documented policy, assessed risk, defined controls, and a recurring audit that checks we still follow them. Ask us and we will send the certification documentation for your file.",
+        a: "AICPA/SOC 2 and ISO/IEC 27001. For SOC 2, an independent auditor has tested our controls. ISO/IEC 27001 is the international standard for managing information security, and it is audited regularly. Ask, and we'll send you the documents for your file.",
       },
       {
-        q: "Can you support our peer review or client due diligence?",
-        a: "Yes, and it is a routine request rather than an unusual one. We will provide our certification documentation, our access model and the confidentiality arrangements covering your engagement, in whatever format your reviewer wants them. We also support client-side SOC 2 readiness and control testing as an audit-support service.",
+        q: "Can you help with our peer review or due diligence?",
+        a: "Yes. We'll send our certification documents, who has access to what, and the confidentiality agreements that cover your work. We can also help your own clients get ready for SOC 2, as an audit support service.",
       },
     ],
   },
   {
-    group: "Quality & Accountability",
+    group: "Quality",
     items: [
       {
-        q: "How do you ensure accuracy?",
-        a: "Three layers before anything reaches you: the preparer completes the work against your checklist, an independent reviewer checks the numbers and the documentation, and the engagement manager gives final internal sign-off with open items written up. Automation handles first-pass categorisation and reconciliation matching so human review time goes to judgement rather than data entry.",
+        q: "How do you make sure the work is right?",
+        a: "It's checked three times. The preparer works through your checklist, a second person reviews the numbers and the documentation, and the engagement manager signs it off with any open questions written up. Software does the first pass on coding and matching, so our reviewers can spend their time on the exceptions.",
       },
       {
-        q: "Who is accountable if something goes wrong?",
-        a: "The named engagement manager on your account. Issues are raised in writing with what happened, what was corrected and what changed in the process, rather than absorbed quietly and repeated next month.",
+        q: "Who is responsible if something goes wrong?",
+        a: "The named engagement manager on your account. You get it in writing: what happened, what we corrected and what we changed so it doesn't happen again.",
       },
       {
         q: "Will the same people stay on our account?",
-        a: "Yes, that is the model. Continuity is what makes an offshore team useful rather than merely cheap. Every engagement also has a trained second, so planned leave or illness does not stall a deadline.",
+        a: "Yes. A second person is trained on your work too, so leave or illness doesn't hold up a deadline.",
       },
       {
-        q: "What is your turnaround time?",
-        a: "Agreed at scoping and tracked against it, because it depends on the work: routine reconciliations and bookkeeping typically run on an overnight cycle, while returns and close packages are scheduled against your filing and reporting calendar.",
+        q: "How fast do you turn work around?",
+        a: "We agree it with you at the start and track it. Reconciliations and bookkeeping usually come back overnight. Returns and month-end closes are scheduled around your filing dates.",
       },
     ],
   },
   {
-    group: "Pricing & Contracts",
+    group: "Pricing and contracts",
     items: [
       {
-        q: "How is pricing structured?",
-        a: "By engagement model: a monthly rate for dedicated or part-time capacity, or scoped pricing for defined project work. Pricing is set against the scope agreed at discovery, so it does not move because a month was busier than expected.",
+        q: "How do you charge?",
+        a: "A monthly rate for part-time or dedicated staff, or a fixed price for a project. We set it against the work we agree at the start, so it doesn't go up because a month was busier than expected.",
       },
       {
-        q: "Can we try before committing?",
-        a: "Yes. Three days of real work, free. We agree the deliverable, the turnaround and the review protocol up front, you assess the output with your own reviewer, and no money changes hands either way. There is no card and no commitment.",
+        q: "Can we try you first?",
+        a: "Yes, for three days, free. We agree the work and the turnaround up front, and your own reviewer checks the result. There's no card and no commitment.",
       },
       {
-        q: "Are we locked into a long contract?",
-        a: "No. Both long-term and flexible arrangements are available, and seasonal engagements are scoped to the season. We would rather earn the renewal than enforce a term.",
+        q: "Is there a long contract?",
+        a: "Only if you want one. Long-term and flexible arrangements are both available, and seasonal work is agreed for the season.",
       },
       {
-        q: "How much does outsourcing actually save?",
-        a: "Depending on the role and the engagement, firms commonly see 60% or more against the cost of an equivalent full-time hire, and that comparison is not just salary. It also removes benefits and payroll taxes, recruiting fees, weeks of onboarding before the first billable return, and the cost of a hire that does not work out. We will put a specific number against your specific role on the call rather than leave you with a brochure figure.",
+        q: "How much could we save?",
+        a: "Depending on the role and how you work with us, firms commonly see 60% or more against the full cost of a local full-time hire. That includes benefits, payroll taxes, recruiting fees and the weeks before a new hire is productive. We'll work out the number for your role on the first call.",
       },
     ],
   },
@@ -1248,13 +1017,13 @@ export type SoftwareTool = { name: string; logo?: string };
   is worse than typeset, so they render as names too.
 */
 export const softwareStack: Record<string, SoftwareTool[]> = {
-  "Accounting & Bookkeeping": [
+  "Accounting": [
     { name: "QuickBooks Online & Desktop", logo: "/assets/software/quickbooks.webp" },
     { name: "Xero", logo: "/assets/software/xero.webp" },
     { name: "Sage Intacct", logo: "/assets/software/sage.webp" },
     { name: "NetSuite" },
   ],
-  "Tax Preparation": [
+  "Tax": [
     { name: "UltraTax CS" },
     { name: "Drake Tax", logo: "/assets/software/drake-tax.webp" },
     { name: "ProSeries", logo: "/assets/software/proseries.webp" },
@@ -1264,12 +1033,12 @@ export const softwareStack: Record<string, SoftwareTool[]> = {
     { name: "Taxprep" },
     { name: "ProFile" },
   ],
-  "Audit & Workpapers": [
+  "Workpapers": [
     { name: "CaseWare", logo: "/assets/software/caseware.webp" },
     { name: "SafeSend" },
     { name: "Suralink" },
   ],
-  "Payroll & Payables": [
+  "Payroll and payables": [
     { name: "Gusto", logo: "/assets/software/gusto.webp" },
     { name: "ADP", logo: "/assets/software/adp.webp" },
     { name: "Paychex", logo: "/assets/software/paychex.webp" },
@@ -1285,8 +1054,8 @@ export const softwareFlat: SoftwareTool[] = Object.values(softwareStack).flat();
 export function getSoftwareStack(region?: RegionCode | null): Record<string, SoftwareTool[]> {
   if (region === "us") {
     return {
-      "Accounting & Bookkeeping": softwareStack["Accounting & Bookkeeping"],
-      "U.S. Tax Preparation": [
+      "Accounting": softwareStack["Accounting"],
+      "Tax": [
         { name: "UltraTax CS" },
         { name: "Drake Tax", logo: "/assets/software/drake-tax.webp" },
         { name: "ProSeries", logo: "/assets/software/proseries.webp" },
@@ -1294,29 +1063,29 @@ export function getSoftwareStack(region?: RegionCode | null): Record<string, Sof
         { name: "CCH Axcess" },
         { name: "Lacerte" },
       ],
-      "Audit & Workpapers": softwareStack["Audit & Workpapers"],
-      "Payroll & Payables": softwareStack["Payroll & Payables"],
+      "Workpapers": softwareStack["Workpapers"],
+      "Payroll and payables": softwareStack["Payroll and payables"],
     };
   }
   if (region === "ca") {
     return {
-      "Accounting & Bookkeeping": [
+      "Accounting": [
         { name: "QuickBooks Online & Desktop", logo: "/assets/software/quickbooks.webp" },
         { name: "Xero", logo: "/assets/software/xero.webp" },
         { name: "Sage", logo: "/assets/software/sage.webp" },
         { name: "NetSuite" },
       ],
-      "Canadian Tax Preparation": [
+      "Tax": [
         { name: "Taxprep" },
         { name: "Cantax" },
         { name: "ProFile" },
         { name: "DT Max" },
       ],
-      "Assurance & Workpapers": [
+      "Workpapers": [
         { name: "CaseWare", logo: "/assets/software/caseware.webp" },
         { name: "Suralink" },
       ],
-      "Payroll & Payables": [
+      "Payroll and payables": [
         { name: "Wagepoint" },
         { name: "ADP Canada", logo: "/assets/software/adp.webp" },
         { name: "Payworks" },
@@ -1326,22 +1095,6 @@ export function getSoftwareStack(region?: RegionCode | null): Record<string, Sof
     };
   }
   return softwareStack;
-}
-
-export function getTechnologyTeaser(region?: RegionCode | null) {
-  if (region === "us") {
-    return {
-      ...technologyTeaser,
-      body: "Our professionals work in the platforms U.S. firms actually run: general ledger, IRS tax preparation, workpapers and payroll. You do not migrate, you do not retrain your staff, and your clients never see a change in how their work is handled.",
-    };
-  }
-  if (region === "ca") {
-    return {
-      ...technologyTeaser,
-      body: "Our professionals work in the platforms Canadian CPA firms actually run: general ledger, CRA tax preparation, CaseWare workpapers and Canadian payroll. You do not migrate, you do not retrain your staff, and your clients never see a change in how their work is handled.",
-    };
-  }
-  return technologyTeaser;
 }
 
 /**
@@ -1383,45 +1136,45 @@ export const caProvinces = [
   near the top rather than buried under service-line names.
 */
 export const serviceInterests = [
-  "Part-time accounting support",
-  "Full-time dedicated professional",
-  "Busy-season surge capacity",
-  "Bookkeeping & month-end close",
-  "U.S. tax preparation (1040 / 1120 / 1065)",
-  "Canadian tax preparation (T1 / T2 / T3)",
+  "Part-time staff",
+  "Full-time staff",
+  "Extra staff for tax season",
+  "Bookkeeping and month-end close",
+  "U.S. tax returns (1040, 1120, 1065)",
+  "Canadian tax returns (T1, T2, T3)",
   "Tax review",
-  "Audit support & workpapers",
-  "Payroll or AP/AR support",
-  "Not sure yet, advise me",
+  "Audit support",
+  "Payroll, AP or AR",
+  "Not sure yet",
 ];
 
 export function getServiceInterests(region?: RegionCode | null): string[] {
   if (region === "ca") {
     return [
-      "Part-time accounting support",
-      "Full-time dedicated professional",
-      "Busy-season surge capacity",
-      "Bookkeeping & month-end close",
-      "Canadian tax preparation (T1 / T2 / T3)",
-      "GST/HST & indirect tax compliance",
+      "Part-time staff",
+      "Full-time staff",
+      "Extra staff for tax season",
+      "Bookkeeping and month-end close",
+      "Canadian tax returns (T1, T2, T3)",
+      "GST/HST and provincial sales tax",
       "Tax review",
-      "Assurance & CaseWare workpapers",
-      "Canadian payroll or AP/AR support",
-      "Not sure yet, advise me",
+      "Assurance and CaseWare files",
+      "Payroll, AP or AR",
+      "Not sure yet",
     ];
   }
   if (region === "us") {
     return [
-      "Part-time accounting support",
-      "Full-time dedicated professional",
-      "Busy-season surge capacity",
-      "Bookkeeping & month-end close",
-      "U.S. tax preparation (1040 / 1120 / 1065)",
-      "Multi-state SALT & nexus compliance",
+      "Part-time staff",
+      "Full-time staff",
+      "Extra staff for tax season",
+      "Bookkeeping and month-end close",
+      "U.S. tax returns (1040, 1120, 1065)",
+      "Multi-state tax and nexus",
       "Tax review",
-      "Audit support & workpapers",
-      "Payroll or AP/AR support",
-      "Not sure yet, advise me",
+      "Audit support",
+      "Payroll, AP or AR",
+      "Not sure yet",
     ];
   }
   return serviceInterests;

@@ -1,28 +1,34 @@
 import type { Metadata } from "next";
-import { Check } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
 import PageBanner from "@/components/PageBanner";
-import Reveal, { RevealGroup, RevealItem } from "@/components/Reveal";
+import Paper from "@/components/Paper";
 import SectionHeading from "@/components/SectionHeading";
 import CTA from "@/components/sections/CTA";
 import ServicesGrid from "@/components/sections/ServicesGrid";
 import Workflow from "@/components/sections/Workflow";
+import { paperFor } from "@/lib/papers";
 import { localizePath, regionAlternates, schemaAreaServed, type RegionCode } from "@/lib/regions";
 import { getServices, getServicesIntro } from "@/lib/services-data";
 import { site } from "@/lib/site";
 
 export function getServicesMetadata(region?: RegionCode | null): Metadata {
-  const intro = getServicesIntro(region);
   const title =
     region === "us"
-      ? "U.S. Services: Accounting, Tax, Audit & Offshore Staffing"
+      ? "Services for U.S. CPA Firms: Accounting, Tax, Audit and Staffing"
       : region === "ca"
-        ? "Canadian Services: Accounting, CRA Tax, Assurance & Staffing"
-        : "Our Expertise: Accounting, Tax, Audit & Hiring Services";
+        ? "Services for Canadian CPA Firms: Accounting, Tax, Assurance and Staffing"
+        : "Services: Accounting, Tax, Audit and Staffing for CPA Firms";
+
+  const firms =
+    region === "us"
+      ? "U.S. CPA firms"
+      : region === "ca"
+        ? "Canadian CPA firms"
+        : "U.S. and Canadian CPA firms";
 
   return {
     title,
-    description: intro.body,
+    description: `Bookkeeping and close, tax preparation, audit support and dedicated accountants for ${firms}. Our own staff, in your software, checked three times.`,
     alternates: regionAlternates("/services", region),
   };
 }
@@ -30,49 +36,31 @@ export function getServicesMetadata(region?: RegionCode | null): Metadata {
 export default function ServicesPageView({ region }: { region?: RegionCode | null }) {
   const intro = getServicesIntro(region);
   const list = getServices(region);
+  const paper = paperFor("dynamic-solutions-suite", region);
 
   return (
     <>
       <PageBanner
-        eyebrow="Our Expertise"
-        title={intro.subheading}
+        title="Accounting, tax and audit work"
+        strong="for CPA firms"
         lead={intro.body}
-        chips={intro.pillars}
-        breadcrumbs={[{ name: "Our Expertise" }]}
+        breadcrumbs={[{ name: "Services" }]}
         region={region}
+        aside={paper && <Paper sheet={paper} />}
       />
 
-      <ServicesGrid
-        heading="Five Service Lines, One"
-        accent="Delivery Standard"
-        showCta={false}
-        region={region}
-      />
+      <ServicesGrid region={region} />
 
-      <section className="section bg-white">
-        <div className="container">
-          <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
-            <SectionHeading
-              eyebrow="What You Get"
-              title="The Same Delivery Standard on"
-              accent="Every Service Line"
-              lead="Whichever line you engage, the operating model underneath it does not change."
-            />
-
-            <RevealGroup className="grid gap-4 sm:grid-cols-2">
-              {intro.advantages.map((point: string) => (
-                <RevealItem
-                  key={point}
-                  className="flex items-start gap-3 rounded-xl border border-border bg-slate-50 p-5 transition-colors hover:border-accent/50"
-                >
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald" aria-hidden="true" />
-                  <span className="text-[14.5px] font-medium leading-snug text-navy-deep">
-                    {point}
-                  </span>
-                </RevealItem>
-              ))}
-            </RevealGroup>
-          </div>
+      <section className="section bg-[#E5F1F2]">
+        <div className="container grid gap-10 lg:grid-cols-2 lg:gap-20">
+          <SectionHeading title="What comes" strong="with every service" />
+          <ul className="divide-y divide-navy-deep/10 border-y border-navy-deep/10">
+            {intro.included.map((point) => (
+              <li key={point} className="py-3.5 text-[16.5px] text-navy-deep">
+                {point}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -83,13 +71,14 @@ export default function ServicesPageView({ region }: { region?: RegionCode | nul
         data={{
           "@context": "https://schema.org",
           "@type": "ItemList",
-          name: "ADAS Globus Pro service lines",
+          name: "ADAS Globus Pro services",
           itemListElement: list.map((service, i) => ({
             "@type": "ListItem",
             position: i + 1,
             item: {
               "@type": "Service",
               name: service.name,
+              alternateName: service.brandName,
               description: service.summary,
               url: `${site.url}${localizePath(`/services/${service.slug}`, region)}`,
               areaServed: schemaAreaServed(region),

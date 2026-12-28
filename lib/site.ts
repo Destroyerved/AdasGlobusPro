@@ -1,5 +1,5 @@
 import { normaliseOrigin } from "@/lib/origin";
-import { defaultRegion, getRegion, type RegionCode, type RegionLink } from "@/lib/regions";
+import { defaultRegion, getRegion, spell, type RegionCode, type RegionLink } from "@/lib/regions";
 
 /**
  * Single source of truth for brand, contact and navigation.
@@ -132,7 +132,8 @@ export const site = {
    */
   logo: "/assets/logo.png",
   logoAlpha: "/assets/logo-alpha.png",
-  ogImage: "/assets/og.jpg",
+  /* A new name each time it changes: LinkedIn and Slack keep the old one for weeks. */
+  ogImage: "/assets/share.jpg",
 
   /*
     Incoming enquiries go to info@ — the client's 2 September change list.
@@ -298,7 +299,7 @@ export const offices: Office[] = [
     id: "us-sheridan",
     country: "United States",
     code: "US",
-    role: "U.S. Office",
+    role: "U.S. office",
     city: "Sheridan, Wyoming",
     locality: "Sheridan",
     /* Written the way U.S. addresses are, per the client's 17 October
@@ -317,7 +318,7 @@ export const offices: Office[] = [
     id: "ca-edmonton",
     country: "Canada",
     code: "CA",
-    role: "Canadian Office",
+    role: "Canadian office",
     city: "Edmonton, Alberta",
     locality: "Edmonton",
     /* The client's address, with a comma after the city to match the
@@ -333,7 +334,7 @@ export const offices: Office[] = [
     id: "in-bodakdev",
     country: "India",
     code: "IN",
-    role: "Delivery Centre I",
+    role: "Delivery center I",
     city: "Ahmedabad, India",
     locality: "Ahmedabad",
     address: "1301/1302, Shilp Epitome, Rajpath Rangoli Rd, Bodakdev, Ahmedabad, Gujarat 380059",
@@ -348,7 +349,7 @@ export const offices: Office[] = [
     id: "in-keshavbaug",
     country: "India",
     code: "IN",
-    role: "Delivery Centre II",
+    role: "Delivery center II",
     city: "Ahmedabad, India",
     locality: "Ahmedabad",
     address: "615-616, Keshavbaug Capital, Beside ITC Narmada, Ahmedabad, Gujarat 380015",
@@ -417,7 +418,7 @@ export function officesForRegion(region?: RegionCode | null): Office[] {
   const ca = offices.find((o) => o.code === "CA");
   const us = offices.find((o) => o.code === "US");
   const rest = offices.filter((o) => o.code !== "CA" && o.code !== "US");
-  return [ca, us, ...rest].filter((o): o is Office => Boolean(o));
+  return spell([ca, us, ...rest].filter((o): o is Office => Boolean(o)), region);
 }
 
 /**
@@ -492,20 +493,20 @@ export type NavItem = {
 
 export const navItems: NavItem[] = [
   {
-    name: "Who We Are",
+    name: "About",
     href: "/about",
     dropdown: [
-      { name: "About ADAS Globus Pro", href: "/about", blurb: "How the firm is built, and why" },
-      { name: "Our Team", href: "/team", blurb: "Leadership, bench depth and review layers" },
+      { name: "About ADAS Globus Pro", href: "/about", blurb: "Who started the firm, and why" },
+      { name: "Our team", href: "/team", blurb: "Who runs it, and who checks your work" },
       {
-        name: "Security & Technology",
+        name: "Security",
         href: "/technology-and-security",
         blurb: "Secure remote desktop, restricted access, 24/7 monitoring",
       },
     ],
   },
   {
-    name: "Our Expertise",
+    name: "Services",
     href: "/services",
     /* Per country since 17 October. The lists live in lib/regions.ts. */
     dropdown: getRegion(defaultRegion).services,
@@ -521,44 +522,7 @@ export const navItems: NavItem[] = [
     accounting for restaurants") that would be thrown away by deleting them, and
     the client asked to reduce the emphasis rather than remove the content.
   */
-  { name: "Accounting Roles", href: "/accounting-roles" },
+  { name: "Roles", href: "/accounting-roles" },
   { name: "FAQs", href: "/faqs" },
-  ...(features.insights ? [{ name: "Insights", href: "/blog" }] : []),
-];
-
-/** Footer column layout — every link here must resolve to a real page. */
-export const footerNav = [
-  {
-    heading: "Our Expertise",
-    links: [
-      /* First, because it is what the top nav points at. */
-      { name: "Accounting Roles", href: "/accounting-roles" },
-      { name: "Dynamic Solutions Suite", href: "/services/dynamic-solutions-suite" },
-      { name: "Elite Accounting Solutions", href: "/services/elite-accounting-solutions" },
-      { name: "Spectrum of Taxes", href: "/services/spectrum-of-taxes" },
-      { name: "Audit Excellence", href: "/services/audit-excellence" },
-      { name: "Dedicated Offshore Professionals", href: "/services/dedicated-offshore-professionals" },
-    ],
-  },
-  {
-    heading: "Industries",
-    links: [
-      { name: "Manufacturing", href: "/industries/manufacturing" },
-      { name: "IT / Software / Tech", href: "/industries/it-software-tech-services" },
-      { name: "Hospitality", href: "/industries/hospitality" },
-      { name: "QSR / Restaurants", href: "/industries/qsr-restaurants-food-chains" },
-      { name: "E-Commerce & D2C", href: "/industries/e-commerce" },
-    ],
-  },
-  {
-    heading: "Company",
-    links: [
-      { name: "Who We Are", href: "/about" },
-      { name: "Our Team", href: "/team" },
-      { name: "Security & Technology", href: "/technology-and-security" },
-      { name: "FAQs", href: "/faqs" },
-      ...(features.insights ? [{ name: "Insights", href: "/blog" }] : []),
-      { name: "Talk to Us", href: "/contact" },
-    ],
-  },
+  ...(features.insights ? [{ name: "Articles", href: "/blog" }] : []),
 ];

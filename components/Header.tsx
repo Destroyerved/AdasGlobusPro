@@ -103,7 +103,7 @@ export default function Header() {
         className={cn(
           "sticky top-0 z-50 w-full border-b transition-all duration-300",
           scrolled
-            ? "border-border bg-white/95 shadow-soft backdrop-blur-md"
+            ? "border-border bg-white shadow-soft"
             : "border-border/60 bg-white"
         )}
       >
@@ -131,7 +131,7 @@ export default function Header() {
                   >
                     {item.name}
                     {active && (
-                      <span className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-accent to-accent-light" />
+                      <span className="absolute inset-x-3 -bottom-0.5 h-0.5 bg-teal" />
                     )}
                   </Link>
                 );
@@ -163,7 +163,7 @@ export default function Header() {
                       aria-hidden="true"
                     />
                     {active && (
-                      <span className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-accent to-accent-light" />
+                      <span className="absolute inset-x-3 -bottom-0.5 h-0.5 bg-teal" />
                     )}
                   </button>
 
@@ -192,11 +192,8 @@ export default function Header() {
                               href={hrefFor(sub.href)}
                               className="group relative block rounded-lg px-3.5 py-2.5 transition-colors hover:bg-slate-50"
                             >
-                              <span className="flex items-center justify-between gap-3">
-                                <span className="text-[14px] font-semibold text-navy-deep transition-colors group-hover:text-brand">
-                                  {sub.name}
-                                </span>
-                                <span className="h-px w-0 bg-accent transition-all duration-300 group-hover:w-5" />
+                              <span className="text-[14.5px] font-semibold text-navy-deep underline-offset-4 group-hover:underline">
+                                {sub.name}
                               </span>
                               {sub.blurb && (
                                 <span className="mt-0.5 block text-[12.5px] leading-snug text-ink-muted">
@@ -205,12 +202,14 @@ export default function Header() {
                               )}
                             </Link>
                           ))}
-                          <Link
-                            href={hrefFor(item.href)}
-                            className="mt-1 block rounded-lg bg-slate-50 px-3.5 py-2.5 text-[13px] font-semibold text-brand transition-colors hover:bg-brand/5"
-                          >
-                            View all {item.name.toLowerCase()} →
-                          </Link>
+                          {item.regional && (
+                            <Link
+                              href={hrefFor(item.href)}
+                              className="mt-1 block border-t border-border px-3.5 pb-1.5 pt-3 text-[14px] font-semibold text-teal-deep underline-offset-4 hover:underline"
+                            >
+                              All {item.name.toLowerCase()}
+                            </Link>
+                          )}
                         </div>
                       </motion.div>
                     )}
@@ -269,7 +268,7 @@ export default function Header() {
               variant="outline"
               className="hidden rounded-full border-teal/80 px-5 text-teal-deep hover:border-teal hover:bg-teal hover:text-white sm:inline-flex"
             >
-              Talk to Us
+              Talk to us
             </Button>
             <button
               type="button"
@@ -367,7 +366,7 @@ function MobileDrawer({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={onClose}
-            className="fixed inset-0 z-[60] bg-navy-deep/60 backdrop-blur-sm lg:hidden"
+            className="fixed inset-0 z-[60] bg-navy-deep/60 lg:hidden"
             aria-hidden="true"
           />
           <motion.div
@@ -389,9 +388,7 @@ function MobileDrawer({
 
             {features.regionSwitcher && (
               <div className="flex shrink-0 items-center justify-between gap-3 border-b border-border px-5 py-3.5">
-                <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-ink-muted">
-                  Country
-                </span>
+                <span className="text-[14.5px] text-ink-muted">Country</span>
                 <RegionTabs region={region} onChange={onRegionChange} />
               </div>
             )}
@@ -443,18 +440,20 @@ function MobileDrawer({
                           transition={{ duration: 0.24, ease: EASE }}
                           className="overflow-hidden"
                         >
-                          <div className="ml-4 space-y-0.5 border-l-2 border-accent/40 pb-2 pl-3">
-                            <Link
-                              href={hrefFor(item.href)}
-                              className="block rounded-md px-3 py-2 text-[13.5px] font-semibold text-brand"
-                            >
-                              All {item.name.toLowerCase()}
-                            </Link>
+                          <div className="space-y-0.5 pb-2 pl-3.5">
+                            {item.regional && (
+                              <Link
+                                href={hrefFor(item.href)}
+                                className="block rounded-md px-3 py-2 text-[14.5px] text-navy-deep transition-colors hover:bg-slate-50"
+                              >
+                                All {item.name.toLowerCase()}
+                              </Link>
+                            )}
                             {links.map((sub) => (
                               <Link
                                 key={sub.href}
                                 href={hrefFor(sub.href)}
-                                className="block rounded-md px-3 py-2 text-[13.5px] text-ink-muted transition-colors hover:bg-slate-50 hover:text-navy-deep"
+                                className="block rounded-md px-3 py-2 text-[14.5px] text-ink-muted transition-colors hover:bg-slate-50 hover:text-navy-deep"
                               >
                                 {sub.name}
                               </Link>
@@ -470,7 +469,7 @@ function MobileDrawer({
 
             <div className="shrink-0 space-y-3 border-t border-border p-5">
               <Button href={hrefFor("/contact")} size="lg" className="w-full">
-                Talk to Us
+                Talk to us
               </Button>
               <a
                 href={phone.phoneHref}

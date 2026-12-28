@@ -39,7 +39,7 @@ export default function FaqAccordion({
   };
 
   return (
-    <div className={cn("divide-y divide-border overflow-hidden rounded-xl border border-border bg-white", className)}>
+    <div className={cn("divide-y divide-border self-start border-y border-border", className)}>
       {items.map((item, i) => {
         const isOpen = open.includes(i);
         return (
@@ -51,27 +51,16 @@ export default function FaqAccordion({
                 aria-expanded={isOpen}
                 aria-controls={`${baseId}-panel-${i}`}
                 id={`${baseId}-trigger-${i}`}
-                className="flex w-full items-start justify-between gap-5 px-6 py-5 text-left transition-colors hover:bg-slate-50"
+                className="flex w-full items-start justify-between gap-5 py-5 text-left underline-offset-4 hover:underline"
               >
-                <span
+                <span className="text-[17px] font-semibold leading-snug text-navy-deep">{item.q}</span>
+                <Plus
                   className={cn(
-                    "text-[15px] font-semibold leading-snug transition-colors",
-                    isOpen ? "text-brand" : "text-navy-deep"
-                  )}
-                >
-                  {item.q}
-                </span>
-                <span
-                  className={cn(
-                    "mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition-all duration-300",
-                    isOpen
-                      ? "rotate-45 border-accent bg-accent text-navy-deep"
-                      : "border-border text-ink-muted"
+                    "mt-0.5 h-5 w-5 shrink-0 text-teal transition-transform duration-300",
+                    isOpen && "rotate-45"
                   )}
                   aria-hidden="true"
-                >
-                  <Plus className="h-3.5 w-3.5" />
-                </span>
+                />
               </button>
             </h3>
 
@@ -89,7 +78,7 @@ export default function FaqAccordion({
                 id={`${baseId}-panel-${i}`}
                 role="region"
                 aria-labelledby={`${baseId}-trigger-${i}`}
-                className="px-6 pb-6 pr-14 text-[14.5px] leading-[1.75] text-ink-muted"
+                className="max-w-[42em] pb-6 pr-8 text-[16px] leading-[1.7] text-ink-muted"
               >
                 {item.a}
               </div>

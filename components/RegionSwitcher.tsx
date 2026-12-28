@@ -366,12 +366,7 @@ export function RegionDropdown({
         />
       )}
 
-      {/* Gradient rim. The one element in the header drawn in the accent
-          family besides the CTA, which is what makes it findable. */}
-      <span
-        className="relative block rounded-full p-[1.5px] shadow-soft transition-shadow hover:shadow-accent"
-        style={{ backgroundImage: "var(--gradient-accent-x)" }}
-      >
+      <span className="relative block rounded-full bg-teal p-[1.5px]">
         <button
           type="button"
           onClick={toggle}

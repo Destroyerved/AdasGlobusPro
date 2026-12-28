@@ -44,7 +44,7 @@ export type Region = {
   officeCity: string;
   /** TopBar banner label for this market. */
   topBarLabel: string;
-  /** The "Our Expertise" dropdown for this country. */
+  /** The "Services" menu for this country. */
   services: RegionLink[];
 };
 
@@ -60,32 +60,32 @@ export const regions: Region[] = [
     hreflang: "en-US",
     countryName: "United States",
     officeCity: "Sheridan, Wyoming",
-    topBarLabel: "Serving CPA Firms Across the U.S.",
+    topBarLabel: "For CPA firms across the U.S.",
     services: [
       {
-        name: "Dynamic Solutions Suite",
-        href: "/services/dynamic-solutions-suite",
-        blurb: "Accounting, U.S. tax, SALT compliance and audit under one framework",
-      },
-      {
-        name: "Elite Accounting Solutions",
+        name: "Accounting and bookkeeping",
         href: "/services/elite-accounting-solutions",
-        blurb: "US GAAP audit-ready books, reconciliations and month-end close",
+        blurb: "US GAAP books, reconciliations and month-end close",
       },
       {
-        name: "Spectrum of Taxes",
+        name: "Tax preparation and review",
         href: "/services/spectrum-of-taxes",
-        blurb: "1040 through 990, SALT and international information returns",
+        blurb: "1040 through 990, state returns and foreign reporting",
       },
       {
-        name: "Audit Excellence",
+        name: "Audit support",
         href: "/services/audit-excellence",
-        blurb: "Working papers, substantive testing, SOX and SOC support",
+        blurb: "Workpapers, testing, SOX and SOC 2 readiness",
       },
       {
-        name: "Dedicated Offshore Professionals",
+        name: "Dedicated professionals",
         href: "/services/dedicated-offshore-professionals",
-        blurb: "Trained accountants as an extension of your team, not a recruitment fee",
+        blurb: "Your own accountant or team, employed by us",
+      },
+      {
+        name: "Full back-office suite",
+        href: "/services/dynamic-solutions-suite",
+        blurb: "Accounting, payroll, tax and audit support from one team",
       },
     ],
   },
@@ -98,36 +98,65 @@ export const regions: Region[] = [
     hreflang: "en-CA",
     countryName: "Canada",
     officeCity: "Edmonton, Alberta",
-    topBarLabel: "Serving CPA Firms Across Canada",
+    topBarLabel: "For CPA firms across Canada",
     services: [
       {
-        name: "Dynamic Solutions Suite",
-        href: "/services/dynamic-solutions-suite",
-        blurb: "Accounting, CRA tax, GST/HST compliance and assurance under one framework",
-      },
-      {
-        name: "Elite Accounting Solutions",
+        name: "Accounting and bookkeeping",
         href: "/services/elite-accounting-solutions",
-        blurb: "ASPE & IFRS audit-ready books, reconciliations and month-end close",
+        blurb: "ASPE or IFRS books, reconciliations and month-end close",
       },
       {
-        name: "Spectrum of Taxes",
+        name: "Tax preparation and review",
         href: "/services/spectrum-of-taxes",
-        blurb: "T1, T2, T3, T5013 and GST/HST returns prepared to CRA requirements",
+        blurb: "T1, T2, T3, T5013 and GST/HST returns",
       },
       {
-        name: "Audit Excellence",
+        name: "Audit support",
         href: "/services/audit-excellence",
-        blurb: "Working papers, testing and control documentation to Canadian assurance standards",
+        blurb: "Audits, CSRE 2400 reviews and CSRS 4200 compilations",
       },
       {
-        name: "Dedicated Offshore Professionals",
+        name: "Dedicated professionals",
         href: "/services/dedicated-offshore-professionals",
-        blurb: "Trained accountants as an extension of your team, not a recruitment fee",
+        blurb: "Your own accountant or team, employed by us",
+      },
+      {
+        name: "Full back-office suite",
+        href: "/services/dynamic-solutions-suite",
+        blurb: "Accounting, payroll, tax and assurance support from one team",
       },
     ],
   },
 ];
+
+/*
+  The site is written in U.S. spelling. These are the words that differ in
+  Canada; most others, such as "organize" and "judgment", are the same.
+*/
+const CANADIAN: [RegExp, string][] = [
+  [/\b([Cc])enter(s?)\b/g, "$1entre$2"],
+  [/\b([Ll])abor\b/g, "$1abour"],
+  [/\b([Hh])arbor\b/g, "$1arbour"],
+  [/\b([Oo])utstanding checks\b/g, "$1utstanding cheques"],
+  [/\b([Ii])nstallments\b/g, "$1nstalments"],
+  [/\b([Ff])ulfillment\b/g, "$1ulfilment"],
+  [/\b([Cc])atalog\b/g, "$1atalogue"],
+  [/\blicenses\b/g, "licences"],
+];
+
+/** Text, or anything holding text, in the spelling of the visitor's country. */
+export function spell<T>(value: T, region?: RegionCode | null): T {
+  if (region !== "ca") return value;
+  if (typeof value === "string") {
+    if (value.startsWith("/")) return value;
+    return CANADIAN.reduce((text, [us, ca]) => text.replace(us, ca), value as string) as T;
+  }
+  if (Array.isArray(value)) return value.map((v) => spell(v, region)) as T;
+  if (value && typeof value === "object") {
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, spell(v, region)])) as T;
+  }
+  return value;
+}
 
 export const defaultRegion: RegionCode = "us";
 

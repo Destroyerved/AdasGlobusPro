@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { ArrowRight, Home } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import Logo from "@/components/brand/Logo";
+import Tiles from "@/components/Tiles";
 import { navItems } from "@/lib/site";
 
 /**
@@ -13,53 +13,34 @@ import { navItems } from "@/lib/site";
  */
 export default function NotFound() {
   return (
-    <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-navy-deep px-5 py-20 text-center">
-      <div
-        className="absolute inset-0"
-        style={{ backgroundImage: "var(--gradient-brand)" }}
-        aria-hidden="true"
-      />
-      <div className="absolute inset-0 bg-navy-deep/75" aria-hidden="true" />
-      <div className="absolute inset-0 bg-grid opacity-40" aria-hidden="true" />
-
-      <div className="relative">
-        <Link href="/" className="mx-auto flex w-fit" aria-label="Home">
+    <div className="relative flex min-h-screen items-center overflow-hidden bg-navy-deep py-20 text-white">
+      <Tiles className="right-0 top-0 hidden sm:grid" />
+      <div className="container relative">
+        <Link href="/" className="flex w-fit" aria-label="Home">
           <Logo size="lg" tone="dark" />
         </Link>
 
-        <p className="mt-14 font-display text-[5rem] font-extrabold leading-none text-gradient-accent-on-dark sm:text-[7rem]">
-          404
-        </p>
-        <h1 className="mt-4 text-2xl font-extrabold text-white sm:text-3xl">
-          That page is not here
+        <h1 className="mt-14 text-[2.15rem] font-light leading-[1.1] tracking-[-0.03em] text-white sm:text-5xl">
+          We can&apos;t find <strong className="font-bold">that page</strong>
         </h1>
-        <p className="mx-auto mt-4 max-w-md text-[15px] leading-relaxed text-white/65">
-          The link may be out of date. The site was recently rebuilt, so a few old
-          addresses have moved.
+        <p className="mt-5 max-w-lg text-[17px] leading-[1.65] text-white/75">
+          The link may be old, or the address may have a typo in it.
         </p>
 
-        <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-          <Button href="/" size="lg">
-            <Home className="h-4 w-4" aria-hidden="true" />
-            Back to home
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <Button href="/" size="lg" variant="teal">
+            Go to the homepage
           </Button>
           <Button href="/contact" size="lg" variant="onDark">
             Talk to us
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Button>
         </div>
 
-        <nav className="mt-14" aria-label="Site sections">
-          <p className="text-[12px] font-bold uppercase tracking-[0.16em] text-white/35">
-            Or try
-          </p>
-          <ul className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+        <nav className="mt-12" aria-label="Site sections">
+          <ul className="flex flex-wrap gap-x-7 gap-y-3 text-[16px]">
             {navItems.map((item) => (
               <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-[13px] text-white/75 transition-colors hover:border-accent/50 hover:text-white"
-                >
+                <Link href={item.href} className="text-white/80 underline-offset-4 hover:text-white hover:underline">
                   {item.name}
                 </Link>
               </li>

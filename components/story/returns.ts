@@ -80,5 +80,11 @@ export const sheet = (region: RegionCode, i: number, attr = 'data-sheet') => {
           </div>`;
 };
 
+/** The same return as plain rows, for the example on the tax page. */
+export const returnLines = (region: RegionCode, i: number) => {
+  const [form, raw] = RETURNS[region][i];
+  return { client: CLIENTS[i], form, rows: addUp(raw), ask: ASK };
+};
+
 /** What return i is called in each country's tax system: 1040 or T1, and so on. */
 export const formOf = (region: RegionCode, i: number) => RETURNS[region][i][0];

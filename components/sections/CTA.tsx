@@ -1,80 +1,42 @@
-import { ArrowRight, Mail, Phone } from "lucide-react";
-import Reveal from "@/components/Reveal";
+import { ArrowRight } from "lucide-react";
+import SectionHeading from "@/components/SectionHeading";
+import Tiles from "@/components/Tiles";
 import { Button } from "@/components/ui/Button";
 import { buildCta } from "@/lib/content";
 import { localizePath, type RegionCode } from "@/lib/regions";
 import { phoneForRegion, site } from "@/lib/site";
 
-/**
- * The closing band. Defaults to the client's own "Let's Build Your Solution"
- * wording, which appears at the foot of every interior page on the live site;
- * the homepage passes its longer variant instead.
- */
-export default function CTA({
-  heading = buildCta.heading,
-  body = buildCta.body,
-  label = buildCta.cta.label,
-  href = buildCta.cta.href,
-  region,
-}: {
-  heading?: string;
-  body?: string;
-  label?: string;
-  href?: string;
-  region?: RegionCode | null;
-}) {
+/** The band at the foot of every page except the homepage. */
+export default function CTA({ region }: { region?: RegionCode | null }) {
+  const lines = region ? [phoneForRegion(region)] : [phoneForRegion("us"), phoneForRegion("ca")];
+
   return (
     <section className="relative overflow-hidden bg-navy-deep">
-      <div
-        className="absolute inset-0"
-        style={{ backgroundImage: "var(--gradient-brand)" }}
-        aria-hidden="true"
-      />
-      <div className="absolute inset-0 bg-navy-deep/70" aria-hidden="true" />
-      <div className="absolute inset-0 bg-grid opacity-40" aria-hidden="true" />
-      <div
-        className="pointer-events-none absolute -right-20 -top-24 h-[28rem] w-[28rem] transform-gpu rounded-full opacity-30 blur-[110px]"
-        style={{ backgroundImage: "var(--gradient-accent)" }}
-        aria-hidden="true"
-      />
+      <Tiles className="right-0 top-0 hidden sm:grid" />
+      <div className="container relative grid gap-10 py-16 md:py-20 lg:grid-cols-[1.3fr_0.7fr] lg:items-end lg:gap-16">
+        <SectionHeading title={buildCta.title} strong={buildCta.strong} lead={buildCta.body} onDark />
 
-      <div className="container relative py-16 md:py-24">
-        <Reveal className="mx-auto max-w-3xl text-center">
-          <h2 className="text-[1.75rem] font-extrabold leading-[1.15] text-white sm:text-4xl lg:text-[2.6rem]">
-            {heading}
-          </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-[15.5px] leading-[1.75] text-white/70">
-            {body}
-          </p>
-
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-            <Button href={localizePath(href, region)} size="lg">
-              {label}
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Button>
-            {region ? (
-              <Button href={phoneForRegion(region).phoneHref} size="lg" variant="onDark">
-                <Phone className="h-4 w-4" aria-hidden="true" />
-                {phoneForRegion(region).phone}
-              </Button>
-            ) : (
-              [phoneForRegion("us"), phoneForRegion("ca")].map((line) => (
-                <Button key={line.phoneHref} href={line.phoneHref} size="lg" variant="onDark">
-                  <Phone className="h-4 w-4" aria-hidden="true" />
-                  {line.label}: {line.phone}
-                </Button>
-              ))
-            )}
-          </div>
-
-          <a
-            href={site.emailHref}
-            className="mt-7 inline-flex items-center gap-2 text-[14px] text-white/55 transition-colors hover:text-accent-light"
-          >
-            <Mail className="h-4 w-4" aria-hidden="true" />
-            {site.email}
-          </a>
-        </Reveal>
+        <div>
+          <Button href={localizePath(buildCta.cta.href, region)} variant="teal" size="lg">
+            {buildCta.cta.label}
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Button>
+          <ul className="mt-6 space-y-1.5 text-[16px] text-white/80">
+            {lines.map((line) => (
+              <li key={line.phoneHref}>
+                <a href={line.phoneHref} className="hover:text-white hover:underline hover:underline-offset-4">
+                  {line.phone}
+                  {lines.length > 1 && <span className="ml-2 text-white/60">{line.label}</span>}
+                </a>
+              </li>
+            ))}
+            <li>
+              <a href={site.emailHref} className="hover:text-white hover:underline hover:underline-offset-4">
+                {site.email}
+              </a>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
   );

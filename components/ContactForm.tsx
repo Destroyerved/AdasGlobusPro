@@ -2,7 +2,7 @@
 
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { AlertCircle, ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
+import { AlertCircle, ArrowRight, Loader2 } from "lucide-react";
 import Flag from "@/components/Flag";
 import { trackEvent } from "@/components/GoogleAnalytics";
 import { useRegion } from "@/components/RegionSwitcher";
@@ -128,14 +128,10 @@ export default function ContactForm({ region: propRegion }: { region?: RegionCod
 
   if (state === "sent") {
     return (
-      <div className="rounded-2xl border border-emerald/25 bg-emerald/5 p-10 text-center">
-        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald/10">
-          <CheckCircle2 className="h-7 w-7 text-emerald" aria-hidden="true" />
-        </span>
-        <h2 className="mt-6 text-xl font-bold text-navy-deep">Thank you, we have it.</h2>
-        <p className="mx-auto mt-3 max-w-md text-[15px] leading-relaxed text-ink-muted">
-          A senior member of the advisory team will respond within one business day with a
-          proposed engagement structure.
+      <div className="self-start border-t-2 border-teal pt-6" role="status">
+        <h2 className="text-[1.6rem] font-bold text-navy-deep">Thanks, we&apos;ve got it</h2>
+        <p className="mt-3 max-w-md text-[17px] leading-[1.65] text-ink-muted">
+          One of our senior people will reply within one business day.
         </p>
       </div>
     );
@@ -172,19 +168,19 @@ export default function ContactForm({ region: propRegion }: { region?: RegionCod
       <Suspense fallback={null}>
         <SearchParamInterestSync interests={interests} onMatch={applyInitialInterest} />
       </Suspense>
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-slate-50 px-4 py-3 text-[13px]">
-        <span className="flex items-center gap-2 font-semibold text-navy-deep">
+      <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[15.5px] text-ink-muted">
+        <span className="flex items-center gap-2">
           <Flag code={currentMarket.iso} />
-          Enquiry context: {currentMarket.name} practice
+          For a firm in {currentMarket.code === "us" ? "the U.S." : currentMarket.name}
         </span>
         <button
           type="button"
           onClick={() => setRegion(otherMarket.code)}
-          className="inline-flex items-center gap-1.5 font-semibold text-brand transition-colors hover:text-brand-light"
+          className="text-teal-deep underline underline-offset-4 hover:text-teal"
         >
           Switch to {otherMarket.short}
         </button>
-      </div>
+      </p>
 
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Full name" name="name" required error={errors.name} autoComplete="name" />
@@ -196,22 +192,22 @@ export default function ContactForm({ region: propRegion }: { region?: RegionCod
           error={errors.email}
           autoComplete="email"
         />
-        <Field label="Firm / company" name="company" error={errors.company} autoComplete="organization" />
+        <Field label="Firm or company" name="company" error={errors.company} autoComplete="organization" />
         <Field label="Phone" name="phone" type="tel" error={errors.phone} autoComplete="tel" />
       </div>
 
       <div>
-        <label htmlFor="state" className="mb-2 block text-[13px] font-semibold text-navy-deep">
-          {isCanada ? "Province / State" : "State / Province"}
+        <label htmlFor="state" className="mb-2 block text-[14.5px] font-semibold text-navy-deep">
+          {isCanada ? "Province or state" : "State or province"}
         </label>
         <select
           id="state"
           name="state"
           defaultValue=""
-          className="h-12 w-full rounded-lg border border-input bg-white px-4 text-[14.5px] text-ink transition-colors focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+          className="h-12 w-full rounded-lg border border-input bg-white px-4 text-[16px] text-ink transition-colors focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/25"
         >
           <option value="">
-            {isCanada ? "Select a province or state" : "Select a state or province"}
+            Choose one
           </option>
           {isCanada ? [canadaOptgroup, usOptgroup] : [usOptgroup, canadaOptgroup]}
           <optgroup label="Other">
@@ -222,8 +218,8 @@ export default function ContactForm({ region: propRegion }: { region?: RegionCod
       </div>
 
       <fieldset>
-        <legend className="mb-3 text-[13px] font-semibold text-navy-deep">
-          What are you interested in?
+        <legend className="mb-3 text-[14.5px] font-semibold text-navy-deep">
+          What do you need?
         </legend>
         <div className="flex flex-wrap gap-2">
           {interests.map((service) => {
@@ -235,10 +231,10 @@ export default function ContactForm({ region: propRegion }: { region?: RegionCod
                 onClick={() => toggleService(service)}
                 aria-pressed={active}
                 className={cn(
-                  "rounded-full border px-4 py-2 text-[13px] font-medium transition-all",
+                  "rounded-full border px-4 py-2 text-[14.5px] transition-colors",
                   active
-                    ? "border-accent bg-accent/10 text-navy-deep"
-                    : "border-border bg-white text-ink-muted hover:border-brand/40 hover:text-navy-deep"
+                    ? "border-teal bg-teal text-white"
+                    : "border-input bg-white text-navy-deep hover:border-teal"
                 )}
               >
                 {service}
@@ -249,15 +245,19 @@ export default function ContactForm({ region: propRegion }: { region?: RegionCod
       </fieldset>
 
       <div>
-        <label htmlFor="message" className="mb-2 block text-[13px] font-semibold text-navy-deep">
-          Tell us about your requirement
+        <label htmlFor="message" className="mb-2 block text-[14.5px] font-semibold text-navy-deep">
+          Anything we should know
         </label>
         <textarea
           id="message"
           name="message"
           rows={5}
-          placeholder="Volumes, software you work in, review protocol, timelines…"
-          className="w-full rounded-lg border border-input bg-white px-4 py-3 text-[14.5px] text-ink transition-colors placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+          placeholder={
+            isCanada
+              ? "For example: 120 T1s and 30 T2s in Taxprep, starting in February"
+              : "For example: 120 individual returns and 30 1120-S returns in Drake, starting in January"
+          }
+          className="w-full rounded-lg border border-input bg-white px-4 py-3 text-[16px] text-ink transition-colors placeholder:text-ink-muted/70 focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/25"
         />
         {errors.message && <FieldError>{errors.message}</FieldError>}
       </div>
@@ -276,7 +276,7 @@ export default function ContactForm({ region: propRegion }: { region?: RegionCod
         </p>
       )}
 
-      <Button type="submit" size="lg" className="w-full" disabled={state === "submitting"}>
+      <Button type="submit" size="lg" className="w-full sm:w-auto sm:px-12" disabled={state === "submitting"}>
         {state === "submitting" ? (
           <>
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -284,14 +284,14 @@ export default function ContactForm({ region: propRegion }: { region?: RegionCod
           </>
         ) : (
           <>
-            Schedule a Consultation
+            Send
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </>
         )}
       </Button>
 
-      <p className="text-center text-[12.5px] leading-relaxed text-slate-400">
-        We use your details only to respond to this enquiry. No third-party sharing.
+      <p className="text-[14px] leading-relaxed text-ink-muted">
+        We only use your details to answer you, and don&apos;t share them with third parties.
       </p>
     </form>
   );
@@ -314,9 +314,9 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={name} className="mb-2 block text-[13px] font-semibold text-navy-deep">
+      <label htmlFor={name} className="mb-2 block text-[14.5px] font-semibold text-navy-deep">
         {label}
-        {required && <span className="ml-1 text-accent-dark">*</span>}
+        {required && <span className="ml-1 text-destructive">*</span>}
       </label>
       <input
         id={name}
@@ -326,10 +326,10 @@ function Field({
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${name}-error` : undefined}
         className={cn(
-          "h-12 w-full rounded-lg border bg-white px-4 text-[14.5px] text-ink transition-colors placeholder:text-slate-400 focus:outline-none focus:ring-2",
+          "h-12 w-full rounded-lg border bg-white px-4 text-[16px] text-ink transition-colors placeholder:text-ink-muted/70 focus:outline-none focus:ring-2",
           error
             ? "border-destructive focus:border-destructive focus:ring-destructive/20"
-            : "border-input focus:border-brand focus:ring-brand/20"
+            : "border-input focus:border-teal focus:ring-teal/25"
         )}
       />
       {error && <FieldError id={`${name}-error`}>{error}</FieldError>}
@@ -339,7 +339,7 @@ function Field({
 
 function FieldError({ children, id }: { children: React.ReactNode; id?: string }) {
   return (
-    <p id={id} className="mt-1.5 text-[12.5px] text-destructive">
+    <p id={id} className="mt-1.5 text-[14px] text-destructive">
       {children}
     </p>
   );

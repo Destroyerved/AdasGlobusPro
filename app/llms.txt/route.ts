@@ -31,11 +31,11 @@ export async function GET() {
   lines.push("## Main pages");
   lines.push("");
   lines.push(`- [Home](${u("/")}): who we work with and how the offshore team fits into a firm`);
-  lines.push(`- [Services](${u("/services")}): all service lines`);
-  lines.push(`- [Accounting roles](${u("/accounting-roles")}): the roles a firm can add`);
+  lines.push(`- [Services](${u("/services")}): accounting, tax, audit support and staffing`);
+  lines.push(`- [Accounting roles](${u("/accounting-roles")}): the people a firm can add to its team`);
   lines.push(`- [About](${u("/about")}): the firm and its people`);
   lines.push(`- [FAQs](${u("/faqs")}): common questions, including what we do not do`);
-  lines.push(`- [Contact](${u("/contact")}): email or book a call`);
+  lines.push(`- [Contact](${u("/contact")}): phone, email and offices`);
   lines.push("");
 
   lines.push("## Services");

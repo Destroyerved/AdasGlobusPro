@@ -3,9 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import sanitizeHtml from "sanitize-html";
-import { ArrowLeft, ArrowRight, CalendarDays, Clock, User } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
-import Reveal from "@/components/Reveal";
 import CTA from "@/components/sections/CTA";
 import { getPost, getRelatedPosts } from "@/lib/posts";
 import { localizePath, regionAlternates, type RegionCode } from "@/lib/regions";
@@ -120,52 +118,30 @@ export default async function BlogPostPageView({
   return (
     <>
       <article>
-        <header className="relative overflow-hidden bg-navy-deep">
-          <div
-            className="absolute inset-0"
-            style={{ backgroundImage: "var(--gradient-brand)" }}
-            aria-hidden="true"
-          />
-          <div className="absolute inset-0 bg-navy-deep/75" aria-hidden="true" />
-          <div className="absolute inset-0 bg-grid opacity-40" aria-hidden="true" />
-
-          <div className="container relative py-14 md:py-20">
+        <header className="border-b border-border/70 bg-[#F3F6F7]">
+          <div className="container py-10 md:py-14">
             <Link
               href={localizePath("/blog", region)}
-              className="inline-flex items-center gap-2 text-[13px] text-white/60 transition-colors hover:text-accent-light"
+              className="text-[15px] text-teal-deep underline-offset-4 hover:underline"
             >
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              All insights
+              All articles
             </Link>
 
-            <Reveal className="mt-6 max-w-3xl">
-              <span className="inline-block rounded-full bg-white/10 px-3 py-1 text-[12px] font-semibold text-accent-light">
-                {post.category}
-              </span>
-              <h1 className="mt-5 text-[2rem] font-extrabold leading-[1.2] tracking-[-0.01em] text-white [text-wrap:pretty] sm:text-[2.5rem]">
-                {post.title}
-              </h1>
-              {post.excerpt && (
-                <p className="mt-5 text-[16px] leading-[1.75] text-white/70">{post.excerpt}</p>
-              )}
-
-              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-[13px] text-white/55">
-                <span className="flex items-center gap-2">
-                  <User className="h-3.5 w-3.5" aria-hidden="true" />
-                  {post.author}
-                </span>
-                {post.published_at && (
-                  <span className="flex items-center gap-2">
-                    <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />
-                    {formatDate(post.published_at)}
-                  </span>
-                )}
-                <span className="flex items-center gap-2">
-                  <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                  {readingTime(post.content)} min read
-                </span>
-              </div>
-            </Reveal>
+            <h1 className="mt-7 max-w-4xl text-[2rem] font-bold leading-[1.15] tracking-[-0.025em] [text-wrap:pretty] sm:text-[2.6rem]">
+              {post.title}
+            </h1>
+            {post.excerpt && (
+              <p className="mt-5 max-w-[38em] text-[17.5px] leading-[1.65] text-ink-muted">{post.excerpt}</p>
+            )}
+            <p className="mt-6 text-[15px] text-ink-muted">
+              {[
+                post.author,
+                post.published_at && formatDate(post.published_at),
+                `${readingTime(post.content)} min read`,
+              ]
+                .filter(Boolean)
+                .join(", ")}
+            </p>
           </div>
         </header>
 
@@ -173,7 +149,7 @@ export default async function BlogPostPageView({
           <div className="container">
             <div className="mx-auto max-w-[46rem]">
               {post.cover_url && (
-                <Reveal className="relative mb-12 aspect-[16/9] overflow-hidden rounded-2xl bg-slate-100">
+                <div className="relative mb-12 aspect-[16/9] bg-slate-100">
                   <Image
                     src={post.cover_url}
                     alt={post.cover_alt ?? ""}
@@ -182,7 +158,7 @@ export default async function BlogPostPageView({
                     className="object-cover"
                     priority
                   />
-                </Reveal>
+                </div>
               )}
 
               <div className="prose-adas" dangerouslySetInnerHTML={{ __html: clean }} />
@@ -192,39 +168,26 @@ export default async function BlogPostPageView({
       </article>
 
       {related.length > 0 && (
-        <section className="section-tight bg-slate-50">
+        <section className="section-tight bg-[#F3F6F7]">
           <div className="container">
-            <h2 className="text-xl font-extrabold text-navy-deep sm:text-2xl">Related reading</h2>
-            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <h2 className="text-[1.5rem] font-bold text-navy-deep">More on this</h2>
+            <ul className="mt-6 divide-y divide-navy-deep/10 border-y border-navy-deep/10">
               {related.map((item) => (
-                <Link
-                  key={item.id}
-                  href={localizePath(`/blog/${item.slug}`, region)}
-                  className="card-edge group flex flex-col p-6 hover:-translate-y-1 hover:shadow-card"
-                >
-                  <span className="text-[12px] font-semibold text-brand">{item.category}</span>
-                  <h3 className="mt-2.5 flex-1 text-[15.5px] font-bold leading-snug text-navy-deep transition-colors group-hover:text-brand">
-                    {item.title}
-                  </h3>
-                  <span className="mt-4 flex items-center justify-between gap-3">
-                    {item.published_at ? (
-                      <span className="text-[12.5px] text-ink-muted">
-                        {formatDate(item.published_at)}
-                      </span>
-                    ) : (
-                      <span aria-hidden="true" />
-                    )}
-                    <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-brand">
-                      Read the piece
-                      <ArrowRight
-                        className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1"
-                        aria-hidden="true"
-                      />
+                <li key={item.id}>
+                  <Link
+                    href={localizePath(`/blog/${item.slug}`, region)}
+                    className="group flex flex-wrap items-baseline justify-between gap-x-10 gap-y-1 py-4"
+                  >
+                    <span className="text-[17px] font-semibold text-navy-deep underline-offset-4 group-hover:underline">
+                      {item.title}
                     </span>
-                  </span>
-                </Link>
+                    {item.published_at && (
+                      <span className="text-[15px] text-ink-muted">{formatDate(item.published_at)}</span>
+                    )}
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </section>
       )}
