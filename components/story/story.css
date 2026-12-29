@@ -246,7 +246,7 @@
 .story.is-small .tray-tag { transform: scale(1.35); }
 .story.is-small .role text { font-size: 27px; }
 /* On a phone the two bubbles stand over the window, large enough to read */
-.story.is-small .chat { left: calc(330 * var(--u)); top: calc(58 * var(--u)); width: calc(620 * var(--u)); font-size: calc(33 * var(--u)); }
+.story.is-small .chat { left: calc(330 * var(--u)); top: calc(-22 * var(--u)); width: calc(620 * var(--u)); font-size: calc(33 * var(--u)); }
 .story.is-small .chat-theirs::before { display: none; }
 
 .story .tray-label { font-size: 13px; font-weight: 650; fill: #33475B; }
@@ -358,6 +358,7 @@
   .story .story-clock time { font-size: 1rem; }
   .story .story-clock small, .story .story-skip span { display: none; }
   .story .pin b { font-size: 14px; }
+  .story .pin--there b { transform: translateX(-76%); }
 }
 @media (max-width: 640px) {
   .story .step .step-actions { gap: 10px 16px; }
@@ -383,6 +384,8 @@
 }
 /* A phone on its side: words on the left, picture on the right. motion.ts tests the same condition. */
 @media (max-width: 900px) and (max-height: 500px) and (orientation: landscape) {
+  /* Side by side, so they clear the header */
+  .story.is-small .chat { left: calc(90 * var(--u)); top: calc(40 * var(--u)); width: auto; grid-auto-flow: column; }
   .story { --bar-h: 56px; --stage-min: 0px; }
   .story.is-live .story-bar { right: auto; width: 46vw; }
   .story.is-live .step { top: 14px; right: auto; width: 43vw; gap: 8px; }
