@@ -46,6 +46,8 @@ export const startStory = (story: HTMLElement, country: RegionCode): (() => void
   const copyEnd = copy.lastElementChild!;
   const words = $('.story-steps');
   const steps = $$('[data-step]');
+  const overSky = [steps[2], ...$$('.story-clocks, .story-skip', bar)]; // everything that is read over the globe's dark sky
+  let spots: [number, number][] = []; // the middle of each
   const office = $('[data-room="office"]');
   const centre = $('[data-room="centre"]');
   const sky = $('[data-sky]');
@@ -208,6 +210,12 @@ export const startStory = (story: HTMLElement, country: RegionCode): (() => void
       hero = { x: (W - w) / 2, y: tall ? (H - barH - w * 0.61) * 0.2 : 0, s: w / (OFFICE.sky.w * cam.s) };
     }
 
+    const [sx, sy] = [stage.getBoundingClientRect().left, H - barH / 2];
+    spots = overSky.map((n, i) => {
+      const r = n.getBoundingClientRect();
+      return [r.left - sx + (i === 1 ? 100 : r.width / 2), i ? sy : (H - barH) * (tall ? 0.15 : 0.44)];
+    });
+
     // The first step lasts until the hero copy has scrolled away
     lengths = [...LENGTHS];
     if (wide) lengths[0] = Math.max(LENGTHS[0], (copy.offsetHeight + 60) / innerHeight);
@@ -306,7 +314,7 @@ export const startStory = (story: HTMLElement, country: RegionCode): (() => void
       noon: vec(180 - (m + 240) * 0.25, 10), // the sun moves 15 degrees an hour; Eastern daylight time is UTC-4
       path,
       heads,
-      hole: p < 3.6 ? shutter(p, g) : opening(p, g),
+      hole: holeAt(p, g),
     });
   };
 
@@ -497,6 +505,8 @@ export const startStory = (story: HTMLElement, country: RegionCode): (() => void
     return [lerp(g.there[0], teamRegion.x + teamRegion.w / 2, e), lerp(g.there[1], teamRegion.y + teamRegion.h / 2, e), e ? lerp(7, cover(), e * e) : 0];
   };
 
+  const holeAt = (p: number, g: Placed) => (p < 3.6 ? shutter(p, g) : opening(p, g));
+
   const [handed] = papers('data-return');
   const ticks = $$('[data-tick]', centre);
   const roles = $$('[data-role]', centre);
@@ -575,14 +585,16 @@ export const startStory = (story: HTMLElement, country: RegionCode): (() => void
   const marker = $('[data-marker]');
   let shown = -2;
 
-  const drawWords = (p: number, m: number) => {
+  const drawWords = (p: number, m: number, g: Placed) => {
     const now = SHOWN.findIndex(([a, b]) => p >= a && p < b);
     if (now !== shown) {
       steps.forEach((s, i) => s.classList.toggle('is-on', i === now));
       shown = now;
     }
-    stage.classList.toggle('is-dark', p > 3.06 && p < 4.04);
-    bar.classList.toggle('is-dark', p > 3.06 && p < 4.08);
+    // White once the sky is behind it, which the round hole decides for each on its own
+    const up = p > 2.98 && p < 4.16;
+    const [x, y, r] = up ? holeAt(p, g) : [0, 0, 0];
+    overSky.forEach((n, i) => n.classList.toggle('is-dark', up && Math.hypot(spots[i][0] - x, spots[i][1] - y) > r));
     clocks.forEach(({ ahead, reels }) => {
       const t = Math.round((m + ahead) / 5) * 5;
       reels.forEach((r) => move(r, `translateY(${((-100 * ROW[r.dataset.reel!](t)) / r.children.length).toFixed(3)}%)`));
@@ -626,7 +638,7 @@ export const startStory = (story: HTMLElement, country: RegionCode): (() => void
     setPin(pins.there, g.there, p > 3.56 && p < 3.89);
     drawOffice(p, m, g);
     drawCentre(p, g);
-    drawWords(p, m);
+    drawWords(p, m, g);
     // On a phone the desk rises through the clocks, so they wait for it
     if (!wide) opacity(bar, span(p, 0.8, 0.94));
   };

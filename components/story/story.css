@@ -297,14 +297,14 @@
 .story.is-live .step.is-on :is(a) { pointer-events: auto; }
 .story .step h2 { font-size: clamp(2rem, 1rem + 2.35vw, 3.25rem); line-height: 1.07; }
 .story .step p { max-width: 27em; font-size: clamp(1.0625rem, .95rem + .4vw, 1.25rem); line-height: 1.55; text-wrap: pretty; color: var(--st-ink-2); }
-.story.is-live .is-dark .step { color: #fff; }
-.story.is-live .is-dark .step p { color: rgba(255, 255, 255, .8); }
+.story.is-live .step.is-dark { color: #fff; }
+.story.is-live .step.is-dark p { color: rgba(255, 255, 255, .8); }
 
 /* --------------------------------------------------------------------------
    Two clocks, and the office day they share
    -------------------------------------------------------------------------- */
 .story.is-live .story-bar { contain: layout paint style; position: absolute; z-index: 3; inset: calc(var(--stage-h) - var(--bar-h)) 0 auto; height: var(--bar-h); will-change: transform; color: var(--st-ink); }
-.story .story-bar.is-dark { color: #fff; }
+.story .story-bar .is-dark { color: #fff; }
 .story .story-bar-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(20px, 3.5vw, 52px); height: 100%; }
 .story .story-clocks { position: relative; display: grid; gap: 4px; --words: 270px; }
 .story .story-clock { display: grid; grid-template-columns: 120px 96px 1fr; align-items: baseline; width: 100%; padding-left: 0; position: relative; }
