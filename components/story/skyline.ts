@@ -32,24 +32,17 @@ export const skyline = (country: RegionCode): string => {
   const f = (n: number) => Math.round(n * 10) / 10;
   const pct = (x: number, y: number) => `left:${((x / W) * 100).toFixed(2)}%;top:${((y / H) * 100).toFixed(2)}%`;
 
-  // Seeded so every build draws the same city
-  let seed = 7;
+  // Seeded so every build draws the same city. Each starts from the number that suits it.
+  let seed = country === 'ca' ? 178409 : 207085;
   const rnd = () => {
     seed = (seed * 9301 + 49297) % 233280;
     return seed / 233280;
   };
 
-  // Fills go through --n so the night layers can reuse the same shapes in navy
-  const fill = (v: string) => `style="fill:var(--n,${v})"`;
-  const flat = (v: string) => `style="fill:var(--n,${v});stroke:none"`;
+  const fill = (v: string) => `fill="${v}"`;
+  const flat = (v: string) => `fill="${v}" stroke="none"`;
   const poly = (pts: Point[], v: string) => `<polygon points="${pts.map(([x, y]) => `${f(x)},${f(y)}`).join(' ')}" ${fill(v)}/>`;
   const rect = (x: number, y: number, w: number, h: number, v: string, style = fill) => `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" ${style(v)}/>`;
-
-  // Window lights that come on at night, split across two layers that fade in turn
-  let lit: [string, string] = ['', ''];
-  const light = (x: number, y: number, w = 2.2, h = 3.2) => {
-    lit[rnd() < 0.5 ? 0 : 1] += `M${f(x)} ${f(y)}h${w}v${h}h-${w}z`;
-  };
 
   const TONES: Record<Tone, [front: string, side: string, cap: string, windows: string]> = {
     blue: ['url(#tor-bf)', 'url(#tor-bs)', '#E3EDF9', 'url(#tor-win)'],
@@ -77,10 +70,7 @@ export const skyline = (country: RegionCode): string => {
       const xe = Math.floor((x1 - 0.6) / 5) * 5;
       const ys = Math.ceil((Math.max(tl, tr) + 4) / 8) * 8;
       const ye = Math.floor((bottom - 3) / 8) * 8;
-      if (xe > xs && ye > ys) {
-        s += rect(xs, ys, xe - xs, ye - ys, win, flat);
-        for (let gy = ys; gy < ye; gy += 8) for (let gx = xs; gx < xe; gx += 5) if (rnd() < 0.55) light(gx + 1.4, gy + 2);
-      }
+      if (xe > xs && ye > ys) s += rect(xs, ys, xe - xs, ye - ys, win, flat);
     }
     return s;
   };
@@ -99,11 +89,7 @@ export const skyline = (country: RegionCode): string => {
       + poly([[CX - 4.1, 132], [CX - 3, 91], [CX + 3, 91], [CX + 4.1, 132]], t)
       + pod(83, 91, 7.8, 6)
       + poly([[CX - 2.2, 83], [CX - 1, 46], [CX, 24], [CX + 1, 46], [CX + 2.2, 83]], t);
-    for (let x = CX - 21; x <= CX + 18; x += 4.5) {
-      s += rect(x, 142.5, 2.2, 2.8, 'rgba(255,255,255,.55)', flat);
-      light(x, 142.5, 2.2, 2.8);
-    }
-    for (let x = CX - 5; x <= CX + 3; x += 3) light(x, 85.5, 1.6, 2);
+    for (let x = CX - 21; x <= CX + 18; x += 4.5) s += rect(x, 142.5, 2.2, 2.8, 'rgba(255,255,255,.55)', flat);
     return s;
   };
 
@@ -115,11 +101,8 @@ export const skyline = (country: RegionCode): string => {
     const base = top + DY * 0.6;
     let s = box(x0, x1, top, 'light', 1.2, BASE, false)
       + `<path d="M${f(c - 39)},${f(base)} A39 19 0 0 1 ${f(c + 39)},${f(base)} Z" ${fill('url(#tor-lc)')}/>`
-      + `<path d="M${f(c - 26)},${f(base)} A26 19 0 0 1 ${f(c + 26)},${f(base)} M${f(c - 13)},${f(base)} A13 19 0 0 1 ${f(c + 13)},${f(base)} M${f(c)},${f(base - 19)} L${f(c)},${f(base)}" fill="none" style="stroke:var(--ns,rgba(110,135,172,.6))" stroke-width=".7"/>`;
-    for (let x = x0 + 4; x < x1 - 4; x += 6) {
-      s += rect(x, 323, 3, 5, 'rgba(110,135,172,.35)', flat);
-      if (rnd() < 0.7) light(x, 323, 3, 5);
-    }
+      + `<path d="M${f(c - 26)},${f(base)} A26 19 0 0 1 ${f(c + 26)},${f(base)} M${f(c - 13)},${f(base)} A13 19 0 0 1 ${f(c + 13)},${f(base)} M${f(c)},${f(base - 19)} L${f(c)},${f(base)}" fill="none" stroke="rgba(110,135,172,.6)" stroke-width=".7"/>`;
+    for (let x = x0 + 4; x < x1 - 4; x += 6) s += rect(x, 323, 3, 5, 'rgba(110,135,172,.35)', flat);
     return s;
   };
 
@@ -164,20 +147,16 @@ export const skyline = (country: RegionCode): string => {
       + box(CX - 22, CX + 22, 152, 'teal', 0.9);
     // The long pale piers between the windows
     for (const x of [-15, -5, 5, 15]) s += rect(CX + x - 0.8, 134, 1.6, 122, 'rgba(255,255,255,.4)', flat);
-    s += box(CX - 29, CX + 29, 256, 'teal') + box(CX - 36, CX + 36, 298, 'teal');
-    for (let y = 101; y < 114; y += 5) light(CX - 2, y, 4, 2.4);
-    for (let x = CX - 11; x < CX + 11; x += 3.6) light(x, 119, 1.9, 6);
-    return s;
+    return s + box(CX - 29, CX + 29, 256, 'teal') + box(CX - 36, CX + 36, 298, 'teal');
   };
 
   const chrysler = (c: number) => {
     let s = box(c - 12, c + 12, 204, 'light', 0.8)
       + poly([[c - 1.3, 160], [c, 116], [c + 1.3, 160]], 'url(#tor-lc)')
       + `<path d="M${c - 12},204 C${c - 12},184 ${c - 5},170 ${c},150 C${c + 5},170 ${c + 12},184 ${c + 12},204 Z" ${fill('url(#tor-lc)')}/>`;
-    // The crown's arches, each with its row of pointed windows
+    // The crown's arches
     [[9.6, 201, 22], [7.2, 192, 19], [4.8, 183, 15]].forEach(([r, y, h]) => {
-      s += `<path d="M${f(c - r)},${y} C${f(c - r)},${f(y - h * 0.6)} ${f(c - r * 0.4)},${f(y - h * 0.9)} ${c},${f(y - h)} C${f(c + r * 0.4)},${f(y - h * 0.9)} ${f(c + r)},${f(y - h * 0.6)} ${f(c + r)},${y}" fill="none" style="stroke:var(--ns,rgba(84,112,156,.8))" stroke-width=".9"/>`;
-      for (let x = -r + 2.4; x < r - 1; x += 3.2) light(c + x, y - 4 - (1 - Math.abs(x) / r) * h * 0.35, 1.5, 3);
+      s += `<path d="M${f(c - r)},${y} C${f(c - r)},${f(y - h * 0.6)} ${f(c - r * 0.4)},${f(y - h * 0.9)} ${c},${f(y - h)} C${f(c + r * 0.4)},${f(y - h * 0.9)} ${f(c + r)},${f(y - h * 0.6)} ${f(c + r)},${y}" fill="none" stroke="rgba(84,112,156,.8)" stroke-width=".9"/>`;
     });
     return s + box(c - 18, c + 18, 272, 'light') + box(c - 23, c + 23, 310, 'light');
   };
@@ -186,14 +165,12 @@ export const skyline = (country: RegionCode): string => {
   const oneWorldTrade = (c: number) => {
     const top = 128;
     const low = 308;
-    let s = poly([[c - 1.2, top], [c, 70], [c + 1.2, top]], 'url(#tor-lc)')
+    return poly([[c - 1.2, top], [c, 70], [c + 1.2, top]], 'url(#tor-lc)')
       + rect(c - 6, top - 5, 12, 5, '#D5DFEC')
       + poly([[c - 17, low], [c - 13.5, top], [c + 13.5, top], [c + 17, low]], 'url(#tor-gl)')
       + poly([[c + 17, low], [c + 13.5, top], [c + 1, top]], 'url(#tor-gs)')
       + poly([[c - 17, low], [c - 13.5, top], [c + 1, top]], '#8FC0CC')
       + box(c - 17, c + 17, low, 'glass', 0.6);
-    for (let y = top + 7; y < low - 4; y += 7) for (let x = c - 11; x < c + 10; x += 4.4) if (rnd() < 0.45) light(x, y, 2.2, 2.6);
-    return s;
   };
 
   const woolworth = (c: number) => box(c - 7, c + 7, 184, 'light', 0.6)
@@ -203,20 +180,20 @@ export const skyline = (country: RegionCode): string => {
   const liberty = (c: number) => {
     const [mid, dark, pale] = ['url(#tor-vg)', '#3F9384', '#C4EBDD'];
     const y = 270; // where she stands on the pedestal
-    const line = (d: string) => `<path d="${d}" fill="none" style="stroke:var(--ns,#4B9F90)" stroke-width="1"/>`;
+    const line = (d: string) => `<path d="${d}" fill="none" stroke="#4B9F90" stroke-width="1"/>`;
     const at = (pts: Point[]): Point[] => pts.map(([u, v]) => [c + u, y + v]);
     // The star fort, then the pedestal with its loggia
     let s = box(c - 34, c + 32, 322, 'pale', 1.4, BASE, false) + box(c - 24, c + 22, 312, 'light', 1, 322, false)
       + poly(at([[-13, 42], [-10, 6], [10, 6], [13, 42]]), 'url(#tor-lf)') + poly(at([[13, 42], [10, 6], [14, 3], [18, 38]]), '#A9BCD6')
       + rect(c - 12, y + 2, 24, 5, '#FFFFFF') + poly(at([[12, 7], [12, 2], [16, -1], [16, 4]]), '#B4C5DB');
-    for (const x of [-6.5, -1.6, 3.3]) { s += rect(c + x, y + 13, 3.2, 11, 'rgba(92,125,179,.5)', flat); light(c + x, y + 13, 3.2, 11); }
+    for (const x of [-6.5, -1.6, 3.3]) s += rect(c + x, y + 13, 3.2, 11, 'rgba(92,125,179,.5)', flat);
     // Rays of the crown
     for (let i = 0; i < 7; i += 1) {
       const a = (-72 + i * 24) * (Math.PI / 180);
       const [u, v] = [Math.sin(a), -Math.cos(a)];
       s += poly(at([[u * 4 - v * 0.9, -61 + v * 4 + u * 0.9], [u * 12, -61 + v * 12], [u * 4 + v * 0.9, -61 + v * 4 - u * 0.9]]), pale);
     }
-    s += poly(at([[-9.5, -44], [-15, -71], [-11, -72.5], [-3, -49]]), mid) // the raised arm, then its sleeve
+    return s + poly(at([[-9.5, -44], [-15, -71], [-11, -72.5], [-3, -49]]), mid) // the raised arm, then its sleeve
       + poly(at([[-10, -42], [-13, -58], [-7.5, -60], [-1, -48]]), dark)
       + `<path d="M${c - 13},${y} C${c - 13},${y - 18} ${c - 11},${y - 34} ${c - 9},${y - 47} C${c - 5},${y - 52} ${c + 5},${y - 52} ${c + 8},${y - 47} C${c + 12},${y - 34} ${c + 13},${y - 16} ${c + 13},${y} Z" ${fill(mid)}/>`
       + `<path d="M${c + 2},${y} C${c + 5},${y - 18} ${c + 3},${y - 36} ${c + 6},${y - 49} C${c + 11},${y - 40} ${c + 13},${y - 18} ${c + 13},${y} Z" ${fill(dark)}/>`
@@ -226,9 +203,6 @@ export const skyline = (country: RegionCode): string => {
       + poly(at([[-5.4, -58.5], [-4.6, -62.5], [4.6, -62.5], [5.4, -58.5]]), mid)
       + rect(c - 14.6, y - 78, 3, 7, dark) + poly(at([[-17.4, -78], [-8.8, -78], [-10.6, -75], [-15.6, -75]]), pale)
       + `<path d="M${c - 13.1},${y - 90} C${c - 8.5},${y - 85} ${c - 9},${y - 80} ${c - 13.1},${y - 78} C${c - 17.2},${y - 80} ${c - 17.6},${y - 84} ${c - 13.1},${y - 90} Z" ${fill('#F2B544')}/>`;
-    lit[0] += `M${c - 13.1} ${y - 90}C${c - 8.5} ${y - 85} ${c - 9} ${y - 80} ${c - 13.1} ${y - 78}C${c - 17.2} ${y - 80} ${c - 17.6} ${y - 84} ${c - 13.1} ${y - 90}z`;
-    for (let x = -3.6; x < 3; x += 1.9) light(c + x, y - 61.6, 1.1, 1.7);
-    return s;
   };
 
   // Front row, north to south: midtown, Chelsea, downtown, then the harbor
@@ -252,7 +226,7 @@ export const skyline = (country: RegionCode): string => {
     liberty(622),
   ];
 
-  // One city: its front row, its lights, the mid-rise towers one step back and the distant ones in haze.
+  // One city: its front row, the mid-rise towers one step back and the distant ones in haze.
   // near and away say how high each of those stands at x.
   const city = (row: () => string[], near: (x: number) => number, away: (x: number) => number) => {
     const front = row().join('');
@@ -270,7 +244,7 @@ export const skyline = (country: RegionCode): string => {
       far.push(`M${f(x)} ${BASE}v${f(-h)}h${f(w)}V${BASE}z`);
       x += w + 1 + rnd() * 5;
     }
-    return { front, mid: mid.join(''), far: `<path d="${far.join('')}"/>`, lit };
+    return { front, mid: mid.join(''), far: `<path d="${far.join('')}"/>` };
   };
   const hill = (x: number, at: number, wide: number) => Math.exp(-(((x - at) / wide) ** 2));
   const c = country === 'ca'
@@ -278,17 +252,12 @@ export const skyline = (country: RegionCode): string => {
     : city(newYork, (x) => (x > 566 ? 8 : 40 + 88 * hill(x, 190, 130) + 92 * hill(x, 495, 70)), (x) => (x > 575 ? 16 : 34 + 72 * hill(x, 200, 150) + 74 * hill(x, 480, 90)));
 
   const flip = `matrix(1 0 0 -1 0 ${2 * WL})`;
-  const reflect = (id: string, style = '') => `<g mask="url(#tor-fade)"><use href="#${id}" transform="${flip}"${style}/></g>`;
-  const night = (id: string, color: string) => {
-    const style = ` style="--n:${color};--ns:none"`;
-    return `<use href="#${id}"${style}/>${reflect(id, style)}`;
-  };
+  const reflect = (id: string) => `<g mask="url(#tor-fade)"><use href="#${id}" transform="${flip}"/></g>`;
   const svg = (body: string, view = `0 0 ${W} ${H}`) => `<svg viewBox="${view}" focusable="false">${body}</svg>`;
   const layer = (cls: string, z: number, d: number, body: string) => `<div class="tor-layer ${cls}" style="--z:${z}px;--s:${((PERSPECTIVE - z) / PERSPECTIVE).toFixed(3)};--d:${d}s">${body}</div>`;
 
-  const quay = (tone: string) => `<polygon points="0,${BASE} ${W},${BASE} ${W + 15},${BASE - 10} 15,${BASE - 10}" fill="${tone}"/>`;
   const water = `<rect x="0" y="${WL}" width="${W}" height="${H - WL}" fill="url(#tor-water)"/>`
-    + quay('#EDF2F8')
+    + `<polygon points="0,${BASE} ${W},${BASE} ${W + 15},${BASE - 10} 15,${BASE - 10}" fill="#EDF2F8"/>`
     + `<rect x="0" y="${BASE}" width="${W + 15}" height="3" fill="#C6D3E2"/>`;
 
   // Ripples repeat every 720 units so the track can loop seamlessly
@@ -317,21 +286,16 @@ export const skyline = (country: RegionCode): string => {
         <pattern id="tor-win-d" width="5" height="8" patternUnits="userSpaceOnUse"><rect x="1.4" y="2" width="2.2" height="3.2" rx=".3" fill="#5C7DB3" fill-opacity=".3"/></pattern>
       </defs>`;
 
-  const edges = 'style="stroke:var(--ns,rgba(255,255,255,.45));stroke-width:.5;stroke-linejoin:round"';
+  const edges = 'stroke="rgba(255,255,255,.45)" stroke-width=".5" stroke-linejoin="round"';
 
   return `<div class="tor" data-scene>
       <svg class="tor-defs" width="0" height="0" focusable="false">${defs}</svg>
       <div class="tor-scene">
-        ${layer('tor-sky tor-fade', -320, 0, `<div class="tor-haze"></div><div class="tor-dusk"></div><div class="tor-ember"></div><div class="tor-sunclip"><div class="tor-sun"></div></div>`)}
+        ${layer('tor-sky tor-fade', -320, 0, `<div class="tor-haze"></div><div class="tor-sunclip"><div class="tor-sun"></div></div>`)}
         ${layer('tor-far tor-fade', -220, 0.1, svg(c.far))}
-        ${layer('tor-night tor-night--far', -220, 0.1, svg(c.far))}
         ${layer('tor-mid tor-fade', -90, 0.25, svg(`<g id="tor-mid" ${edges}>${c.mid}</g>${reflect(`tor-mid`)}`))}
-        ${layer('tor-night tor-night--mid', -90, 0.25, svg(night(`tor-mid`, '#17345E')))}
         ${layer('tor-front tor-fade', 0, 0.4, svg(`${water}<g id="tor-bldg" ${edges}>${c.front}</g>${reflect(`tor-bldg`)}`))}
-        ${layer('tor-night', 0, 0.4, svg(`${quay('#0B2242')}<rect x="0" y="${BASE}" width="${W + 15}" height="4" fill="#0B2242"/>` + night(`tor-bldg`, '#0B2242')))}
-        ${layer('tor-lit tor-lit--a', 0, 0.4, svg(`<path id="tor-lit-a" fill="#FFEFC4" d="${c.lit[0]}"/>${reflect(`tor-lit-a`)}`))}
-        ${layer('tor-lit tor-lit--b', 0, 0.4, svg(`<path id="tor-lit-b" fill="#DDF7FA" d="${c.lit[1]}"/>${reflect(`tor-lit-b`)}`))}
-        ${layer('tor-fx', 0, 0.4, `<span class="tor-glow" style="${pct(CX, 145)}"></span><span class="tor-beacon" style="${pct(CX, 24)}"></span>`)}
+        ${layer('tor-fx', 0, 0.4, `<span class="tor-beacon" style="${pct(CX, 24)}"></span>`)}
         ${layer('tor-lake tor-fade', 40, 0.6, `<div class="tor-ripples" style="top:${((WL / H) * 100).toFixed(2)}%"><div class="tor-ripples-track">${svg(ripples, `0 0 ${2 * W} ${H - WL}`)}</div></div><div class="tor-boat" style="top:${(((WL + 14) / H) * 100).toFixed(2)}%">${boat}</div>`)}
       </div>
     </div>`;
