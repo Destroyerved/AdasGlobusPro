@@ -36,8 +36,6 @@ export const READY = "#1FBF8F";
 
 /** The pieces of work. They stand in a 3 by 3 block. */
 export const PIECES = 9;
-/** How many of them go there and back. The rest are still being worked on. */
-const RETURNING = 7;
 
 export type Place = [number, number];
 export type Outlines = number[][];
@@ -59,22 +57,26 @@ const ease = (n: number) => n * n * (3 - 2 * n);
 /** 0 before `from`, 1 after `from + takes`, and smooth between. */
 const during = (now: number, from: number, takes: number) => ease(clamp((now - from) / takes));
 
+/** How long a piece of work takes from one office to the other, in minutes. */
+const CROSSING = 50;
+
 /**
- * What one piece of work is doing, `m` minutes after your office opened at
- * nine. It turns up during the day, leaves when you close, is worked on, and is
- * back before you open again.
+ * What one piece of work is doing, `m` minutes after both offices opened at
+ * nine. Half of the pieces start the day with you, and go over and come back.
+ * The other half start with our team, who bring you a question, take the answer
+ * and return it finished. So all day long something is on its way in each
+ * direction, and by five everything is done.
  */
 function piece(i: number, m: number) {
-  if (i >= RETURNING) return { along: 1, ready: 0, size: 1 };
-  const left = during(m, 480 + i * 10, 130);
-  const back = during(m, 1180 + i * 8, 130);
-  const reviewed = during(m, 20 + i * 12, 15);
-  const arrived = during(m, 150 + i * 36, 15);
+  const ours = i % 2;
+  /* Early the next morning new work takes the place of the old. */
+  if (m > 1365) return { along: ours, ready: 0, size: during(m, 1370 + i * 6, 20) };
+  const trips = ours ? [40 + i * 20, 170 + i * 20, 290 + i * 19] : [20 + i * 18, 230 + i * 22];
   return {
     /** 0 at your office, 1 at the delivery centre. */
-    along: left - back,
-    ready: m < 150 ? 1 : during(m, 690 + i * 55, 12),
-    size: m < 150 ? 1 - reviewed : arrived,
+    along: trips.reduce((at, from, n) => at + during(m, from, CROSSING) * ((ours + n) % 2 ? -1 : 1), ours),
+    ready: during(m, trips[trips.length - 1] - 20, 12),
+    size: 1 - during(m, 1270 + i * 8, 25),
   };
 }
 
@@ -227,7 +229,9 @@ export function createEarth({ sea, map, night, sun, route, pieces }: Parts, worl
         const v = 1 - u;
         const packed = Math.abs(along - 0.5) * 2;
         const x = v * v * a.x + 2 * v * u * peak.x + u * u * b.x + ((i % 3) - 1) * step * packed;
-        const y = v * v * a.y + 2 * v * u * peak.y + u * u * b.y + (Math.floor(i / 3) - 1) * step * packed;
+        /* Two lanes, one on each side of the line, so that pieces pass each other. */
+        const lane = (i % 2 ? 0.75 : -0.75) * step * (1 - packed);
+        const y = v * v * a.y + 2 * v * u * peak.y + u * u * b.y + (Math.floor(i / 3) - 1) * step * packed + lane;
         const to = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${((size * work * step) / 12).toFixed(3)})`;
         if (shown[i].to !== to) box.style.transform = shown[i].to = to;
         const colour = ready < 0.5 ? WAITING : READY;
