@@ -8,10 +8,11 @@ import { localizePath, type RegionCode } from "@/lib/regions";
 import "./story.css";
 
 /**
- * The homepage opening: the hero, then one night at a CPA firm told by
- * scrolling. The skyline beside the hero copy turns out to be the view from an
- * office window; the work goes to the delivery center overnight and is ready
- * for review at 9:00 AM.
+ * The homepage opening: the hero, then one working day told by scrolling. The
+ * skyline beside the hero copy turns out to be the view from an office window.
+ * The office and the delivery center work through the day together, from 9:00 AM
+ * to 5:00 PM in the visitor's city, the same as in the Earth clock further down
+ * (components/sections/EarthClock.tsx).
  *
  * `children` is the hero copy (components/sections/Hero.tsx).
  *
@@ -21,7 +22,7 @@ import "./story.css";
  *   skyline.ts     New York or Toronto, by region
  *   returns.ts     the sample tax returns on the screen and the team's card
  *   motion.ts      what moves, and when, as the page scrolls
- *   globe.ts       the night sky and the globe between the two rooms
+ *   globe.ts       the globe between the two rooms
  */
 
 /* On a phone the story starts below the first screen, so setting it up waits
@@ -61,32 +62,32 @@ function getSteps(region: RegionCode | null): Step[] {
   const returns = region === "ca" ? "Canadian" : region === "us" ? "U.S." : "U.S. and Canadian";
   return [
     {
-      title: <>It&apos;s 5:00 PM in April, and <strong>the pile keeps growing</strong></>,
-      text: "Your team is already stretched, and there are more returns on the desk than there were this morning.",
+      title: <>It&apos;s 9:00 AM in April, and <strong>the pile keeps growing</strong></>,
+      text: "Your team is already stretched, and there are more returns on the desk than there were yesterday.",
     },
     {
-      title: <>Put the work in the queue <strong>and go home</strong></>,
+      title: <>Put the work in the queue, and <strong>our team starts on it</strong></>,
       text: "Returns, reconciliations and workpapers all stay in the software you already use.",
     },
     {
-      title: <>When it&apos;s night for you, <strong>it&apos;s morning at our {center}</strong></>,
-      text: "Your team there starts its day and logs in to your systems through a secure remote desktop. Nothing is saved on their computers.",
+      title: <>It&apos;s evening at our {center}, and <strong>the team is at work with you</strong></>,
+      text: `They keep your office hours. The team logs in to your systems through a secure remote desktop, and nothing is saved on their computers.`,
     },
     {
-      title: <>They pick up <strong>where you left off</strong></>,
+      title: <>They work <strong>while you work</strong></>,
       text: `They know ${returns} returns, and they learned your templates and checklists before they touched a live file.`,
     },
     {
       title: <>Every return is <strong>checked three times</strong></>,
-      text: "The preparer, a reviewer and an engagement manager each sign it off. Anything unclear is written up as a question for you.",
+      text: "The preparer, a reviewer and an engagement manager each sign it off. If something isn't clear, they ask you on the spot.",
     },
     {
-      title: <>Your office is empty, and <strong>the pile is going down</strong></>,
-      text: "The work happens inside your systems, so your clients' files never leave them.",
+      title: <>You answer, and <strong>the pile goes down</strong></>,
+      text: "You're both online and in the same files, so a question doesn't have to wait until tomorrow.",
     },
     {
-      title: <>At 9:00 AM, it&apos;s <strong>ready for your review</strong></>,
-      text: "Finished work is waiting, with any open questions written up. Try it with your own files, free for three days.",
+      title: <>At 5:00 PM the work is ready, and <strong>you go home on time</strong></>,
+      text: "Both teams finish the day together. Try it with your own files, free for three days.",
     },
   ];
 }
