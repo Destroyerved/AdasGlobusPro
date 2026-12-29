@@ -278,17 +278,19 @@ nothing in the mark does.
 
 ### Homepage story
 
-The homepage opens with a scroll story in [`components/story/`](components/story/): one night at a
-CPA firm, from 5:00 PM to 9:00 AM. The skyline beside the hero copy is New York on `/us` and Toronto
-on `/ca`, and turns out to be the view from an office window. It is wrapped around the hero copy in
+The homepage opens with a scroll story in [`components/story/`](components/story/): one working day in
+April, from 9:00 AM to 5:00 PM in the visitor's city. The skyline beside the hero copy is New York on
+`/us` and Toronto on `/ca`, and turns out to be the view from an office window. You put the work in the
+queue, the delivery center works on it through its evening while you work, you answer a question on the
+spot, and both teams finish together. It is wrapped around the hero copy in
 [`Hero.tsx`](components/sections/Hero.tsx).
 
 | To change | Edit |
 |---|---|
-| The words and the two clocks | [`HomeStory.tsx`](components/story/HomeStory.tsx) |
-| The clients and amounts on the screen (made up, but each return adds up) | [`returns.ts`](components/story/returns.ts) |
+| The words, and the two clocks' look | [`HomeStory.tsx`](components/story/HomeStory.tsx) |
+| The clients and amounts on the screen (made up, but each return adds up), the question and your answer | [`returns.ts`](components/story/returns.ts) |
 | The office, the delivery center and the team | [`rooms.ts`](components/story/rooms.ts), [`skyline.ts`](components/story/skyline.ts) |
-| What moves, and when | [`motion.ts`](components/story/motion.ts), [`globe.ts`](components/story/globe.ts) |
+| What moves, and when. What the clocks say at each step (`minutes`) | [`motion.ts`](components/story/motion.ts), [`globe.ts`](components/story/globe.ts) |
 
 - **Checking one moment:** run `agpStoryTo(5.4)` in the browser console. Steps are 1 to 7, and 0 is the hero.
 - **Keeping it smooth:** a frame may only move, scale or fade a finished layer. Animating a size, a
