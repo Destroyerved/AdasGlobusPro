@@ -60,7 +60,7 @@ function clock(tz: string, at: number) {
 type Part = keyof typeof coverage.moments;
 
 function partOfDay(minutes: number): Part {
-  if (minutes < OPENS) return "night";
+  if (minutes < OPENS) return "early";
   if (minutes < FULL_DAY / 2) return "morning";
   return minutes < CLOSES ? "afternoon" : "evening";
 }
@@ -69,8 +69,9 @@ const wrap = (n: number, size: number) => ((n % size) + size) % size;
 
 /**
  * One clock for two offices: the Earth from the visitor's city to Ahmedabad,
- * with the sun on the horizon. Drag the sun, and the night moves over one office
- * and off the other while the work crosses over and comes back.
+ * with the sun on the horizon. Both offices keep the visitor's hours. Drag the
+ * sun to nine and both pins light up, and until five the work goes back and
+ * forth between them, whether it's day or night in Ahmedabad.
  *
  * It shows the time it really is until the visitor moves it. Everything that
  * changes while it moves is written straight to the page; React only hears about
@@ -86,7 +87,7 @@ export default function EarthClock({
 }) {
   const { cities, start } = useMemo(() => officeCities(region), [region]);
   const [city, setCity] = useState(start);
-  const [part, setPart] = useState<Part>("night");
+  const [part, setPart] = useState<Part>("early");
   const [live, setLive] = useState(true);
 
   const box = useRef<HTMLDivElement>(null);
@@ -112,7 +113,7 @@ export default function EarthClock({
     /** When the times were last written, and where the pins were last put. */
     told: 0,
     put: "",
-    part: "night" as Part,
+    part: "early" as Part,
     still: false,
   }).current;
 
@@ -423,14 +424,14 @@ export default function EarthClock({
         </fieldset>
       </div>
 
-      <div ref={box} className="earth">
+      <div ref={box} className="earth" data-open={part === "morning" || part === "afternoon" || undefined}>
         <div data-part="sea" className="earth-sea" />
         <canvas data-part="map" className="earth-map" aria-hidden="true" />
         <canvas data-part="night" className="earth-night" aria-hidden="true" />
         <div className="earth-sky" />
         <div data-part="sun" className="earth-sun" />
         <svg className="absolute h-full w-full" aria-hidden="true">
-          <path data-part="route" fill="none" stroke="#fff" strokeOpacity="0.75" strokeWidth="1.5" strokeDasharray="2 6" />
+          <path data-part="route" className="earth-route" fill="none" stroke="#fff" strokeWidth="1.5" strokeDasharray="2 6" />
         </svg>
         <div data-part="work" aria-hidden="true">
           {Array.from({ length: PIECES }, (_, i) => (
@@ -500,7 +501,7 @@ export default function EarthClock({
               <ul className="flex flex-wrap gap-x-6 gap-y-1">
                 <li className="flex items-center gap-2">
                   <i className="h-2.5 w-2.5" style={{ background: WAITING }} aria-hidden="true" />
-                  Work you passed on
+                  Being worked on
                 </li>
                 <li className="flex items-center gap-2">
                   <i className="h-2.5 w-2.5" style={{ background: READY }} aria-hidden="true" />
@@ -510,9 +511,9 @@ export default function EarthClock({
               <div className="mt-2 flex flex-wrap items-center gap-x-6">
                 <p className="w-full sm:w-auto">Drag the sun, or go to</p>
                 {[
-                  { label: "5 PM", go: () => jump(CLOSES) },
-                  { label: "Midnight", go: () => jump(0) },
                   { label: "9 AM", go: () => jump(OPENS) },
+                  { label: "Noon", go: () => jump(FULL_DAY / 2) },
+                  { label: "5 PM", go: () => jump(CLOSES) },
                   { label: "Now", go: backToNow, here: live },
                 ].map(({ label, go, here }) => (
                   <button

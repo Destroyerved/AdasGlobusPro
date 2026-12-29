@@ -662,9 +662,28 @@
   border-radius: 50%;
   background: #fff;
 }
+/* Both offices open and close together: both pins light up, and the line between them. */
+.earth-needle,
+.earth-head {
+  transition: background-color 0.4s, border-color 0.4s, box-shadow 0.4s;
+}
+.earth-route {
+  opacity: 0.4;
+  transition: opacity 0.4s;
+}
+.earth[data-open] .earth-needle {
+  background-color: #1fbf8f;
+}
+.earth[data-open] .earth-head {
+  border-color: #1fbf8f;
+  box-shadow: 0 0 0 calc(0.1 * var(--head)) rgb(31 191 143 / 0.3);
+}
+.earth[data-open] .earth-route {
+  opacity: 0.85;
+}
 .earth-text {
   position: absolute;
-  bottom: calc(0.5 * var(--head) + 8px);
+  bottom: calc(0.5 * var(--head) + 12px);
   text-align: center;
   white-space: nowrap;
 }

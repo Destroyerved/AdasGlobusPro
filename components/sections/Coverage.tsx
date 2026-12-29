@@ -20,7 +20,7 @@ export default function Coverage({
         <SectionHeading title={coverage.title} strong={coverage.strong} />
         <div className="max-w-2xl space-y-3 text-[16.5px] leading-[1.65] text-ink-muted">
           <p>{coverage.lead}</p>
-          <p>{coverage.overlap}</p>
+          <p>{coverage.together}</p>
         </div>
       </div>
 

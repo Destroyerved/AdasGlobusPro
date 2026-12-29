@@ -213,24 +213,23 @@ export const technologyTeaser = {
 };
 
 /**
- * The overnight band. The heading and first paragraph are the client's own
- * words (21 October document); `overlap` shortens their second paragraph. The
- * four-step cycle that used to follow is now the scroll story at the top of the
- * homepage, so it is not told twice.
+ * The hours we work. The delivery centre keeps the visitor's office hours and
+ * the two teams work together through the day (the client, 30 December). It used
+ * to say that the work was done overnight, after the visitor's office closed.
  */
 export const coverage = {
-  title: "Your workday ends.",
-  strong: "Your progress does not.",
-  lead: "While your office is closed, your offshore team keeps working on your accounting tasks. By the time you start your next business day, much of the work is ready for your review.",
-  overlap:
-    "Some of our working hours overlap with yours, so you can talk a question through the same day.",
+  title: "Your workday is",
+  strong: "our workday",
+  lead: "Our accountants in Ahmedabad keep your office hours. They're at work while you are, in the same software and the same files.",
+  together:
+    "Ask a question, get on a call or pass on a return at any point in your day, and we work through it together.",
   /** What the Earth clock says at each part of the visitor's day. */
   moments: {
-    morning: "Good morning. Much of the work is ready for your review.",
-    afternoon: "Your office is open. Pass on what you'd like done overnight.",
-    evening: "Your workday ends. What you passed on is with your offshore team.",
-    night: "Your office is closed, and your offshore team keeps working on your accounting tasks.",
-    weekend: "It's the weekend for your office. Drag the sun to see a working day.",
+    early: "Your office opens at 9, and our team starts with you.",
+    morning: "Both teams are at work, trading files and questions.",
+    afternoon: "Finished work comes back while we're still online.",
+    evening: "Both teams finish their day at the same time.",
+    weekend: "It's the weekend for both teams. Drag the sun to see a working day.",
   },
 };
 
