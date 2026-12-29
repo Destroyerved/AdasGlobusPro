@@ -196,7 +196,7 @@ export const usps = [
   },
   {
     title: "Time-Zone Aligned Delivery",
-    body: "Work moves overnight and is on your desk before the office opens.",
+    body: "Our team works while your office is open, so you can talk to them all day.",
     icon: "Clock",
   },
   {
@@ -941,7 +941,7 @@ export const faqs: FaqGroup[] = [
       },
       {
         q: "How fast do you turn work around?",
-        a: "We agree it with you at the start and track it. Reconciliations and bookkeeping usually come back overnight. Returns and month-end closes are scheduled around your filing dates.",
+        a: "We agree it with you at the start and track it. Our team works during your office hours, so you can follow the work and answer questions as it goes. Returns and month-end closes are scheduled around your filing dates.",
       },
     ],
   },

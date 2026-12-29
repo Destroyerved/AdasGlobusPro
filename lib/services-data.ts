@@ -656,7 +656,7 @@ export function getServicesIntro(region?: RegionCode | null) {
     included: [
       "One named manager for your account",
       "A timesheet every day and a task plan every week",
-      `Overnight turnaround across ${zones}time zones`,
+      `A team that works your office hours, in any ${zones}time zone`,
       "More people for busy season, and fewer after it",
       "A trained second person, so leave doesn't hold up a deadline",
     ],
