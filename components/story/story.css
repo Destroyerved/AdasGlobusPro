@@ -24,23 +24,13 @@
 .story .tor-layer { position: absolute; inset: 0; transform: translate3d(0, 0, var(--z, 0px)) scale(var(--s, 1)); backface-visibility: hidden; }
 .story .tor-layer > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 
-/* Sky: a teal haze, a dusk tint, a sunset glow and the sun, which sets behind the city */
-.story .tor-haze, .story .tor-dusk, .story .tor-ember { position: absolute; inset: 0; }
-.story .tor-haze { background: radial-gradient(ellipse 58% 52% at 52% 70%, rgba(0, 163, 163, .1), rgba(0, 163, 163, 0)); }
-.story .tor-dusk { background: radial-gradient(ellipse 62% 58% at 50% 72%, rgba(30, 70, 140, .26), rgba(30, 70, 140, 0)); opacity: 0; }
-.story .tor-ember { background: radial-gradient(ellipse 34% 26% at 37% 76%, rgba(255, 190, 150, .4), rgba(255, 190, 150, 0)); opacity: 0; }
+/* Sky: a teal haze and the sun, which goes over the city as the day passes */
+.story .tor-haze { position: absolute; inset: 0; background: radial-gradient(ellipse 58% 52% at 52% 70%, rgba(0, 163, 163, .1), rgba(0, 163, 163, 0)); }
 .story .tor-sunclip { position: absolute; left: 0; right: 0; top: -20%; height: 94%; overflow: hidden; }
 .story .tor-sun { position: absolute; left: 26.9%; top: 40%; width: 19%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 42% 40%, #F6FCFC, #CBE7EA); }
 
 .story .tor-far path { fill: #E2E9F2; }
 
-/* Night: navy copies of the buildings fade in over them, then the windows light up. motion.ts fades these. */
-.story .tor-night, .story .tor-lit { opacity: 0; }
-.story .tor-night > svg { opacity: .55; }
-.story .tor-night--mid > svg { opacity: .42; }
-.story .tor-night--far > svg { opacity: 1; }
-.story .tor-night--far path { fill: #24507F; stroke: #24507F; stroke-width: 1.5; }
-.story .tor-glow { position: absolute; width: 20%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(70, 215, 215, .5), rgba(70, 215, 215, 0)); opacity: 0; }
 .story .tor-beacon { position: absolute; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: #FF5A5F; box-shadow: 0 0 6px 2px rgba(255, 90, 95, .5); opacity: .3; }
 
 /* Lake: ripples drift and a sailboat crosses slowly */
@@ -146,10 +136,10 @@
 .story [data-part="card"] { transform-origin: 50% 50%; }
 .story .floor { position: absolute; left: calc(-4000 * var(--u)); top: calc(678 * var(--u)); width: calc(9000 * var(--u)); height: calc(3000 * var(--u)); background: var(--floor); will-change: transform, opacity; }
 .story .floor::before { content: ""; display: block; height: calc(12 * var(--u)); background: var(--skirting); }
-.story .wall--night, .story .office-air, .story .ink--night { opacity: 0; }
+.story .office-air { opacity: 0; }
 .story .is-moving :is(.sway, .blink) { animation-play-state: paused; }
 
-/* Your office by day, and the darker copies that fade in over it as the sun goes down */
+/* The colours of your office */
 .story .room--office {
   --wall: #FBFCFB; --floor: #E9EEEF; --skirting: #F4F7F7; --shade: rgba(15, 40, 70, .1);
   --frame: #FFFFFF; --edge: #CBD6DC; --desk: #EAD6B8; --desk-edge: #D2B990; --leg: #B9C5CF;
@@ -157,20 +147,12 @@
   --file-a: #E9CE97; --file-b: #86B8AE; --file-c: #9FB6D4;
   --chair: #2E4A70; --chair-2: #3B5B86; --leaf: #6DB39A; --leaf-2: #8CC9B1; --pot: #DCE4E8;
 }
-.story .wall--night, .story .ink--night {
-  --wall: #0B2142; --floor: #071730; --skirting: #12305A;
-  --frame: #1A3A68; --edge: #0C2447; --desk: #51597A; --desk-edge: #3A4365; --leg: #1C3963;
-  --metal: #33527F; --bezel: #050F20; --keys: #7088AE; --paper: #B4C4DE; --tray: #48648F;
-  --file-a: #A08F68; --file-b: #4A8087; --file-c: #5E7BA8;
-  --chair: #122C52; --chair-2: #193763; --leaf: #2A6467; --leaf-2: #357476; --pot: #3F5C8A;
-}
 
 /* The sky behind the window, and the skyline in front of it */
 .story .office-air { background: linear-gradient(#D3EAF3, #F6FBFB); will-change: opacity; }
-.story .office-air--night { background: linear-gradient(#0A2550, #2A5C8C); }
 .story .office-sky { overflow: hidden; transform-origin: 0 0; will-change: transform; }
 .story .office-city { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
-.story.is-live :is(.tor-layer, .tor-sun, .tor-dusk, .tor-ember, .tor-glow) { will-change: transform, opacity; }
+.story.is-live :is(.tor-layer, .tor-sun) { will-change: transform, opacity; }
 /* The window sill hides the water, so its loops stop */
 .story .tor.is-view :is(.tor-ripples, .tor-boat) { visibility: hidden; }
 .story .tor.is-view :is(.tor-ripples-track, .tor-boat) { animation: none; }
@@ -212,7 +194,8 @@
 .story .sheet-amounts { padding-left: 1em; text-align: right; --filled: 0; clip-path: inset(0 -1em calc(100% - var(--filled) * var(--line) - .24em) 0); }
 .story .sheet-ticks { right: -1.35em; color: #00778A; opacity: 0; }
 .story .sheet:is([data-state="ready"], [data-state="question"]) .sheet-ticks { opacity: 1; }
-.story .sheet-ticks b { color: #8A4B00; }
+.story .sheet-ticks b::before { content: "?"; color: #8A4B00; }
+.story .sheet[data-state="ready"] .sheet-ticks b::before { content: "\2713"; color: #00778A; font-weight: 400; }
 .story .sheet-amounts u { position: absolute; right: 0; top: calc(var(--row) * var(--line)); width: 5.4em; height: var(--line); border-top: 1px solid #24384F; }
 .story .sheet-amounts u.is-end { height: calc(var(--line) + .3em); border-bottom: 3px double #24384F; }
 .story .sheet mark { position: absolute; left: -.5em; right: -1.7em; top: calc(var(--row) * var(--line)); height: var(--line); background: #FCE3A8; opacity: 0; z-index: -1; }
@@ -229,6 +212,14 @@
 .story .signoff svg { width: 1.9em; height: 1.5em; fill: none; stroke: var(--st-primary); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; will-change: transform; }
 .story .ask { position: absolute; left: calc(100% - .1em); top: 4.15em; padding: .65em .9em; background: #F2B544; color: #3E2700; font-size: 1.2em; font-weight: 650; line-height: 1.25; white-space: nowrap; border-radius: .2em; transform-origin: 0 40%; will-change: transform; }
 .story .ask::before { content: ""; position: absolute; right: 100%; top: .9em; border: .5em solid transparent; border-right-color: #F2B544; border-left: 0; }
+
+/* The team's question and your answer, in the free space beside your screen */
+.story .chat { position: absolute; left: calc(738 * var(--u)); top: calc(286 * var(--u)); display: grid; justify-items: start; gap: calc(9 * var(--u)); font-size: calc(15.5 * var(--u)); }
+.story .chat p { position: relative; margin: 0; padding: .55em .8em .6em; border-radius: .3em; color: #0F1B2A; font-size: 1em; font-weight: 650; line-height: 1.25; white-space: nowrap; opacity: 0; will-change: transform, opacity; }
+.story .chat small { display: block; margin-bottom: .1em; font-size: .78em; font-weight: 500; }
+.story .chat-theirs { background: #F2B544; transform-origin: 0 50%; }
+.story .chat-theirs::before { content: ""; position: absolute; right: 100%; top: 1em; border: .5em solid transparent; border-right-color: #F2B544; border-left: 0; }
+.story .chat-yours { justify-self: end; background: #fff; box-shadow: 0 0 0 1px #C5D2D9; transform-origin: 100% 0; }
 
 /* The phone version: larger type, and the screen shows the return or the list of clients, not both.
    motion.ts decides when (.is-small) and works out the pointer's place from the same sizes (PAGE). */
@@ -254,6 +245,9 @@
 .story .tray-tag { transform-box: fill-box; transform-origin: center; }
 .story.is-small .tray-tag { transform: scale(1.35); }
 .story.is-small .role text { font-size: 27px; }
+/* On a phone the two bubbles stand over the window, large enough to read */
+.story.is-small .chat { left: calc(330 * var(--u)); top: calc(58 * var(--u)); width: calc(620 * var(--u)); font-size: calc(33 * var(--u)); }
+.story.is-small .chat-theirs::before { display: none; }
 
 .story .tray-label { font-size: 13px; font-weight: 650; fill: #33475B; }
 .story .role text { font-size: 19px; font-weight: 500; fill: #55636F; }
@@ -280,7 +274,7 @@
 .story .pin.is-on i::after { animation: st-ping 2.2s ease-out infinite; }
 @keyframes st-ping { from { transform: scale(1); opacity: .9; } to { transform: scale(3.4); opacity: 0; } }
 .story .pin b { position: absolute; bottom: 16px; left: 0; transform: translateX(-50%); padding: 6px 12px; border-radius: 6px; background: #fff; color: var(--st-ink); font-size: 15px; font-weight: 600; line-height: 1.3; }
-.story .pin--there i { background: #F2B544; }
+.story .pin--there i { background: #1FBF8F; }
 .story .pin small { display: block; margin-top: 1px; font-size: .86em; font-weight: 500; color: #55636F; }
 
 /* --------------------------------------------------------------------------
@@ -307,7 +301,7 @@
 .story.is-live .is-dark .step p { color: rgba(255, 255, 255, .8); }
 
 /* --------------------------------------------------------------------------
-   Two clocks, and whose daytime it is
+   Two clocks, and the office day they share
    -------------------------------------------------------------------------- */
 .story.is-live .story-bar { contain: layout paint style; position: absolute; z-index: 3; inset: calc(var(--stage-h) - var(--bar-h)) 0 auto; height: var(--bar-h); will-change: transform; color: var(--st-ink); }
 .story .story-bar.is-dark { color: #fff; }
@@ -323,11 +317,10 @@
 .story .reel--hour { width: 2ch; text-align: right; }
 .story .reel--half { margin-left: .28em; }
 .story .story-now i { will-change: transform; }
-.story .strip { position: absolute; left: var(--words); right: 0; top: calc(50% - 4px); height: 8px; border-radius: 4px; --day: #F2B544; --dark: #8FA0B2; }
-.story .is-dark .strip { --dark: rgba(255, 255, 255, .24); }
-/* 5:00 PM to 9:00 AM Eastern, in April. Dusk is near 8 PM and dawn near 6:30 AM; the sun is up in Ahmedabad by 9 PM Eastern. */
-.story .strip--home { background: linear-gradient(90deg, var(--day) 17%, var(--dark) 23%, var(--dark) 81%, var(--day) 88%); }
-.story .strip--there { background: linear-gradient(90deg, var(--dark) 21%, var(--day) 27%); }
+.story .strip { position: absolute; left: var(--words); right: 0; top: calc(50% - 4px); height: 8px; border-radius: 4px; }
+/* Nine to five in your city. Both offices are open the whole way along. */
+.story .strip--home { background: #F2B544; }
+.story .strip--there { background: #1FBF8F; }
 .story .story-now { position: absolute; left: var(--words); right: 0; top: 0; bottom: 0; pointer-events: none; }
 .story .story-now i { position: absolute; inset: 0; }
 .story .story-now i::before { content: ""; position: absolute; left: -2px; top: 2px; bottom: 2px; width: 3px; border-radius: 2px; background: currentColor; }

@@ -6,8 +6,8 @@ import { DELIVERY, OFFICE } from "./places";
 
 /*
   The homepage story's motion. The scroll position decides everything: the time
-  on both clocks, the light, where the camera is and what is on the desk.
-  Scrolling back runs the night backwards. rooms.ts draws the rooms and globe.ts
+  on both clocks, where the camera is and what is on the desk. Scrolling back
+  runs the day backwards. rooms.ts draws the rooms and globe.ts
   the globe; this file only moves them.
 
   To keep it smooth, a frame only slides, scales and fades finished layers,
@@ -55,7 +55,7 @@ export const startStory = (story: HTMLElement, country: RegionCode): (() => void
   const officeCam = $('[data-cam]', office);
   const centreCam = $('[data-cam]', centre);
   const centreIn = $('[data-inner]', centre);
-  // Every layer by name. Those that change with the light come in pairs: day, then night.
+  // Every layer by name
   const part: Record<string, HTMLElement[]> = {};
   $$('[data-part]').forEach((n) => { (part[n.dataset.part!] ||= []).push(n); });
   const [count] = part.count;
@@ -81,41 +81,31 @@ export const startStory = (story: HTMLElement, country: RegionCode): (() => void
   };
 
   /* ---------- time ----------
-     p counts story steps: 0 is the hero, 1 the pile, 2 going home, 3 the globe, 4 the team,
-     5 the checks, 6 the empty office, 7 the morning. LENGTHS is how far each one scrolls, in screens. */
-  const LENGTHS = [0.95, 1.05, 1.5, 2.1, 1.25, 1.85, 1.7, 1];
-  const SHOWN = [[1.04, 1.9], [2.08, 2.66], [3.16, 3.8], [4.2, 4.9], [5.06, 5.84], [6.2, 6.78], [7.16, 9]];
-  const STILLS = [0, 1.88, 2.6, 3.72, 4.85, 5.775, 6.76, 7.95]; // reduced motion: one picture per step
+     p counts story steps: 0 is the hero, 1 the pile, 2 the queue, 3 the globe, 4 the team, 5 the checks,
+     6 the question and the pile going down, 7 five o'clock. LENGTHS is how far each one scrolls, in screens. */
+  const LENGTHS = [0.95, 1.05, 1.5, 2.1, 1.25, 1.85, 2.4, 1.3];
+  const SHOWN = [[1.04, 1.9], [2.08, 2.66], [3.16, 3.84], [4.2, 4.9], [5.06, 5.84], [6.16, 6.88], [7.14, 9]];
+  const STILLS = [0, 1.88, 2.6, 3.8, 4.85, 5.775, 6.4, 7.95]; // reduced motion: one picture per step
 
-  // Minutes since midnight, Eastern, on the evening it starts. Ahmedabad is 9 h 30 ahead in April.
-  const START = 17 * 60;
-  const END = 33 * 60;
+  // Minutes since midnight, Eastern: both offices work from nine to five. Ahmedabad is 9 h 30 ahead in April.
+  const START = 9 * 60;
+  const END = 17 * 60;
   const AHEAD = 570;
-  const minutes = (p: number) => keys(p, [[2.06, START], [2.6, START + 12], [3.02, 1300], [3.5, 1410], [4.1, 1410], [5, 1500], [5.86, 1650], [6.14, 1665], [6.78, 1790], [7.16, END]]);
+  const minutes = (p: number) => keys(p, [[2.06, START], [2.6, START + 10], [3.02, 560], [3.5, 575], [4.1, 590], [5, 630], [5.86, 690], [6.14, 700], [6.44, 715], [6.88, 995], [7.16, END]]);
 
-  /* ---------- light ----------
-     The skyline's own layers, faded one by one, and the pairs of layers that go from day to night */
-  const lamps = {
-    night: $$('.tor-night, .tor-dusk', city), ember: $$('.tor-ember', city),
-    lit: $$('.tor-lit--a', city), late: $$('.tor-lit--b, .tor-glow', city), sun: $$('.tor-sun', city),
-  };
-  // A layer is drawn when it is first shown, and a big one takes longer than a frame. So everything the night
-  // needs is switched on early, one layer at a time and too faint to see, and is ready when the light changes.
-  const FAINT = 0.001;
-  const folders = $$('[data-folder]').map((day, i, all) => [day, all[i + all.length / 2]] as const).slice(0, OFFICE.pile.count);
-  const later = [centre, ...$$('.wall--night, .office-air--night, .ink--night', office), ...lamps.night, ...lamps.ember, ...lamps.lit, ...lamps.late];
-  const ready = new Set<Element>();
-  // Nothing but the skyline shows in the hero, so the rest is not even laid out until the page has settled or you scroll
+  /* The team's question: when it comes up on your screen, when you answer it, and when it has been dealt with */
+  const ASKED = 6.2;
+  const ANSWERED = 6.32;
+  const SETTLED = 6.42;
+  const folders = $$('[data-folder]');
+  const suns = $$('.tor-sun', city);
+
+  /* ---------- getting ready ----------
+     Nothing but the skyline shows in the hero, so the rest is not even laid out until the page has settled or you
+     scroll. The team's room is large, so it is then drawn early, behind your office, long before you see it. */
   const asleep: Element[] = [...[...officeCam.children].filter((n) => n !== sky), centre];
   const wake = () => asleep.splice(0).forEach((n) => n.classList.add('is-up'));
-  const faint = (node: HTMLElement, value: number) => opacity(node, Math.max(clamp(value), ready.has(node) ? FAINT : 0));
-  const light = (name: keyof typeof lamps, value: number) => lamps[name].forEach((n) => faint(n, value));
-  // Night fades in over day, so half way through each colour is half way too
-  const fade = (name: string, value: number, dark: number) => {
-    const [day, night] = part[name];
-    opacity(day, dark < 1 ? value : Math.min(value, FAINT));
-    faint(night, value * dark);
-  };
+  let teamUp = false;
 
   /* ---------- measuring ---------- */
   let W = 0;
@@ -156,8 +146,8 @@ export const startStory = (story: HTMLElement, country: RegionCode): (() => void
     const left = seen > 880 ? 538 - seen / 2 : from === 98 ? 98 : 984 - seen;
     return { s, x: 10 - left * s, y: H - barH + 14 - (room - 740 * s) * 0.5 - 754 * s };
   };
-  let overnight: View | null = null; // both piles
-  let morning: View | null = null; // your screen and the finished pile
+  let bothPiles: View | null = null;
+  let finished: View | null = null; // your screen and the finished pile
 
   // The monitor stands on the desk at (560, 520). On a phone it is a little larger.
   let screen: Area = OFFICE.screen;
@@ -176,8 +166,8 @@ export const startStory = (story: HTMLElement, country: RegionCode): (() => void
     tall = !wide && !side;
     barH = bar.offsetHeight;
     H = words.offsetHeight + barH;
-    overnight = null;
-    morning = null;
+    bothPiles = null;
+    finished = null;
     if (wide) {
       const left = Math.max(W * 0.4, steps[0].getBoundingClientRect().right - stage.getBoundingClientRect().left + 24);
       region = { x: left, y: 26, w: W - left - Math.max(16, W * 0.02), h: H - 26 - barH + 12 };
@@ -196,12 +186,12 @@ export const startStory = (story: HTMLElement, country: RegionCode): (() => void
       globeRegion = under(3);
       teamRegion = under(4, 5);
       cam = frameOffice(region.y, 98, 790);
-      overnight = frameOffice(region.y, 98, 979);
-      morning = frameOffice(under(7).y, 290, 984);
+      bothPiles = frameOffice(region.y, 98, 979);
+      finished = frameOffice(under(7).y, 290, 984);
     } else {
       cam = fit(wide ? { x: 30, y: 14, w: 966, h: 740 } : { x: 38, y: 14, w: 948, h: 738 });
     }
-    small = !wide && (overnight || cam).s < 0.7;
+    small = !wide && (bothPiles || cam).s < 0.7;
     story.classList.toggle('is-small', small);
     story.classList.toggle('is-side', side);
     grown = small ? 1.15 : 1;
@@ -243,7 +233,7 @@ export const startStory = (story: HTMLElement, country: RegionCode): (() => void
     if (sized) globe?.size(W, full, wide ? 2.1 : 2.6);
   };
 
-  /** Where the page is in the story: 2.5 is half way through going home. */
+  /** Where the page is in the story: 2.5 is half way through the second step. */
   const place = () => {
     let s = clamp((headerH - track.getBoundingClientRect().top) / run) * total;
     for (let i = 0; i < lengths.length; i += 1) {
@@ -280,9 +270,10 @@ export const startStory = (story: HTMLElement, country: RegionCode): (() => void
 
   // Where the globe is and how it is turned at p, and the two places on it
   const globeAt = (p: number) => {
-    const turn = along(p, 3.3, 3.8);
-    const lon = lerp(-72, 66, turn) * RAD;
-    const lat = keys(turn, [[0, 32], [0.5, 40], [1, 17]]) * RAD;
+    // It turns from your city until both places can be seen at once
+    const turn = along(p, 3.28, 3.66);
+    const lon = lerp(-72, 10, turn) * RAD;
+    const lat = lerp(32, 40, turn) * RAD;
     const f: Vec = [Math.cos(lat) * Math.cos(lon), Math.cos(lat) * Math.sin(lon), Math.sin(lat)];
     const e: Vec = [-Math.sin(lon), Math.cos(lon), 0];
     const n: Vec = [-Math.sin(lat) * Math.cos(lon), -Math.sin(lat) * Math.sin(lon), Math.cos(lat)];
@@ -296,24 +287,25 @@ export const startStory = (story: HTMLElement, country: RegionCode): (() => void
 
   type Placed = ReturnType<typeof globeAt>;
 
-  // The night sky lies over the rooms with a round hole in it. The hole closes on your screen as the office
-  // shrinks to its pin, and opens again from the other pin on to the morning at the delivery center.
+  // The sky lies over the rooms with a round hole in it. The hole closes on your screen as the office shrinks to
+  // its pin, and opens again from the other pin on to the evening at the delivery center.
   const drawSpace = (p: number, g: Placed, m: number, unseen = false) => {
     const on = p > 2.98 && p < 4.16;
     if (!on && !sized) return;
     const ball = wakeGlobe();
     ball.show(on && !unseen);
     if (!on) return;
-    const reach = along(p, 3.34, 3.78);
+    const reach = along(p, 3.34, 3.7);
     const path: Vec[] = [];
     if (reach > 0) for (let i = 0; i <= 72; i += 1) path.push(g.at(arcAt((i / 72) * reach)));
-    const tip = arcAt(reach);
+    // Work on its way along the line, two pieces in each direction
+    const heads = reach > 0 ? [0, 0.5].flatMap((from) => { const t = ((p - 3.3) * 1.5 + from) % 1; return [t, 1 - t]; }).filter((t) => t < reach).map(arcAt).filter((v) => dot(v, g.f) > -0.2) : [];
     ball.draw({
       ...g,
       mid: [g.cx, g.cy],
       noon: vec(180 - (m + 240) * 0.25, 10), // the sun moves 15 degrees an hour; Eastern daylight time is UTC-4
       path,
-      head: reach > 0 && reach < 1 && dot(tip, g.f) > -0.2 ? tip : null,
+      heads,
       hole: p < 3.6 ? shutter(p, g) : opening(p, g),
     });
   };
@@ -327,7 +319,6 @@ export const startStory = (story: HTMLElement, country: RegionCode): (() => void
   /* ---------- the desk ---------- */
   const LABEL = { todo: 'To do', queued: 'Queued', busy: 'In progress', ready: 'Ready', question: 'Question' };
   type State = keyof typeof LABEL;
-  const RESULT: State[] = ['question', 'ready', 'ready', 'ready', 'ready', 'busy'];
   // Each client, with their return
   const papers = (attr: string) => $$(`[${attr}]`).map((node) => ({ node, lines: Number(node.dataset.lines), amounts: $('.sheet-amounts', node) }));
   type Paper = ReturnType<typeof papers>[number];
@@ -336,48 +327,49 @@ export const startStory = (story: HTMLElement, country: RegionCode): (() => void
     const upTo = n < lines ? n : lines + 1; // the last line has its double rule under it
     if (changed(node, 'filled', upTo)) amounts.style.setProperty('--filled', String(upTo));
   };
-  const YOURS = 3; // how many lines of the first return you get through before you go home
+  const YOURS = 3; // how many lines of the first return you get through before you pass it on
   const lift = OFFICE.pile.y - 3;
 
-  const drawFolders = (p: number) => folders.forEach((pair, i) => {
+  const drawFolders = (p: number) => folders.forEach((n, i) => {
     const landed = i < 6 ? 1 : out(span(p, 1.08 + (i - 6) * 0.09, 1.2 + (i - 6) * 0.09));
     const turn = OFFICE.pile.count - 1 - i; // the top of the pile goes first
-    const go = turn < OFFICE.pile.done ? along(p, 6.16 + turn * 0.043, 6.27 + turn * 0.043) : 0;
+    const from6 = SETTLED + turn * 0.028;
+    const go = along(p, from6, from6 + 0.08);
     const jog = ((i * 37) % 9) - 4;
     const x = lerp(OFFICE.pile.x + jog, OFFICE.ready.x + ((turn * 53) % 7) - 3, go);
     const from = lift - i * OFFICE.pile.step;
     const to = lift - turn * OFFICE.pile.step;
     // Up and over, passing just above the monitor
     const y = lerp(from, to, go) - (1 - (1 - 2 * go) ** 4) * ((from + to) / 2 - screen.y + 60) - (1 - landed) * 150;
-    pair.forEach((n) => {
-      move(n, `translate3d(${px(x * cam.s)}, ${px(y * cam.s)}, 0) rotate(${(Math.sin(Math.PI * 2 * go) * -9).toFixed(2)}deg)`);
-      opacity(n, landed);
-      const flag = n.lastElementChild;
-      if (flag instanceof SVGGElement) opacity(flag, go > 0.96 ? 1 : 0); // the yellow flag
-    });
+    move(n, `translate3d(${px(x * cam.s)}, ${px(y * cam.s)}, 0) rotate(${(Math.sin(Math.PI * 2 * go) * -9).toFixed(2)}deg)`);
+    opacity(n, landed);
+    const flag = n.lastElementChild;
+    if (flag instanceof SVGGElement) opacity(flag, p > 5.5 && p < SETTLED ? 1 : 0); // yellow while its question is open
   });
 
   const drawQueue = (p: number, low: number) => {
-    // You start the first return, the team finishes it overnight, and it is open again when you are back
+    // You start the first return and queue them all, and the team takes them up at once. By the time you see the
+    // list again the first one only waits for your answer, and the others are finished one after another.
     const yours = 1 + Number(p > 1.3) + Number(p > 1.6);
     let done = 0;
     let open = 0;
     jobs.forEach(({ row, label, paper }, i) => {
-      const start = 6.14 + i * 0.085;
+      const start = i ? SETTLED + 0.02 + (i - 1) * 0.08 : 5;
+      const end = i ? start + 0.07 : SETTLED;
       let state: State = 'todo';
       if (p > 2.12 + i * 0.045) state = 'queued';
-      if (p > start) { state = 'busy'; open = i; }
-      if (p > start + 0.08) state = RESULT[i];
-      if (state === 'ready' || state === 'question') done += 1;
+      if (p > 2.5 + i * 0.03) state = 'busy';
+      if (!i && p > 5.5) state = 'question';
+      if (p > start) open = i;
+      if (p > end) { state = 'ready'; done += 1; }
       if (changed(row, 'state', state)) {
         row.dataset.state = state;
         label.textContent = LABEL[state];
         paper.node.dataset.state = state;
       }
       // The amounts come in three goes, so the screen is only drawn again when there is something new on it
-      const third = Math.min(3, Math.floor(span(p, start, start + 0.08) * 4));
-      const last = RESULT[i] === 'busy' ? 5 : 9;
-      fill(paper, Math.max(i ? 0 : yours, Math.ceil((last * third) / 3)));
+      const third = Math.min(3, Math.floor(span(p, start, start + 0.07) * 4));
+      fill(paper, Math.max(i ? 0 : yours, third * 3));
     });
     if (p > 7.1) open = 0;
     jobs.forEach(({ row, paper }, i) => {
@@ -386,21 +378,30 @@ export const startStory = (story: HTMLElement, country: RegionCode): (() => void
       paper.node.classList.toggle('is-open', i === open);
     });
     // A phone shows the return or the list, not both
-    const page = small && (p < 1.98 || p > 7.1);
+    const page = small && (p < 1.98 || (p > 5 && p < SETTLED));
     if (changed(part.screen[0], 'page', page)) part.screen[0].classList.toggle('shows-return', page);
-    const text = p > 2.12 && !done && p < 6 ? '6 queued' : `${done} of 6 done`;
+    const text = p > 2.12 && !done && p < 6 ? `6 ${p > 2.5 ? 'in progress' : 'queued'}` : `${done} of 6 done`;
     if (changed(count, 'text', text)) count.textContent = text;
 
-    // The pointer: down the figures as you type them, down the list, and on the question in the morning
+    // The pointer: down the figures as you type them, down the list as you queue it, on the line the question is
+    // about, and down the list again as the finished returns come in
     const { x, y, w } = screen;
     const { list, sheet } = OFFICE;
     const em = PAGE.type * grown;
     const at = (line: number) => (small ? [x + w - 1.5 * em, y + (PAGE.bar + PAGE.head + (line + 0.6) * PAGE.line) * em] : [x + 322, y + sheet.y + (line + 0.7) * sheet.step]);
-    const row = p < 3 ? span(p, 2.1, 2.4) * 5 : span(p, 6.1, 6.66) * 5;
+    const row = p < 3 ? span(p, 2.1, 2.4) * 5 : span(p, 6.5, 6.84) * 5;
     const inList = small ? [x + (9 + Math.sin(row * 2.4) * 0.5) * em, y + (PAGE.bar + (row + 0.35) * PAGE.row) * em] : [x + 96 + Math.sin(row * 2.4) * 7, y + list.y + (row + 0.5) * list.step];
-    const [a, b, t] = p < 3 ? [at(keys(p, [[1.24, 0], [1.3, 1], [1.54, 1], [1.6, 2]])), inList, along(p, 1.94, 2.08)] : [inList, at(2), p > 7 ? 1 : 0];
+    const [a, b, t] = p < 3 ? [at(keys(p, [[1.24, 0], [1.3, 1], [1.54, 1], [1.6, 2]])), inList, along(p, 1.94, 2.08)] : [at(2), inList, along(p, SETTLED, 6.5)];
     shift('cursor', lerp(a[0], b[0], t), lerp(a[1], b[1], t) + low);
-    opacity(part.cursor[0], p < 2.44 || (p > 6 && p < 6.78) || p > 7.2 ? 1 : 0);
+    opacity(part.cursor[0], p < 3.4 || p > 6.19 ? 1 : 0);
+
+    // The question and your answer pop up beside the screen, and close once it is settled
+    const closed = span(p, SETTLED, SETTLED + 0.04);
+    ([['asked', ASKED], ['answered', ANSWERED]] as const).forEach(([name, when]) => {
+      const open = out(span(p, when, when + 0.05));
+      move(part[name][0], `scale(${(0.6 + 0.4 * open).toFixed(3)})`);
+      opacity(part[name][0], open * (1 - closed));
+    });
   };
 
   /* ---------- the picture at p ---------- */
@@ -445,10 +446,11 @@ export const startStory = (story: HTMLElement, country: RegionCode): (() => void
     shift('desk', 0, low);
     shift('stack', 0, low);
     shift('screen', 0, low);
+    shift('mug', 0, low);
     shift('plant', 0, front);
 
-    // You stand up, take your bag and leave at 5:12 PM, and come back in the morning
-    const gone = p < 5 ? span(p, 2.36, 2.76) : 1 - span(p, 6.98, 7.26);
+    // At five you stand up, take your bag and go home
+    const gone = span(p, 7.36, 7.84);
     const stand = along(gone, 0, 0.2);
     const walk = span(gone, 0.16, 1);
     const exit = (W - c.x) / c.s - 480; // from the chair to past the edge of the screen
@@ -461,26 +463,15 @@ export const startStory = (story: HTMLElement, country: RegionCode): (() => void
     set(part['leg-a'][0], `translate(0 ${(Math.max(0, stride) * -13).toFixed(1)})`);
     set(part['leg-b'][0], `translate(0 ${(Math.max(0, -stride) * -13).toFixed(1)})`);
     shift('chair', stand * -16, front);
-    opacity(part.mug[0], p > 5 ? along(p, 7.22, 7.3) : 0);
-    part.steam[0].classList.toggle('is-on', p > 7.3);
+    part.steam[0].classList.toggle('is-on', p > 1 && p < 2.9); // hot at nine
     drawFolders(p);
     drawQueue(p, low);
 
-    // Light
-    const dark = keys(m, [[1130, 0], [1230, 1], [1800, 1], [1900, 0]]);
-    fade('wall', 1, dark);
-    fade('air', frame, dark);
-    fade('frame', frame, dark);
-    ['floor', 'desk', 'stack', 'plant', 'chair'].forEach((name) => fade(name, 1, dark));
-    light('night', dark);
-    light('ember', Math.sin(Math.PI * span(m, 1060, 1230)) + Math.sin(Math.PI * span(m, 1790, 1910)));
-    light('lit', keys(m, [[1150, 0], [1260, 1], [1800, 1], [1870, 0]]));
-    light('late', keys(m, [[1190, 0], [1300, 1], [1780, 1], [1850, 0]]));
-    const down = keys(m, [[1050, 0], [1190, 190], [1810, 190], [1930, 0]]);
-    lamps.sun.forEach((n) => {
-      if (changed(n, 'left', m > 1500)) n.style.left = m > 1500 ? '66%' : ''; // it sets on one side of the tower and rises on the other
-      move(n, `translate3d(0, ${down.toFixed(1)}%, 0)`);
-    });
+    opacity(part.air[0], frame);
+    opacity(part.frame[0], frame);
+    // The sun goes over the city as the day passes
+    const day = span(m, START, END);
+    suns.forEach((n) => move(n, `translate3d(${(day * 230).toFixed(1)}%, ${(Math.sin(Math.PI * day) * -90).toFixed(1)}%, 0)`));
 
     // The office shrinks to a dot on the globe, seen through the closing hole
     const t = p < 5 ? ease(span(p, 2.98, 3.32)) : 0;
@@ -488,10 +479,10 @@ export const startStory = (story: HTMLElement, country: RegionCode): (() => void
     move(office, t ? `translate(${px(lerp(u, g.home[0], t))}, ${px(lerp(w, g.home[1], t))}) scale(${lerp(1, 0.16, t).toFixed(4)}) translate(${px(-u)}, ${px(-w)})` : 'none');
   };
 
-  /** Where the camera is in the office. Upright it changes view while the office is out of sight, and again at dawn. */
+  /** Where the camera is in the office. Upright it changes view while the office is out of sight, and again at five. */
   const lookAt = (p: number): View => {
-    if (overnight && morning) return p < 4.5 ? cam : blend(overnight, morning, along(p, 6.78, 7.12));
-    return zoom(cam, 1 + along(p, 6.02, 6.3) * (1 - along(p, 6.78, 7.12)) * 0.06, 560, 640);
+    if (bothPiles && finished) return p < 4.5 ? cam : blend(bothPiles, finished, along(p, 6.88, 7.14));
+    return zoom(cam, 1 + along(p, 6.02, 6.3) * (1 - along(p, 6.88, 7.14)) * 0.06, 560, 640);
   };
   /** The middle of your screen, on the stage */
   const screenAt = () => [cam.x + (screen.x + screen.w / 2) * cam.s, cam.y + (screen.y + screen.h / 2) * cam.s];
@@ -513,7 +504,7 @@ export const startStory = (story: HTMLElement, country: RegionCode): (() => void
 
   const drawCentre = (p: number, g: Placed) => {
     // It waits behind your office from early on, so it is already drawn when the hole opens on it
-    const showing = ready.has(centre) && p < 6.2;
+    const showing = teamUp && p < 6.2;
     if (changed(centre, 'showing', showing)) centre.style.visibility = showing ? 'visible' : 'hidden';
     centre.style.zIndex = p < 3.4 ? '0' : '2';
     if (!showing) return;
@@ -550,7 +541,7 @@ export const startStory = (story: HTMLElement, country: RegionCode): (() => void
     centre.style.overflow = shut > 0 ? 'hidden' : '';
     centre.style.opacity = (1 - span(p, 6.12, 6.19)).toFixed(3);
     if (open < 1) {
-      // The morning grows from the pin, seen through the opening hole
+      // The team's room grows from the pin, seen through the opening hole
       const e = ease(open);
       move(centre, `translate(${px(lerp(pin[0], u, e))}, ${px(lerp(pin[1], v, e))}) scale(${lerp(0.2, 1, out(open)).toFixed(4)}) translate(${px(-u)}, ${px(-v)})`);
       move(centreIn, 'none');
@@ -590,8 +581,8 @@ export const startStory = (story: HTMLElement, country: RegionCode): (() => void
       steps.forEach((s, i) => s.classList.toggle('is-on', i === now));
       shown = now;
     }
-    stage.classList.toggle('is-dark', p > 2.86 && p < 4.04 || (p > 6.03 && p < 6.98));
-    bar.classList.toggle('is-dark', (p > 2.86 && p < 4.08) || (p > 5.96 && p < 6.98));
+    stage.classList.toggle('is-dark', p > 3.06 && p < 4.04);
+    bar.classList.toggle('is-dark', p > 3.06 && p < 4.08);
     clocks.forEach(({ ahead, reels }) => {
       const t = Math.round((m + ahead) / 5) * 5;
       reels.forEach((r) => move(r, `translateY(${((-100 * ROW[r.dataset.reel!](t)) / r.children.length).toFixed(3)}%)`));
@@ -627,12 +618,12 @@ export const startStory = (story: HTMLElement, country: RegionCode): (() => void
 
   const draw = (p: number) => {
     if (asleep.length && p > 0.06) wake();
-    if (p > 1.5 && ready.size < later.length) later.forEach((n) => ready.add(n));
+    if (p > 1.5) teamUp = true;
     const m = minutes(p);
     const g = globeAt(p);
     drawSpace(p, g, m);
     setPin(pins.home, g.home, p > 3.3 && p < 3.89);
-    setPin(pins.there, g.there, p > 3.6 && p < 3.89);
+    setPin(pins.there, g.there, p > 3.56 && p < 3.89);
     drawOffice(p, m, g);
     drawCentre(p, g);
     drawWords(p, m);
@@ -703,7 +694,7 @@ export const startStory = (story: HTMLElement, country: RegionCode): (() => void
   size = sizeNow();
   tick(0);
   story.classList.add('is-set'); // every layer is in its place, so the art can show
-  // Once the hero has settled, get the globe and the night ready a little at a time while the page is quiet
+  // Once the hero has settled, get the globe and both rooms ready a little at a time while the page is quiet
   const quiet = (fn: () => void) => {
     const go = () => { if (!signal.aborted) fn(); };
     if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 1500 }); else after(go, 60);
@@ -714,14 +705,11 @@ export const startStory = (story: HTMLElement, country: RegionCode): (() => void
       after(() => quiet(prepare), 30);
       return;
     }
-    const next = later.find((n) => !ready.has(n));
-    if (!next) return;
-    ready.add(next);
+    teamUp = true;
     if (!raf && !still.matches) draw(seen);
-    after(() => quiet(prepare), 60);
   };
   // The globe comes first, in three short turns, so none of them holds up a tap or a scroll
-  const turns = [newGlobe, wakeGlobe, () => { if (seen < 2.9) drawSpace(3.6, globeAt(3.6), 1410, true); }, prepare];
+  const turns = [newGlobe, wakeGlobe, () => { if (seen < 2.9) drawSpace(3.6, globeAt(3.6), minutes(3.6), true); }, prepare];
   const next = () => { turns.shift()?.(); if (turns.length) after(() => quiet(next), 30); };
   after(() => quiet(next), 1500);
 

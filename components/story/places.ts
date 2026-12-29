@@ -12,7 +12,7 @@ export const SCREEN = { x: 392, y: 268, w: 336, h: 226 };
 // On the screen, from its corner: the list of clients and the open return beside it
 export const LIST = { y: 24, step: 33 };
 export const SHEET = { x: 118, y: 54, step: 16.5 };
-export const PILE = { x: 128, y: DESK, w: 156, step: 14, count: 14, done: 12 };
+export const PILE = { x: 128, y: DESK, w: 156, step: 14, count: 14 };
 export const READY = { x: 800, y: DESK };
 
 /** Where things stand in your office, for motion.ts to move them by */

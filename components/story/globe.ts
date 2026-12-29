@@ -1,7 +1,7 @@
 import { clamp, dot, vec, RAD, type Vec } from "./maths";
 
 /*
-  The night sky and the globe in the homepage story, drawn on the graphics chip
+  The globe in the homepage story and the sky around it, drawn on the graphics chip
   in one pass (WebGL). It lies over the rooms like a sheet with a round hole in
   it: a room is seen through the hole, so opening or closing a room only changes
   the hole, and the room itself is never cut or redrawn.
@@ -11,7 +11,7 @@ import { clamp, dot, vec, RAD, type Vec } from "./maths";
 
 export type Scene = {
   mid: number[]; R: number; e: Vec; n: Vec; f: Vec; noon: Vec;
-  path: number[][]; head: Vec | null; hole: number[];
+  path: number[][]; heads: Vec[]; hole: number[];
 };
 type Drawn = Scene & { dpr: number; size: number[]; solo: number; sun: number[]; edge: number; big: number; half_: number; headSize: number };
 type Art = { load(): void; draw(s: Drawn): void };
@@ -79,7 +79,7 @@ export const startGlobe = (first: HTMLCanvasElement, onRestore: () => void): Glo
       float a = sheet(at);
       gl_FragColor = vec4(c * a, a);
     }`];
-  // Land dots, and (when solo is set) the bright end of the line
+  // Land dots, and (when solo is set) the work on its way along the line
   const DOTS = [`attribute vec3 v; uniform vec3 e; uniform vec3 n; uniform vec3 f; uniform vec3 sun; uniform vec2 mid; uniform vec2 size;
     uniform float R; uniform float big; uniform float solo; uniform float dpr; varying float rad; varying vec3 ink;
     void main() {
@@ -181,11 +181,11 @@ export const startGlobe = (first: HTMLCanvasElement, onRestore: () => void): Glo
           gl.bufferSubData(gl.ARRAY_BUFFER, 0, new Float32Array(strip));
           gl.drawArrays(gl.TRIANGLE_STRIP, 0, strip.length / 4);
         }
-        if (s.head) {
+        if (s.heads.length) {
           land({ ...s, sun: s.noon, solo: s.headSize });
           from(loose, 3);
-          gl.bufferSubData(gl.ARRAY_BUFFER, 0, new Float32Array(s.head));
-          gl.drawArrays(gl.POINTS, 0, 1);
+          gl.bufferSubData(gl.ARRAY_BUFFER, 0, new Float32Array(s.heads.flat()));
+          gl.drawArrays(gl.POINTS, 0, s.heads.length);
         }
       },
     };
@@ -197,7 +197,7 @@ export const startGlobe = (first: HTMLCanvasElement, onRestore: () => void): Glo
     const disc = (x: number, y: number, r: number) => { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); };
     return {
       load() {},
-      draw({ mid: [cx, cy], R, e, n, f, noon, sun, edge, big, path, half_, head, headSize, hole }) {
+      draw({ mid: [cx, cy], R, e, n, f, noon, sun, edge, big, path, half_, heads, headSize, hole }) {
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.globalCompositeOperation = 'source-over';
         ctx.fillStyle = '#041C3E';
@@ -233,10 +233,8 @@ export const startGlobe = (first: HTMLCanvasElement, onRestore: () => void): Glo
         ctx.strokeStyle = '#F2B544';
         ctx.lineWidth = half_ * 2;
         ctx.stroke();
-        if (head) {
-          ctx.fillStyle = '#fff';
-          disc(cx + dot(head, e) * R, cy - dot(head, n) * R, headSize);
-        }
+        ctx.fillStyle = '#fff';
+        heads.forEach((v) => disc(cx + dot(v, e) * R, cy - dot(v, n) * R, headSize));
         if (hole[2] > 0) {
           ctx.globalCompositeOperation = 'destination-out';
           disc(hole[0], hole[1], hole[2]);
@@ -283,12 +281,12 @@ export const startGlobe = (first: HTMLCanvasElement, onRestore: () => void): Glo
       canvas.getContext('webgl')?.getExtension('WEBGL_lose_context')?.loseContext();
     },
     /** mid and R place the globe; e, n and f turn it; noon is where the sun is overhead; hole is [x, y, radius] */
-    draw({ mid, R, e, n, f, noon, path, head, hole }) {
+    draw({ mid, R, e, n, f, noon, path, heads, hole }) {
       const sx = dot(noon, e);
       const sy = -dot(noon, n);
       const len = Math.hypot(sx, sy) || 1;
       art.draw({
-        mid, R, e, n, f, noon, path, head, hole, dpr,
+        mid, R, e, n, f, noon, path, heads, hole, dpr,
         size: [W, H],
         solo: 0,
         sun: [sx / len, sy / len],

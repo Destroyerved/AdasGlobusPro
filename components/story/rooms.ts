@@ -1,24 +1,24 @@
 import type { RegionCode } from "@/lib/regions";
 import { DESK, EDGE, FLOOR, LIST, PILE, READY, SCREEN, SHEET, SKY, TEAM_X, WINDOW } from "./places";
-import { CLIENTS, QUESTION, formOf, sheet } from "./returns";
+import { ANSWER, CLIENTS, QUESTION, formOf, sheet } from "./returns";
 import { skyline } from "./skyline";
 
 /*
-  The rooms in the homepage story: one night in April, told by scrolling.
+  The rooms in the homepage story: one working day in April, told by scrolling.
 
   The skyline from the hero turns out to be the view from your office window.
-  You go home, night falls, the office shrinks to a dot on the globe, and the
-  globe turns to a morning at the delivery center in Ahmedabad. A return is
-  checked three times there, then that room shrinks into the monitor on your
-  empty desk, where the pile goes down until 9:00 AM.
+  You put the work in the queue at nine, the office shrinks to a dot on the
+  globe, and the globe shows both offices at work. It is evening at the delivery
+  center in Ahmedabad. A return is checked three times there, then that room
+  shrinks into the monitor on your desk: you answer the team's question, and the
+  pile goes down until you both finish at 5:00 PM.
 
   This file only draws, once, when HomeStory.tsx starts the story. motion.ts
   moves everything with the scroll. Both take their positions from places.ts, so
   they are set once.
 
   To keep it smooth, nothing large is redrawn while it moves. Each part that
-  moves or fades is a picture of its own (a layer), and nightfall is a second,
-  darker copy of a layer fading in over the first.
+  moves or fades is a picture of its own (a layer).
 
   The drawings are strings rather than JSX on purpose: there are about two
   thousand shapes, React never needs to touch them again once they are on the
@@ -37,7 +37,6 @@ const path = (d: string, fill: string, extra = '') => `<path d="${d}" fill="${fi
 // One layer, cropped to what it shows. box is [x, y, width, height] in drawing units.
 const place = ([x, y, w, h]: Box) => `style="--x:${x};--y:${y};--w:${w};--h:${h}"`;
 const layer = (name: string, [x, y, w, h]: Box, body: string, more = '') => `<svg class="ink${more}" data-part="${name}" viewBox="${x} ${y} ${w} ${h}" ${place([x, y, w, h])} focusable="false">${body}</svg>`;
-const dayAndNight = (name: string, box: Box, draw: (night: boolean) => string) => layer(name, box, draw(false)) + layer(name, box, draw(true), ' ink--night');
 
 /* ---------- Your office, seen from your side of the desk ---------- */
 
@@ -142,31 +141,36 @@ const plant = () => `<g>
         ${path('M-2 608h66l-8 82H6z', 'var(--pot)')}
       </g>`;
 
-const workplace = (night: boolean) => `
+const workplace = () => `
           <ellipse cx="520" cy="${FLOOR + 34}" rx="470" ry="22" fill="var(--shade)"/>
           ${desk()}
           ${tray(PILE.x, 'To do')}${tray(READY.x, 'Ready')}
-          ${night ? `<defs><radialGradient id="st-glow"><stop offset="0" stop-color="#7FE6EC" stop-opacity=".5"/><stop offset="1" stop-color="#7FE6EC" stop-opacity="0"/></radialGradient></defs>
-          <ellipse cx="560" cy="390" rx="430" ry="270" fill="url(#st-glow)"/><ellipse cx="560" cy="${DESK + 14}" rx="250" ry="16" fill="#BFF1F4" opacity=".3"/>` : ''}
           ${monitor()}
           ${keyboard()}`;
 
+// The team's question and your answer, beside the screen
+const chat = (region: RegionCode) => `<div class="chat">
+            <p class="chat-theirs" data-part="asked"><small>Engagement manager</small>${QUESTION[region].join(' ')}</p>
+            <p class="chat-yours" data-part="answered"><small>You</small>${ANSWER[region]}</p>
+          </div>`;
+
 const office = (region: RegionCode) => `<div class="room room--office" data-room="office">
-        <i class="wall" data-part="wall"></i><i class="wall wall--night" data-part="wall"></i>
+        <i class="wall"></i>
         <div class="cam" data-cam>
-          ${['', ' office-air--night'].map((k) => `<i class="office-air${k}" data-part="air" ${place([WINDOW.x, WINDOW.y, WINDOW.w, WINDOW.h])}></i>`).join('')}
+          <i class="office-air" data-part="air" ${place([WINDOW.x, WINDOW.y, WINDOW.w, WINDOW.h])}></i>
           <div class="office-sky" data-sky ${place([WINDOW.x, WINDOW.y, WINDOW.w, WINDOW.h])}><div class="office-city" data-city>${skyline(region)}<i class="city-edge" data-part="edge"></i></div></div>
-          <i class="floor" data-part="floor"></i><i class="floor ink--night" data-part="floor"></i>
-          ${dayAndNight('frame', [60, 16, 880, 456], officeWindow)}
-          ${dayAndNight('desk', [30, 118, 970, 636], workplace)}
+          <i class="floor" data-part="floor"></i>
+          ${layer('frame', [60, 16, 880, 456], officeWindow())}
+          ${layer('desk', [30, 118, 970, 636], workplace())}
           ${queue(region)}
           ${layer('cursor', [-2, -2, 16, 24], cursor())}
-          ${['', ' ink--night'].map((night) => `<div class="stack${night}" data-part="stack">${Array.from({ length: PILE.count }, (_, i) => folder(i)).join('')}</div>`).join('')}
+          <div class="stack" data-part="stack">${Array.from({ length: PILE.count }, (_, i) => folder(i)).join('')}</div>
           ${layer('mug', [308, 466, 66, 72], mug())}
           ${layer('steam', [316, 454, 36, 42], steam(), ' steam')}
-          ${dayAndNight('plant', [-110, 508, 140, 214], () => `<g transform="translate(-72 26)">${plant()}</g>`)}
+          ${layer('plant', [-110, 508, 140, 214], `<g transform="translate(-72 26)">${plant()}</g>`)}
           ${layer('you', [456, 436, 212, 430], you())}
-          ${dayAndNight('chair', [490, 590, 144, 170], chair)}
+          ${layer('chair', [490, 590, 144, 170], chair())}
+          ${chat(region)}
         </div>
       </div>`;
 

@@ -49,6 +49,8 @@ const RETURNS: Record<RegionCode, [form: string, lines: Line[]][]> = {
 // The one thing the team has to ask you, about line ASK of the first return
 export const ASK = 2;
 export const QUESTION: Record<RegionCode, [string, string]> = { us: ['Cost basis', 'for 2 sales?'], ca: ['Cost base', 'for 2 sales?'] };
+// What you tell them: the slip the broker sends each year has it
+export const ANSWER: Record<RegionCode, string> = { us: "It's on the 1099-B, page 3", ca: "It's on the T5008, page 3" };
 
 const money = (n: number) => (n < 0 ? `(${Math.round(-n).toLocaleString('en-US')})` : Math.round(n).toLocaleString('en-US'));
 
@@ -76,7 +78,7 @@ export const sheet = (region: RegionCode, i: number, attr = 'data-sheet') => {
             <p class="sheet-head"><b>${CLIENTS[i]}</b> <span>Form ${form}</span></p>
             <div class="sheet-body">${i === 0 ? `<mark style="--row:${ASK}"></mark>` : ''}<pre>${column(lines, 'label')}</pre>
             <div class="sheet-amounts"><pre>${column(lines, 'text')}</pre>${rules}</div>
-            <pre class="sheet-ticks">${lines.map((l, n) => (i === 0 && n === ASK ? '<b>?</b>' : '✓')).join('\n')}</pre></div>
+            <pre class="sheet-ticks">${lines.map((l, n) => (i === 0 && n === ASK ? '<b></b>' : '✓')).join('\n')}</pre></div>
           </div>`;
 };
 
