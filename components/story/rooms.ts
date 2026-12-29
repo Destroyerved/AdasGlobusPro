@@ -224,8 +224,10 @@ const atWork = ({ x, top2 }: Teammate) => `<g transform="translate(${x} ${TEAM_D
 // The window at the delivery center: Ahmedabad across the Sabarmati. Left to right on the far bank, one to a
 // pane, stand the Jhulta Minar (the shaking minarets), Teen Darwaza and the Hutheesing Jain temple with its
 // tower; the Atal Bridge crosses in front. Each landmark is drawn from its own ground line, so y goes up from 0.
-const STONE = { front: '#DDBE90', side: '#BF9A69', light: '#F1DDB9', deep: '#8D6A45' };
-const MARBLE = { front: '#F8F1E4', side: '#DCCFB8', light: '#FFFFFF', deep: '#B8A98F' };
+// It is just after sunset there, so the landmarks are floodlit and the windows are lit.
+const STONE = { front: '#EDC68C', side: '#BF8F58', light: '#FFE6BA', deep: '#7A5233' };
+const MARBLE = { front: '#FBEBD0', side: '#D9BE98', light: '#FFF9EC', deep: '#A5865F' };
+const LAMP = '#FFDC97';
 const archway = (x: number, w: number, h: number, fill: string) => path(`M${f(x - w / 2)} 0V${f(-(h - w * 0.62))}C${f(x - w / 2)} ${f(-(h - w * 0.2))} ${f(x - w * 0.14)} ${f(-(h - w * 0.08))} ${f(x)} ${f(-h)}C${f(x + w * 0.14)} ${f(-(h - w * 0.08))} ${f(x + w / 2)} ${f(-(h - w * 0.2))} ${f(x + w / 2)} ${f(-(h - w * 0.62))}V0z`, fill);
 
 const minaret = (x: number) => {
@@ -247,12 +249,12 @@ const battlements = (x: number, y: number, w: number) => Array.from({ length: Ma
 const jhultaMinar = () => `${rect(-60, -40, 120, 40, STONE.side)}${battlements(-60, -40, 120)}
           ${archway(-52, 11, 28, STONE.deep)}${archway(52, 11, 28, STONE.deep)}
           ${rect(-20, -72, 40, 72, STONE.front)}${battlements(-20, -72, 40)}${rect(-20, -64, 40, 2.5, STONE.side)}
-          ${archway(0, 29, 56, STONE.light)}${archway(0, 24, 51, STONE.deep)}${archway(1.5, 18, 44, '#F6E6CB')}
+          ${archway(0, 29, 56, STONE.light)}${archway(0, 24, 51, STONE.deep)}${archway(1.5, 18, 44, LAMP)}
           ${minaret(-31)}${minaret(31)}`;
 
 const teenDarwaza = () => {
   const c = STONE;
-  const arch = (x: number, w: number, h: number) => archway(x, w + 7, h + 5, c.light) + archway(x, w, h, c.deep) + archway(x + 2.5, w - 7, h - 5, '#F6E6CB');
+  const arch = (x: number, w: number, h: number) => archway(x, w + 7, h + 5, c.light) + archway(x, w, h, c.deep) + archway(x + 2.5, w - 7, h - 5, LAMP);
   const pier = (x: number) => {
     let s = rect(x - 6, -80, 12, 80, c.front) + rect(x + 1.5, -80, 4.5, 80, c.side);
     for (let y = 4; y < 80; y += 11) s += rect(x - 7.5, -y - 3, 15, 3, c.light) + rect(x - 7.5, -y, 15, 1.4, c.side);
@@ -322,10 +324,10 @@ const atalBridge = (from: number, to: number, y: number) => {
   }
   const legs = [0.17, 0.5, 0.83].map((t) => {
     const n = at(t * N);
-    return stroke(`M${f(n.x)} ${y + 27}L${f(n.x - 34)} ${f(n.low + 2)}M${f(n.x)} ${y + 27}L${f(n.x + 34)} ${f(n.low + 2)}`, '#DDE6EC', 5) + rect(n.x - 13, y + 24, 26, 12, '#B9C6CF', 2);
+    return stroke(`M${f(n.x)} ${y + 27}L${f(n.x - 34)} ${f(n.low + 2)}M${f(n.x)} ${y + 27}L${f(n.x + 34)} ${f(n.low + 2)}`, '#9FA9C8', 5) + rect(n.x - 13, y + 24, 26, 12, '#6F7BA1', 2);
   }).join('');
   return `${legs}${sails.map((d, i) => path(d, SAILS[i], 'opacity=".92"')).join('')}
-          ${stroke(run('top'), '#8CA3B4', 5.5)}${stroke(run('low'), '#7C95A8', 7)}
+          ${stroke(run('top'), '#5D6C98', 5.5)}${stroke(run('low'), '#52618D', 7)}
           ${stroke(lattice, '#F7FAFC', 2)}${stroke(run('top'), '#FFFFFF', 3.6)}${stroke(run('low'), '#FFFFFF', 4.4)}`;
 };
 
@@ -340,9 +342,9 @@ const river = () => {
   const clear = [[222, 372], [412, 590], [664, 916]]; // where the landmarks stand
   const free = (a: number, b: number) => clear.every(([from, to]) => b < from || a > to);
   let far = '';
-  for (let u = x; u < x + w;) { const bw = 22 + rnd() * 34; const bh = 22 + rnd() * 46; far += rect(u, line - bh, bw, bh, '#DCE7EE'); u += bw + rnd() * 10; }
+  for (let u = x; u < x + w;) { const bw = 22 + rnd() * 34; const bh = 22 + rnd() * 46; far += rect(u, line - bh, bw, bh, '#6B6D99'); u += bw + rnd() * 10; }
   let near = '';
-  const tones = [['#F3E3CC', '#DCC6A6'], ['#E9EFF3', '#CBD8E1'], ['#F7EFE3', '#E2D3BC'], ['#D5E5E8', '#B4CDD3']];
+  const tones = [['#4D5585', '#3D446F'], ['#445787', '#354570'], ['#5A5681', '#48456C'], ['#3F5C82', '#314A6C']];
   for (let u = x + 4; u < x + w - 20;) {
     const bw = 26 + rnd() * 22;
     const bh = 24 + rnd() * 42;
@@ -350,25 +352,28 @@ const river = () => {
     if (free(u, u + bw)) {
       near += rect(u, line - bh, bw, bh, front) + rect(u + bw - 6, line - bh, 6, bh, side);
       let panes = '';
-      for (let wy = line - bh + 7; wy < line - 9; wy += 11) for (let wx = u + 5; wx < u + bw - 11; wx += 8) panes += `M${f(wx)} ${f(wy)}h4v5h-4z`;
-      near += path(panes, 'rgba(70,110,135,.28)');
+      for (let wy = line - bh + 7; wy < line - 9; wy += 11) for (let wx = u + 5; wx < u + bw - 11; wx += 8) if (Math.round(wx * 3 + wy * 5) % 5 < 3) panes += `M${f(wx)} ${f(wy)}h4v5h-4z`;
+      near += path(panes, LAMP);
     }
     u += bw + 3 + rnd() * 9;
   }
   let trees = '';
-  for (let u = x + 14; u < x + w; u += 22 + rnd() * 26) if (free(u - 6, u + 6)) trees += `<ellipse cx="${f(u)}" cy="${f(line - 6)}" rx="${f(11 + rnd() * 7)}" ry="${f(9 + rnd() * 4)}" fill="${rnd() < 0.5 ? '#8DBFA9' : '#A6CDB8'}"/>`;
+  for (let u = x + 14; u < x + w; u += 22 + rnd() * 26) if (free(u - 6, u + 6)) trees += `<ellipse cx="${f(u)}" cy="${f(line - 6)}" rx="${f(11 + rnd() * 7)}" ry="${f(9 + rnd() * 4)}" fill="${rnd() < 0.5 ? '#2F5A66' : '#3A6A70'}"/>`;
+  // Stars that are out already, and the lamps along the bank with their light on the water
+  const stars = [[96, 22], [188, 46], [262, 18], [430, 34], [548, 16], [612, 50], [728, 24], [846, 40], [902, 14]].map(([u, v]) => `<circle cx="${u}" cy="${y + v}" r="1.3" fill="#fff" opacity=".8"/>`).join('');
+  let lamps = '';
+  for (let u = x + 26; u < x + w; u += 46) lamps += `<circle cx="${u}" cy="${line + 2}" r="6" fill="${LAMP}" opacity=".3"/><circle cx="${u}" cy="${line + 2}" r="2.2" fill="#FFF3D6"/>${rect(u - 1.5, line + 17, 3, 30, LAMP, 1.5, 'opacity=".34"')}`;
   const stand = (px: number, k: number, body: string) => `<g transform="translate(${px} ${line}) scale(${k})">${body}</g>`;
   const b = 13;
   return `<g>
         <clipPath id="st-river"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath>
         <g clip-path="url(#st-river)">
-          ${rect(x, y, w, h, 'url(#st-morning)')}
-          <circle cx="586" cy="${y + 58}" r="26" fill="#FFE3AE"/><circle cx="586" cy="${y + 58}" r="54" fill="#FFE3AE" opacity=".3"/>
+          ${rect(x, y, w, h, 'url(#st-evening)')}${stars}
           ${far}${near}${trees}
           ${stand(297, 0.84, jhultaMinar())}${stand(500, 0.98, teenDarwaza())}${stand(793, 0.97, hutheesing())}
-          ${rect(x, line - 1, w, 7, '#EBDFCB')}${rect(x, line + 6, w, 9, '#CDBC9F')}
-          ${rect(x, line + 15, w, 90, 'url(#st-water)')}
-          <path d="M${x + 30} ${line + 34}h64M${x + 236} ${line + 30}h90M${x + 700} ${line + 33}h84M${x + 60} ${line + 88}h70M${x + 250} ${line + 94}h110M${x + 470} ${line + 86}h60M${x + 640} ${line + 95}h120" stroke="#fff" stroke-width="2.500" stroke-linecap="round" opacity=".6"/>
+          ${rect(x, line - 1, w, 7, '#7C7698')}${rect(x, line + 6, w, 9, '#5B5A80')}
+          ${rect(x, line + 15, w, 90, 'url(#st-water)')}${lamps}
+          <path d="M${x + 30} ${line + 34}h64M${x + 236} ${line + 30}h90M${x + 700} ${line + 33}h84M${x + 60} ${line + 88}h70M${x + 250} ${line + 94}h110M${x + 470} ${line + 86}h60M${x + 640} ${line + 95}h120" stroke="#fff" stroke-width="2.500" stroke-linecap="round" opacity=".28"/>
           ${atalBridge(x - 22, x + w + 22, line + 66)}
         </g>
         <path d="M${x - b} ${y - b}h${w + 2 * b}v${h + 2 * b}h${-(w + 2 * b)}zM${x} ${y}v${h}h${w}v${-h}z" fill="#fff" fill-rule="evenodd" stroke="#CBDCE0"/>
@@ -390,8 +395,8 @@ const centre = (region: RegionCode) => `<div class="room room--centre" data-room
           <div class="cam" data-cam>
             <i class="floor"></i>
             ${layer('river', [0, 10, 1000, 330], `<defs>
-                <linearGradient id="st-morning" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE8F1"/><stop offset="1" stop-color="#FFF3E0"/></linearGradient>
-                <linearGradient id="st-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9D3DC"/><stop offset="1" stop-color="#7FBBC8"/></linearGradient>
+                <linearGradient id="st-evening" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D3566"/><stop offset=".3" stop-color="#4D6199"/><stop offset=".48" stop-color="#A98AA8"/><stop offset=".62" stop-color="#F3BD93"/></linearGradient>
+                <linearGradient id="st-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86799F"/><stop offset=".45" stop-color="#4A5C8F"/><stop offset="1" stop-color="#2B4173"/></linearGradient>
               </defs>
               ${river()}`)}
             ${TEAM.map(teammate).join('')}
