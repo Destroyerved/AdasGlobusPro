@@ -300,22 +300,22 @@ on `/ca`, and turns out to be the view from an office window. It is wrapped arou
 
 ### Homepage Earth clock
 
-"Your workday ends. Your progress does not." stands over a curved Earth with a pin on the visitor's
-city and one on Ahmedabad. The sun on the horizon is a handle: drag it, and the night moves over one
-office and off the other while the work crosses over and comes back.
+"Your workday is our workday" stands over a curved Earth with a pin on the visitor's city and one on
+Ahmedabad. Both teams keep the visitor's office hours. The sun on the horizon is a handle: drag it to
+nine and both pins light up, and until five the work goes back and forth between the two.
 
 | To change | Edit |
 |---|---|
 | The cities and their time zones, and why Winnipeg, Edmonton and Vancouver have a fixed one | [`lib/cities.ts`](lib/cities.ts) |
 | The line under the Earth for each part of the day | `coverage.moments` in [`lib/content.ts`](lib/content.ts) |
-| The map's colors, and when the work leaves and comes back | [`lib/earth.ts`](lib/earth.ts) |
+| The map's colors, and when each piece of work crosses over | [`lib/earth.ts`](lib/earth.ts) |
 | The coastlines, drawn by hand for this. India as the Survey of India draws it | [`lib/world-map.ts`](lib/world-map.ts) |
 | The size of the Earth, the pins and the sun | `.earth` in [`app/globals.css`](app/globals.css) |
 | Dragging, the keyboard and the buttons | [`EarthClock.tsx`](components/sections/EarthClock.tsx) |
 
 - `/us` lights up the United States and India, `/ca` Canada and India, and `/` all three.
-- The daylight is the real one for the date. The hours when work is passed on and returned are only an
-  illustration: a 9 to 5 day in the visitor's city.
+- The daylight is the real one for the date. The office day is 9 to 5 in the visitor's city, for both
+  teams, and the pieces of work going back and forth are only an illustration.
 - The map loads when the section comes near the screen, and nothing is drawn while it stands still,
   apart from the time moving on.
 
