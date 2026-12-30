@@ -218,6 +218,10 @@ they are invisible. There is no light-ink version of the artwork and inverting
 it would change the client's colours, so the plate is the only option that keeps
 the artwork intact.
 
+**It lands when the page opens.** In the header the letters drop in one after the other. The picture is
+cut along the empty space between them (`PARTS` in [`Logo.tsx`](components/brand/Logo.tsx)), so once they
+have landed it is the artwork again. If the artwork changes, those cuts have to be measured again.
+
 ### Assets
 
 ```bash
@@ -307,6 +311,17 @@ spot, and both teams finish together. It is wrapped around the hero copy in
 behind the homepage's city. [`lib/new-year.ts`](lib/new-year.ts) holds the year and the days it is up,
 and it comes down by itself after the last one. To use it again, change those three values. With reduced
 motion it is all one still picture.
+
+### Season planner
+
+Under the hero, visitors put in their team and their returns, see which months they are short of people,
+and add ours until the gap closes. **Send us this plan** writes it into the form at the foot of the page,
+where they can change it before sending.
+
+- **The sums, and every number in them**, are in [`lib/season.ts`](lib/season.ts). U.S. individual returns
+  follow the months tax professionals filed them in (IRS, 2026 season). The other spreads, and the hours
+  for a return, are our own starting points, and the page says so.
+- **What you see** is in [`SeasonPlanner.tsx`](components/sections/SeasonPlanner.tsx).
 
 ### Homepage Earth clock
 
