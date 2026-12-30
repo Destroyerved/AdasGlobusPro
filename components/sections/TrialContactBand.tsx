@@ -99,7 +99,7 @@ export default function TrialContactBand({ region }: { region?: RegionCode | nul
   }, []);
 
   /*
-    The season planner higher up the page hands its plan over here. It goes into
+    The season calculator higher up the page hands its answer over here. It goes into
     the notes, where the visitor can read it and change it before sending. The
     link that sent it does the scrolling.
   */
@@ -484,7 +484,7 @@ export default function TrialContactBand({ region }: { region?: RegionCode | nul
                         <textarea
                           id="trial-notes"
                           name="notes"
-                          rows={planned ? 7 : 3}
+                          rows={planned ? 6 : 3}
                           value={draft.notes}
                           onChange={(e) => updateField("notes", e.target.value)}
                           className="w-full rounded-lg border border-input bg-white px-3.5 py-2.5 text-[14px] text-navy-deep transition-colors placeholder:text-slate-400 focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/20"
