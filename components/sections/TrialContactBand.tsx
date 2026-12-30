@@ -18,6 +18,7 @@ import { useRegion } from "@/components/RegionSwitcher";
 import Reveal from "@/components/Reveal";
 import { fadeLeft, fadeRight } from "@/lib/motion";
 import { type RegionCode } from "@/lib/regions";
+import { addPlanToNotes, PLAN_EVENT, type PlanMessage } from "@/lib/season";
 import { officeForRegion, phoneForRegion, site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { contactSchema } from "@/lib/validation";
@@ -83,6 +84,7 @@ export default function TrialContactBand({ region }: { region?: RegionCode | nul
   const [state, setState] = useState<"idle" | "submitting" | "sent" | "error">("idle");
   const [errors, setErrors] = useState<FieldErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
+  const [planned, setPlanned] = useState(false);
 
   /* Restore draft across `/us` <-> `/ca` region switches without dropping text. */
   useEffect(() => {
@@ -94,6 +96,42 @@ export default function TrialContactBand({ region }: { region?: RegionCode | nul
     } catch {
       /* Ignore storage errors. */
     }
+  }, []);
+
+  /*
+    The season planner higher up the page hands its plan over here. It goes into
+    the notes, where the visitor can read it and change it before sending. The
+    link that sent it does the scrolling.
+  */
+  useEffect(() => {
+    let focus: ReturnType<typeof setTimeout>;
+    const onPlan = (event: Event) => {
+      const { need, text } = (event as CustomEvent<PlanMessage>).detail;
+      setState("idle");
+      setPlanned(true);
+      setDraft((prev) => {
+        const next = { ...prev, need, notes: addPlanToNotes(prev.notes, text) };
+        try {
+          sessionStorage.setItem(DRAFT_KEY, JSON.stringify(next));
+        } catch {
+          /* Ignore storage errors. */
+        }
+        return next;
+      });
+      /* On a touch screen this would throw the keyboard up over the form. */
+      if (window.matchMedia("(pointer: fine)").matches) {
+        clearTimeout(focus);
+        focus = setTimeout(
+          () => document.getElementById("trial-name")?.focus({ preventScroll: true }),
+          1250
+        );
+      }
+    };
+    window.addEventListener(PLAN_EVENT, onPlan);
+    return () => {
+      window.removeEventListener(PLAN_EVENT, onPlan);
+      clearTimeout(focus);
+    };
   }, []);
 
   /* Keep the form's country synced whenever the header site switch changes. */
@@ -196,6 +234,7 @@ export default function TrialContactBand({ region }: { region?: RegionCode | nul
         /* Ignore storage errors. */
       }
       setDraft(EMPTY_DRAFT);
+      setPlanned(false);
       trackEvent("form_sent", { form_name: "home_trial" });
       setState("sent");
     } catch (error) {
@@ -285,7 +324,9 @@ export default function TrialContactBand({ region }: { region?: RegionCode | nul
 
           {/* Right column: clean white trial form card synced with country switch */}
           <Reveal variants={fadeLeft}>
-            <div className="rounded-[14px] bg-white p-6 text-navy-deep shadow-[0_30px_60px_-30px_rgba(0,0,0,0.5)] sm:p-9">
+            <div
+              id="trial-form"
+              className="scroll-mt-5 rounded-[14px] bg-white p-6 text-navy-deep shadow-[0_30px_60px_-30px_rgba(0,0,0,0.5)] sm:p-9">
               {state === "sent" ? (
                   <div className="py-10 text-center">
                     <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald/10">
@@ -435,13 +476,15 @@ export default function TrialContactBand({ region }: { region?: RegionCode | nul
                           htmlFor="trial-notes"
                           className="mb-1.5 block text-[13px] font-semibold text-navy-deep"
                         >
-                          Anything else?{" "}
-                          <span className="font-normal text-ink-muted">(optional)</span>
+                          {planned ? "Your season plan" : "Anything else?"}{" "}
+                          <span className="font-normal text-ink-muted">
+                            {planned ? "(change anything you like)" : "(optional)"}
+                          </span>
                         </label>
                         <textarea
                           id="trial-notes"
                           name="notes"
-                          rows={3}
+                          rows={planned ? 7 : 3}
                           value={draft.notes}
                           onChange={(e) => updateField("notes", e.target.value)}
                           className="w-full rounded-lg border border-input bg-white px-3.5 py-2.5 text-[14px] text-navy-deep transition-colors placeholder:text-slate-400 focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/20"
