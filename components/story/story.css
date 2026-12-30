@@ -133,7 +133,8 @@
 /* --------------------------------------------------------------------------
    Stage: pinned under the header while the story scrolls
    -------------------------------------------------------------------------- */
-.story.is-live .story-track { height: calc(var(--screens, 10) * 100svh + var(--stage-full)); }
+/* 12.4 is the sum of LENGTHS in motion.ts. Keep it the same, or the page below moves when the story starts. */
+.story.is-live .story-track { height: calc(var(--screens, 12.4) * 100svh + var(--stage-full)); }
 .story.is-live .story-stage {
   position: sticky;
   top: var(--st-header);
