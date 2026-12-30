@@ -2,20 +2,20 @@ import type { CountryIso } from "@/lib/regions";
 import { cn } from "@/lib/utils";
 
 /**
- * U.S. and Canadian flags, drawn as inline SVG.
+ * U.S., Canadian and Indian flags, drawn as inline SVG.
  *
  * Not emoji, for the reason in components/CountryCode.tsx: Windows ships no
  * flag glyphs, so a regional-indicator pair renders as two bare capitals on
  * most of this audience's machines. An SVG draws the same everywhere.
  *
- * Both are set on a 3:2 field rather than their official proportions (19:10
- * and 2:1) so they sit as a matched pair in a switcher or a two-column card.
- * At 20px wide the difference is invisible; a mismatched pair is not.
+ * All are set on a 3:2 field, which is India's official proportion but not the
+ * others' (19:10 and 2:1), so they sit as a matched set in a switcher or a list
+ * of offices. At 20px wide the difference is invisible; a mismatched set is not.
  *
  * Decorative by default. The country is always named in text beside the flag,
  * so the flag itself is hidden from assistive technology.
  */
-export default function Flag({ code, className }: { code: CountryIso; className?: string }) {
+export default function Flag({ code, className }: { code: CountryIso | "IN"; className?: string }) {
   return (
     <svg
       viewBox="0 0 30 20"
@@ -26,7 +26,7 @@ export default function Flag({ code, className }: { code: CountryIso; className?
         className
       )}
     >
-      {code === "US" ? <UnitedStates /> : <Canada />}
+      {code === "US" ? <UnitedStates /> : code === "IN" ? <India /> : <Canada />}
     </svg>
   );
 }
@@ -54,6 +54,27 @@ function UnitedStates() {
           />
         ))
       )}
+    </>
+  );
+}
+
+/* The Ashoka Chakra: 24 spokes, so twelve lines through the middle. */
+const SPOKES = Array.from({ length: 12 }, (_, i) => {
+  const [x, y] = [Math.cos((i * Math.PI) / 12) * 2.6, Math.sin((i * Math.PI) / 12) * 2.6];
+  return `M${(15 + x).toFixed(2)} ${(10 + y).toFixed(2)}L${(15 - x).toFixed(2)} ${(10 - y).toFixed(2)}`;
+}).join("");
+
+function India() {
+  return (
+    <>
+      <rect width="30" height="20" fill="#FFFFFF" />
+      <rect width="30" height="6.67" fill="#FF671F" />
+      <rect y="13.33" width="30" height="6.67" fill="#046A38" />
+      <g fill="none" stroke="#06038D">
+        <circle cx="15" cy="10" r="2.7" strokeWidth="0.5" />
+        <path d={SPOKES} strokeWidth="0.18" />
+      </g>
+      <circle cx="15" cy="10" r="0.6" fill="#06038D" />
     </>
   );
 }
