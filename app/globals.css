@@ -526,6 +526,19 @@
   box-shadow: 0 0 0 4px rgb(47 100 168 / 0.25);
 }
 
+/* A person joining the row in the season calculator */
+@media (prefers-reduced-motion: no-preference) {
+  .planner-person {
+    animation: planner-person 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+@keyframes planner-person {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.8);
+  }
+}
+
 /* The header's logo lands when the page opens: the A and the P drop in, the G
    rolls in between them like a globe, the peak falls into the A and the name
    comes up underneath. It plays once, because the header stays while you move

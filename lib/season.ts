@@ -1,15 +1,21 @@
 import type { RegionCode } from "@/lib/regions";
 
 /**
- * The sums behind the homepage's season planner (components/sections/SeasonPlanner.tsx).
+ * The sums behind the homepage's season calculator (components/sections/SeasonPlanner.tsx).
  *
  * Every month needs some hours: the year-round work, plus that month's part of
  * the year's returns. Divided by what one person works in a month, that is how
  * many people the month needs. More than the firm has, and it is short.
+ *
+ * Visitors only give the size of their team and how many returns they file.
+ * Everything else is set here.
  */
 
 /** One person, one month, on a 40-hour week. */
-export const MONTH_HOURS = 160;
+const MONTH_HOURS = 160;
+
+/** The part of the team's time that goes on everything but returns. */
+const OTHER_WORK = 0.5;
 
 /** Less than this over is a few extra hours in a month, not a missing person. */
 const SLACK = 0.15;
@@ -20,24 +26,23 @@ export const MONTHS = [
 ] as const;
 
 export type Firm = {
+  /** People who prepare returns. */
   team: number;
-  individual: number;
-  business: number;
-  /** Hours for one return, from the documents to the review. */
-  individualHours: number;
-  businessHours: number;
-  /** The part of the team's time that goes on everything but returns, in percent. */
-  otherWork: number;
+  /** Returns filed in a year, individual and business together. */
+  returns: number;
 };
 
-type Market = {
-  individualForm: string;
-  businessForm: string;
-  /** Percent of the year's returns worked on in each month. Each row adds up to 100. */
-  individualByMonth: number[];
-  businessByMonth: number[];
-  start: Firm;
+/** One kind of return. */
+type Kind = {
+  /** Its part of a firm's returns. The two kinds add up to 1. */
+  part: number;
+  /** Hours for one, from the documents to the review. */
+  hours: number;
+  /** Percent of the year's returns worked on in each month. Adds up to 100. */
+  byMonth: number[];
 };
+
+type Market = { individual: Kind; business: Kind; start: Firm };
 
 /*
   U.S. individual returns: when tax professionals e-filed them in the 2026
@@ -45,54 +50,57 @@ type Market = {
   52.8 by April 3, 74.7 by May 1 and 87.2 by October 16. January's part is from
   the 2025 season, and the split between May and October is ours.
 
-  The other three rows are our own estimates, set by the filing deadlines.
-*/
-export const IRS_STATISTICS =
-  "https://www.irs.gov/newsroom/filing-season-statistics-for-week-ending-oct-16-2026";
+  https://www.irs.gov/newsroom/filing-season-statistics-for-week-ending-oct-16-2026
 
+  Everything else is our own estimate: the other three rows, which follow the
+  filing deadlines, the hours, and five individual returns to every business one.
+*/
 const US: Market = {
-  individualForm: "1040",
-  businessForm: "1120-S, 1065, 1120",
-  individualByMonth: [5, 21, 30, 28, 2, 2, 2, 3, 3, 4, 0, 0],
-  businessByMonth: [3, 20, 30, 10, 4, 4, 5, 8, 12, 3, 1, 0],
-  start: { team: 4, individual: 400, business: 80, individualHours: 4, businessHours: 12, otherWork: 50 },
+  individual: { part: 5 / 6, hours: 4, byMonth: [5, 21, 30, 28, 2, 2, 2, 3, 3, 4, 0, 0] },
+  business: { part: 1 / 6, hours: 12, byMonth: [3, 20, 30, 10, 4, 4, 5, 8, 12, 3, 1, 0] },
+  start: { team: 4, returns: 500 },
 };
 
 const CANADA: Market = {
-  individualForm: "T1",
-  businessForm: "T2",
-  individualByMonth: [1, 8, 30, 47, 4, 6, 1, 1, 1, 1, 0, 0],
-  businessByMonth: [6, 8, 14, 8, 12, 22, 6, 5, 6, 5, 4, 4],
-  start: { team: 4, individual: 500, business: 100, individualHours: 3, businessHours: 8, otherWork: 50 },
+  individual: { part: 5 / 6, hours: 3, byMonth: [1, 8, 30, 47, 4, 6, 1, 1, 1, 1, 0, 0] },
+  business: { part: 1 / 6, hours: 8, byMonth: [6, 8, 14, 8, 12, 22, 6, 5, 6, 5, 4, 4] },
+  start: { team: 4, returns: 600 },
 };
 
 export const marketFor = (region?: RegionCode | null) => (region === "ca" ? CANADA : US);
 
+/** Hours for one return, whichever kind it is. */
+export const hoursPerReturn = ({ individual, business }: Market) =>
+  individual.part * individual.hours + business.part * business.hours;
+
 export type Season = {
-  /** People needed in each month. */
-  needs: number[];
-  /** Whole people missing in each month, before any of ours join. */
+  /** Whole people missing in each month. */
   short: number[];
+  /** The months with anybody missing. */
+  months: number[];
   /** The month that needs the most people. */
   peak: number;
 };
 
 export function planSeason(firm: Firm, market: Market): Season {
-  const yearRound = (firm.team * firm.otherWork) / 100;
   const needs = MONTHS.map((_, i) => {
-    const hours =
-      (firm.individual * firm.individualHours * market.individualByMonth[i]) / 100 +
-      (firm.business * firm.businessHours * market.businessByMonth[i]) / 100;
-    return yearRound + hours / MONTH_HOURS;
+    const hours = [market.individual, market.business].reduce(
+      (sum, kind) => sum + (firm.returns * kind.part * kind.hours * kind.byMonth[i]) / 100,
+      0
+    );
+    return firm.team * OTHER_WORK + hours / MONTH_HOURS;
   });
+  const short = needs.map((need) => Math.max(0, Math.ceil(need - firm.team - SLACK)));
   return {
-    needs,
-    short: needs.map((need) => Math.max(0, Math.ceil(need - firm.team - SLACK))),
+    short,
+    months: short.flatMap((n, i) => (n > 0 ? [i] : [])),
     peak: needs.indexOf(Math.max(...needs)),
   };
 }
 
-export const people = (n: number) => (n === 1 ? "1 person" : `${n} people`);
+export const count = (n: number) => n.toLocaleString("en-US");
+export const people = (n: number) => (n === 1 ? "1 person" : `${count(n)} people`);
+const morePeople = (n: number) => (n === 1 ? "1 more person" : `${count(n)} more people`);
 
 /** "in March", "in March and April", "from February to April" or "in March, April and June". */
 export function monthsInWords(months: number[]) {
@@ -103,6 +111,27 @@ export function monthsInWords(months: number[]) {
   return `in ${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
 }
 
+/** The answer, as a headline and a line under it. */
+export function answer({ short, months, peak }: Season) {
+  if (!months.length)
+    return {
+      headline: "Your team can handle the whole year",
+      detail: "Add more returns to see when you'd need help.",
+    };
+  const others = months.filter((i) => i !== peak);
+  return {
+    headline: `You need ${morePeople(short[peak])} in ${MONTHS[peak]}`,
+    detail:
+      months.length === 12
+        ? "You'd need help all year round."
+        : others.length === 0
+          ? "Your own team can handle the rest of the year."
+          : others.length < 4
+            ? `You'd need help ${monthsInWords(others)} too.`
+            : `You'd need help in ${months.length} months of the year.`,
+  };
+}
+
 /* ── Handing the plan to the form at the foot of the homepage ─────────────── */
 
 /** Sent on `window` with a PlanMessage as its detail. TrialContactBand listens. */
@@ -111,24 +140,21 @@ export type PlanMessage = { need: string; text: string };
 
 const PLAN_STARTS = "Season plan:";
 
-export function writePlan(firm: Firm, market: Market, ours: number): PlanMessage {
-  const { short, peak } = planSeason(firm, market);
-  const months = short.flatMap((n, i) => (n > 0 ? [i] : []));
-  const count = (n: number) => n.toLocaleString("en-US");
-
+export function writePlan(firm: Firm, season: Season): PlanMessage {
+  const { short, months, peak } = season;
+  const others = months.filter((i) => i !== peak);
   const lines = [
-    `${PLAN_STARTS} we have ${firm.team === 1 ? "1 preparer" : `${count(firm.team)} preparers`} and file ${count(firm.individual)} individual returns (${market.individualForm}) and ${count(firm.business)} business returns (${market.businessForm}) a year.`,
-    months.length
-      ? `We're short ${monthsInWords(months)}, by ${people(short[peak])} in ${MONTHS[peak]}.`
-      : "Our own team covers the year.",
+    `${PLAN_STARTS} ${firm.team === 1 ? "1 person prepares" : `${count(firm.team)} people prepare`} our returns, and we file about ${count(firm.returns)} a year.`,
   ];
-  if (ours > 0) lines.push(`We'd like ${people(ours)} from you.`);
-  lines.push(
-    `Counted at ${firm.individualHours} hours for an individual return and ${firm.businessHours} for a business return, with ${firm.otherWork}% of our team's time on other work.`
-  );
-
+  if (!months.length) lines.push("Our own team can handle that.");
+  else {
+    lines.push(`We need ${morePeople(short[peak])} in ${MONTHS[peak]}.`);
+    if (months.length === 12) lines.push("We need help all year round.");
+    else if (others.length > 3) lines.push(`We need help in ${months.length} months of the year.`);
+    else if (others.length) lines.push(`We need help ${monthsInWords(others)} too.`);
+  }
   return {
-    need: months.length === 12 ? "A dedicated team" : "Seasonal tax staff",
+    need: !months.length ? "Not sure yet" : months.length === 12 ? "A dedicated team" : "Seasonal tax staff",
     text: lines.join(" "),
   };
 }

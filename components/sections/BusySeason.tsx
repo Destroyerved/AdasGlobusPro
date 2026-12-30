@@ -4,7 +4,7 @@ import { getBusySeasonContent } from "@/lib/content";
 import type { RegionCode } from "@/lib/regions";
 
 /**
- * The busy-season argument, and a planner where visitors try it on their own firm.
+ * The busy-season argument, and a small calculator where visitors try it on their own firm.
  */
 export default function BusySeason({ region }: { region?: RegionCode | null }) {
   const content = getBusySeasonContent(region);
