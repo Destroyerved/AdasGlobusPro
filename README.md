@@ -290,15 +290,23 @@ spot, and both teams finish together. It is wrapped around the hero copy in
 | The words, and the two clocks' look | [`HomeStory.tsx`](components/story/HomeStory.tsx) |
 | The clients and amounts on the screen (made up, but each return adds up), the question and your answer | [`returns.ts`](components/story/returns.ts) |
 | The office, the delivery center and the team | [`rooms.ts`](components/story/rooms.ts), [`skyline.ts`](components/story/skyline.ts) |
+| The year and the fireworks behind the city at New Year | [`newyear.ts`](components/story/newyear.ts) |
 | What moves, and when. What the clocks say at each step (`minutes`) | [`motion.ts`](components/story/motion.ts), [`globe.ts`](components/story/globe.ts) |
 
 - **Checking one moment:** run `agpStoryTo(5.4)` in the browser console. Steps are 1 to 7, and 0 is the hero.
 - **Keeping it smooth:** a frame may only move, scale or fade a finished layer. Animating a size, a
   color or a path makes the browser draw a large picture again on every frame.
-- **While it plays**, the snowfall, the twinkling bulbs and the WhatsApp button hold back
+- **While it plays**, the testimonials and the WhatsApp button hold back
   ([`lib/story-playing.ts`](lib/story-playing.ts)).
 - **The header's height** is repeated in `story.css` as `--st-header`. Change both together.
 - Without JavaScript the steps read as plain text, and with reduced motion each step is a still picture.
+
+### New Year decoration
+
+"Happy New Year" at the top of every page, a small spark on the logo, and the year with its fireworks
+behind the homepage's city. [`lib/new-year.ts`](lib/new-year.ts) holds the year and the days it is up,
+and it comes down by itself after the last one. To use it again, change those three values. With reduced
+motion it is all one still picture.
 
 ### Homepage Earth clock
 
