@@ -312,17 +312,17 @@ behind the homepage's city. [`lib/new-year.ts`](lib/new-year.ts) holds the year 
 and it comes down by itself after the last one. To use it again, change those three values. With reduced
 motion it is all one still picture.
 
-### Season planner
+### Season calculator
 
-Under the hero, visitors put in their team and their returns, see which months they are short of people,
-and add ours until the gap closes. **Send us this plan** writes it into the form at the foot of the page,
-where they can change it before sending.
+Under the hero, visitors answer two questions: how many people prepare their returns, and how many returns
+they file a year. They see how many more people they need, and in which months. The button writes their
+numbers into the form at the foot of the page, where they can change them before sending.
 
-- **The sums, and every number in them**, are in [`lib/season.ts`](lib/season.ts). U.S. individual returns
-  follow the months tax professionals filed them in (IRS, 2026 season). The other spreads, and the hours
-  for a return, are our own starting points, and the page says so.
-- **What you see** is in [`SeasonPlanner.tsx`](components/sections/SeasonPlanner.tsx). The bars are drawn
-  on a canvas by [`lib/season-chart.ts`](lib/season-chart.ts), so the sliders stay smooth on slow computers.
+- **The sums, and every number in them**, are in [`lib/season.ts`](lib/season.ts). To change the hours for
+  a return, or how many are for businesses, change `US` and `CANADA` there. U.S. individual returns follow
+  the months tax professionals filed them in (IRS, 2026 season). The rest is our own estimate, and the page
+  calls it a rough guide.
+- **What you see** is in [`SeasonPlanner.tsx`](components/sections/SeasonPlanner.tsx).
 
 ### Homepage Earth clock
 
