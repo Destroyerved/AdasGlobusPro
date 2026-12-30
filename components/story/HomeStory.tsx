@@ -86,8 +86,8 @@ function getSteps(region: RegionCode | null): Step[] {
       text: "You're both online and in the same files, so a question doesn't have to wait until tomorrow.",
     },
     {
-      title: <>At 5:00 PM the work is ready, and <strong>you go home on time</strong></>,
-      text: "Both teams finish the day together. Try it with your own files, free for three days.",
+      title: <>At 5:00 PM the work is ready, and <strong>you and your global team can call it a day, together</strong></>,
+      text: "Try it with your own files, free for three days.",
     },
   ];
 }
