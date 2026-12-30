@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Flag from "@/components/Flag";
 import { useRegion } from "@/components/RegionSwitcher";
 import Logo from "@/components/brand/Logo";
 import { localizePath } from "@/lib/regions";
@@ -173,8 +174,14 @@ export default function FooterClient({ overridePhone }: { overridePhone?: string
         <ul className="mt-12 grid gap-6 border-t border-white/10 pt-8 text-[14px] leading-[1.55] sm:grid-cols-2 lg:grid-cols-4">
           {orderedOffices.map((office) => (
             <li key={office.id}>
-              <p className="mb-1 font-semibold text-white">{office.role}</p>
-              <p className="text-white/70">{office.address}</p>
+              <p className="mb-1 flex items-center gap-2 font-semibold text-white">
+                <Flag code={office.code} className="h-3 shadow-none" />
+                {office.role}
+              </p>
+              <p className="text-white/70">
+                {office.address}
+                {office.code === "IN" && <span className="sr-only">, India</span>}
+              </p>
               {office.phone && (
                 <a
                   href={office.phoneHref}
