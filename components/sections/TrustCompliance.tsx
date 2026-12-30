@@ -42,7 +42,7 @@ export default function TrustCompliance({ region }: { region?: RegionCode | null
               Certified to{" "}
               {published.map((cert, i) => (
                 <span key={cert.name}>
-                  {i > 0 && " and "}
+                  {i > 0 && (i === published.length - 1 ? " and " : ", ")}
                   <strong className="font-semibold text-navy-deep">{cert.name}</strong>
                 </span>
               ))}

@@ -60,6 +60,7 @@ export const hero = {
     "Led by Chartered Accountants",
     "SOC 2 and ISO 27001 certified",
     "No credit card needed",
+    "UK Cyber Essentials certified",
   ],
 };
 
@@ -785,6 +786,20 @@ export const certifications: Certification[] = [
        them here and the verification line appears on both badges. */
     published: true,
   },
+  {
+    /* The client told us on 31 December 2026 that they hold this certificate.
+       "(UK)" because U.S. and Canadian firms mostly don't know the scheme. */
+    name: "Cyber Essentials (UK)",
+    scope: "The UK government-backed cyber security scheme",
+    detail:
+      "It covers firewalls, secure settings, software updates, user access and malware protection, and the certificate is renewed every year.",
+    icon: "ShieldCheck",
+    /* ⚠️ CLIENT TO SUPPLY: certificate number, the certification body and the
+       expiry date. It lapses after 12 months: set `published` to false, and
+       take it out of the hero and the FAQ, if it is not renewed. If it is
+       Cyber Essentials Plus, say so, because Plus is independently tested. */
+    published: true,
+  },
 ];
 
 /* ---------------------------------------------------------------------------
@@ -915,7 +930,7 @@ export const faqs: FaqGroup[] = [
       },
       {
         q: "What certifications do you hold?",
-        a: "AICPA/SOC 2 and ISO/IEC 27001. For SOC 2, an independent auditor has tested our controls. ISO/IEC 27001 is the international standard for managing information security, and it is audited regularly. Ask, and we'll send you the documents for your file.",
+        a: "AICPA/SOC 2, ISO/IEC 27001 and Cyber Essentials. For SOC 2, an independent auditor has tested our controls. ISO/IEC 27001 is the international standard for managing information security, and it is audited regularly. Cyber Essentials is the UK government-backed cyber security scheme, and the certificate is renewed every year. Ask, and we'll send you the documents for your file.",
       },
       {
         q: "Can you help with our peer review or due diligence?",
