@@ -39,7 +39,13 @@ const SOCIALS = [
   { name: "Instagram", href: site.social.instagram },
 ] as const;
 
-export default function FooterClient({ overridePhone }: { overridePhone?: string | null }) {
+export default function FooterClient({
+  overridePhone,
+  newYear,
+}: {
+  overridePhone?: string | null;
+  newYear: number | null;
+}) {
   const { region, routeRegion } = useRegion();
   const activeRegion = routeRegion ?? region;
   const hrefFor = (href: string) => localizePath(href, routeRegion);
@@ -53,7 +59,7 @@ export default function FooterClient({ overridePhone }: { overridePhone?: string
           {/* Brand */}
           <div>
             <Link href={hrefFor("/")} className="inline-flex" aria-label={`${site.name} home`}>
-              <Logo size="md" tone="inverted" festive />
+              <Logo size="md" tone="inverted" spark={!!newYear} />
             </Link>
 
             <p className="mt-5 max-w-[34ch] text-[14.5px] leading-[1.6] text-white/70">

@@ -1,10 +1,10 @@
-import ChristmasEffect from "@/components/ChristmasEffect";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { RegionProvider } from "@/components/RegionSwitcher";
 import SmoothScroll from "@/components/SmoothScroll";
 import TopBar from "@/components/TopBar";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import { newYearNow } from "@/lib/new-year";
 
 /**
  * Public site shell.
@@ -16,6 +16,8 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 export const revalidate = 300;
 
 export default function MarketingLayout({ children }: { children: React.ReactNode }) {
+  const newYear = newYearNow();
+
   return (
     <RegionProvider>
       <SmoothScroll />
@@ -25,11 +27,10 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
       >
         Skip to content
       </a>
-      <TopBar />
-      <Header />
-      <ChristmasEffect />
+      <TopBar newYear={newYear} />
+      <Header newYear={newYear} />
       <main id="main">{children}</main>
-      <Footer />
+      <Footer newYear={newYear} />
       <WhatsAppButton />
     </RegionProvider>
   );

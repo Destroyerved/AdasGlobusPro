@@ -8,8 +8,8 @@ import { getSettings } from "@/lib/settings";
  * `TopBarClient` so the displayed line, North American office, market label
  * and quick-switch control track the active country route.
  */
-export default async function TopBar() {
+export default async function TopBar({ newYear }: { newYear: number | null }) {
   const settings = await getSettings();
 
-  return <TopBarClient overridePhone={settings.phone} />;
+  return <TopBarClient overridePhone={settings.phone} newYear={newYear} />;
 }

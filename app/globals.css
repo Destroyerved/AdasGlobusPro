@@ -481,13 +481,6 @@
   .hero-sculpture {
     transform: none !important;
   }
-  .holiday-bulb {
-    animation: none !important;
-  }
-}
-
-.holiday-bulb {
-  animation: holiday-twinkle 2.4s ease-in-out infinite;
 }
 
 @keyframes holiday-twinkle {
@@ -497,6 +490,51 @@
   }
   50% {
     opacity: 0.35;
+  }
+}
+
+/* New Year: the spark on the logo and beside the greeting opens once, and the
+   greeting's last figure turns over from the old year. See lib/new-year.ts. */
+.ny-spark {
+  pointer-events: none;
+}
+.ny-spark--fan {
+  transform-origin: 50% 100%;
+}
+.ny-old {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ny-spark {
+    animation: ny-open 0.9s cubic-bezier(0.16, 1, 0.3, 1) 1.5s backwards;
+  }
+  .ny-old {
+    animation: ny-out 0.7s cubic-bezier(0.7, 0, 0.3, 1) 0.9s backwards;
+  }
+  .ny-new {
+    animation: ny-in 0.7s cubic-bezier(0.7, 0, 0.3, 1) 0.9s backwards;
+  }
+}
+@keyframes ny-open {
+  from {
+    opacity: 0;
+    transform: scale(0.1);
+  }
+}
+@keyframes ny-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-55%);
+  }
+}
+@keyframes ny-in {
+  from {
+    opacity: 0;
+    transform: translateY(55%);
   }
 }
 

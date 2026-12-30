@@ -6,7 +6,6 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Menu, Phone, X } from "lucide-react";
 import Flag from "@/components/Flag";
-import HolidayLights from "@/components/HolidayLights";
 import MegaMenu from "@/components/MegaMenu";
 import { RegionDropdown, RegionTabs, useRegion } from "@/components/RegionSwitcher";
 import Logo from "@/components/brand/Logo";
@@ -34,7 +33,7 @@ import { cn } from "@/lib/utils";
  * between `/us/...` and `/ca/...` and every navigation link stays inside the
  * chosen country's URL prefix.
  */
-export default function Header() {
+export default function Header({ newYear }: { newYear: number | null }) {
   const pathname = usePathname();
   const basePath = stripRegionFromPath(pathname);
   const [scrolled, setScrolled] = useState(false);
@@ -135,7 +134,7 @@ export default function Header() {
       >
         <div className="container flex h-20 items-center justify-between gap-6 md:h-24">
           <Link href={hrefFor("/")} className="shrink-0" aria-label={`${site.name} home`}>
-            <Logo size="md" festive priority />
+            <Logo size="md" spark={!!newYear} priority />
           </Link>
 
           <nav className="hidden h-full items-center lg:flex xl:gap-0.5" aria-label="Primary">
@@ -297,7 +296,6 @@ export default function Header() {
             </button>
           </div>
         </div>
-        <HolidayLights />
 
         <AnimatePresence>
           {menu.name && (
@@ -326,6 +324,7 @@ export default function Header() {
         onRegionChange={setRegion}
         linksFor={linksFor}
         phone={activePhone}
+        newYear={newYear}
       />
     </>
   );
@@ -363,6 +362,7 @@ function MobileDrawer({
   onRegionChange,
   linksFor,
   phone,
+  newYear,
 }: {
   open: boolean;
   onClose: () => void;
@@ -372,6 +372,7 @@ function MobileDrawer({
   onRegionChange: (code: RegionCode) => void;
   linksFor: (item: NavItem) => NavItem["dropdown"];
   phone: { phone: string; phoneHref: string };
+  newYear: number | null;
 }) {
   const [expanded, setExpanded] = useState<string | null>(null);
 
@@ -399,7 +400,7 @@ function MobileDrawer({
             aria-label="Menu"
           >
             <div className="flex h-20 shrink-0 items-center justify-between border-b border-border px-5">
-              <Logo size="sm" festive />
+              <Logo size="sm" spark={!!newYear} />
               <button type="button" onClick={onClose} className="rounded-md p-2 text-navy-deep" aria-label="Close menu">
                 <X className="h-5 w-5" />
               </button>
