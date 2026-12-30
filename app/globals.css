@@ -681,6 +681,13 @@
 .earth[data-open] .earth-route {
   opacity: 0.85;
 }
+.earth-lights {
+  fill: #b7d3da;
+  transition: fill 0.4s;
+}
+.earth[data-open] .earth-lights {
+  fill: #f2b544;
+}
 .earth-text {
   position: absolute;
   bottom: calc(0.5 * var(--head) + 12px);

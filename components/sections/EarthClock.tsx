@@ -13,6 +13,24 @@ const OPENS = 9 * HOUR;
 const CLOSES = 17 * HOUR;
 const FULL_DAY = 24 * HOUR;
 
+/** The visitor's own office, on their pin. Its windows are lit while both offices are open. */
+function Office() {
+  const windows = [
+    ...[8, 12, 16].flatMap((y) => [7.5, 11.5, 15.5].map((x) => [x, y])),
+    ...[16, 20].flatMap((y) => [21.5, 25].map((x) => [x, y])),
+    ...[7.5, 15.5].map((x) => [x, 20]),
+  ];
+  return (
+    <svg viewBox="0 1 34 32" className="w-[72%]" aria-hidden="true">
+      <path d="M5 4.5h15V28H5z" className="fill-navy-deep" />
+      <path d="M20 12.5h9V28h-9z" fill="#017e90" />
+      <path d="M11 22.5h3V28h-3z" fill="#fff" />
+      <path d="M2.5 28h29v1.6h-29z" className="fill-navy-deep" />
+      <path d={windows.map(([x, y]) => `M${x} ${y}h2v2.5h-2z`).join("")} className="earth-lights" />
+    </svg>
+  );
+}
+
 const formats = new Map<string, Intl.DateTimeFormat>();
 const offsets = new Map<string, number>();
 
@@ -446,7 +464,11 @@ export default function EarthClock({
           <div key={pin} data-part={pin} className="earth-pin">
             <span data-part="needle" className="earth-needle" />
             <span className="earth-head">
-              <Image src="/assets/logo-mark-alpha.png" alt="" width={215} height={73} sizes="64px" className="w-[68%]" />
+              {pin === "home" ? (
+                <Office />
+              ) : (
+                <Image src="/assets/logo-mark-alpha.png" alt="" width={215} height={73} sizes="64px" className="w-[68%]" />
+              )}
             </span>
             <p data-part="text" className="earth-text">
               <span className="block text-[14px] leading-tight text-ink-muted sm:text-[15px]">{note}</span>
