@@ -20,7 +20,8 @@ import type { RegionCode } from "@/lib/regions";
 type Point = [number, number];
 type Tone = 'blue' | 'glass' | 'dark' | 'light' | 'gold' | 'pale' | 'teal';
 
-export const skyline = (country: RegionCode): string => {
+/** backdrop: what stands between the sky and the towers, in the same units. */
+export const skyline = (country: RegionCode, backdrop = ''): string => {
   const W = 720;
   const H = 440;
   const BASE = 336;
@@ -292,6 +293,7 @@ export const skyline = (country: RegionCode): string => {
       <svg class="tor-defs" width="0" height="0" focusable="false">${defs}</svg>
       <div class="tor-scene">
         ${layer('tor-sky tor-fade', -320, 0, `<div class="tor-haze"></div><div class="tor-sunclip"><div class="tor-sun"></div></div>`)}
+        ${backdrop && layer('tor-back', -300, 0, backdrop)}
         ${layer('tor-far tor-fade', -220, 0.1, svg(c.far))}
         ${layer('tor-mid tor-fade', -90, 0.25, svg(`<g id="tor-mid" ${edges}>${c.mid}</g>${reflect(`tor-mid`)}`))}
         ${layer('tor-front tor-fade', 0, 0.4, svg(`${water}<g id="tor-bldg" ${edges}>${c.front}</g>${reflect(`tor-bldg`)}`))}

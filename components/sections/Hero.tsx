@@ -16,14 +16,20 @@ import { localizePath, type RegionCode } from "@/lib/regions";
  * link. The picture beside it is the skyline of New York or Toronto, and it is
  * the first frame of the scroll story that follows (components/story).
  */
-export default function Hero({ region = null }: { region?: RegionCode | null }) {
+export default function Hero({
+  region = null,
+  newYear = null,
+}: {
+  region?: RegionCode | null;
+  newYear?: number | null;
+}) {
   const { routeRegion } = useRegion();
   const activeRegion = region ?? routeRegion;
   const content = getHeroContent(activeRegion);
   const contactHref = localizePath(content.primaryCta.href, activeRegion);
 
   return (
-    <HomeStory region={activeRegion}>
+    <HomeStory region={activeRegion} newYear={newYear}>
       <motion.div
         key={activeRegion ?? "default"}
         initial="hidden"

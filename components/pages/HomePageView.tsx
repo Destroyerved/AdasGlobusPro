@@ -12,6 +12,7 @@ import TrustCompliance from "@/components/sections/TrustCompliance";
 import WhyUs from "@/components/sections/WhyUs";
 import Workflow from "@/components/sections/Workflow";
 import { regionAlternates, schemaAreaServed, type RegionCode } from "@/lib/regions";
+import { newYearNow } from "@/lib/new-year";
 import { figure, getSettings } from "@/lib/settings";
 import { offices, phoneForRegion, phonesByRegion, site } from "@/lib/site";
 
@@ -44,7 +45,7 @@ export default async function HomePageView({ region }: { region?: RegionCode | n
 
   return (
     <>
-      <Hero region={region} />
+      <Hero region={region} newYear={newYearNow()} />
       <BusySeason region={region} />
       <AccountingRoles region={region} />
       <CostAdvantage region={region} />

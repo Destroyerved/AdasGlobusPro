@@ -54,7 +54,41 @@
 @keyframes tor-sail { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(108%, 0, 0); } }
 
 /* Only the endless ones stop off screen. A held entrance would leave the city invisible. */
-.story .tor.is-paused :is(.tor-beacon, .tor-ripples-track, .tor-boat) { animation-play-state: paused; }
+.story .tor.is-paused :is(.tor-beacon, .tor-ripples-track, .tor-boat, .ny-rocket, .ny-burst) { animation-play-state: paused; }
+
+/* New Year (newyear.ts). The year rises behind the towers, its last figure turns over, and then the
+   fireworks go up in rounds. Every part is a finished picture that only moves, grows and fades. */
+.story .ny { position: absolute; inset: 0; --round: 8s; --first: 3s; }
+.story .ny-year { position: absolute; inset: 0; }
+.story .ny svg { position: absolute; overflow: visible; fill: none; stroke-width: 1.6; stroke-linecap: round; }
+.story .ny text { font: 700 192px var(--font-jakarta), system-ui, sans-serif; text-anchor: middle; fill: url(#ny-gold); }
+.story .ny circle { stroke: url(#ny-gold); }
+.story .ny .ny-old { opacity: 0; }
+.story .ny-rocket { position: absolute; width: .45%; height: 7%; margin-left: -.22%; border-radius: 9px; opacity: 0; }
+/* On a phone the city is wider than the screen, so the year is drawn in towards the sun */
+@media (max-width: 640px) { .story .ny-year { transform-origin: 36.4% 33.2%; scale: .82; } }
+@media (prefers-reduced-motion: no-preference) {
+  .story.is-set .ny-year { animation: ny-rise 1.6s var(--st-ease) .5s backwards; }
+  .story.is-set .ny :is(.ny-old, .ny-new) { animation-duration: .9s; animation-delay: 1.9s; }
+  .story.is-set .ny-rocket { animation: ny-rocket var(--round) linear calc(var(--first) + var(--at) - .72s) infinite backwards; }
+  .story.is-set .ny-burst { animation: ny-burst var(--round) linear calc(var(--first) + var(--at)) infinite backwards; }
+}
+@keyframes ny-rise { from { opacity: 0; transform: translateY(26%); } }
+@keyframes ny-rocket {
+  0% { opacity: 0; transform: translateY(560%); animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
+  2% { opacity: .9; }
+  9% { opacity: .9; transform: none; }
+  10%, 100% { opacity: 0; transform: none; }
+}
+@keyframes ny-burst {
+  0% { opacity: 0; transform: scale(.05); }
+  .5% { opacity: 1; transform: scale(.08); animation-timing-function: cubic-bezier(.12, .75, .25, 1); }
+  19% { opacity: 1; transform: none; animation-timing-function: ease-in; }
+  38%, 100% { opacity: 0; transform: translateY(5%) scale(1.05); }
+}
+/* Only the fireworks stop once the story has started. The year keeps its finished entrance, or it
+   would count up from the old year again each time someone scrolls back. */
+.story .ny.is-over :is(.ny-rocket, .ny-burst) { animation: none; }
 
 /* The words, in the site's own type. Without the script they are plain headings and paragraphs. */
 .story .step h2 { font-weight: 300; letter-spacing: -.028em; color: inherit; }

@@ -101,6 +101,7 @@ export const startStory = (story: HTMLElement, country: RegionCode): (() => void
   const SETTLED = 6.42;
   const folders = $$('[data-folder]');
   const suns = $$('.tor-sun', city);
+  const party = $$('[data-new-year]', city);
 
   /* ---------- getting ready ----------
      Nothing but the skyline shows in the hero, so the rest is not even laid out until the page has settled or you
@@ -477,6 +478,12 @@ export const startStory = (story: HTMLElement, country: RegionCode): (() => void
 
     opacity(part.air[0], frame);
     opacity(part.frame[0], frame);
+    // New Year is over before the story starts, in April
+    const faded = along(p, 0.12, 0.42);
+    party.forEach((n) => {
+      opacity(n, 1 - faded);
+      n.classList.toggle('is-over', faded === 1);
+    });
     // The sun goes over the city as the day passes
     const day = span(m, START, END);
     suns.forEach((n) => move(n, `translate3d(${(day * 230).toFixed(1)}%, ${(Math.sin(Math.PI * day) * -90).toFixed(1)}%, 0)`));

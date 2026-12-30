@@ -1,4 +1,5 @@
 import type { RegionCode } from "@/lib/regions";
+import { newYearSky } from "./newyear";
 import { DESK, EDGE, FLOOR, LIST, PILE, READY, SCREEN, SHEET, SKY, TEAM_X, WINDOW } from "./places";
 import { ANSWER, CLIENTS, QUESTION, formOf, sheet } from "./returns";
 import { skyline } from "./skyline";
@@ -154,11 +155,11 @@ const chat = (region: RegionCode) => `<div class="chat">
             <p class="chat-yours" data-part="answered"><small>You</small>${ANSWER[region]}</p>
           </div>`;
 
-const office = (region: RegionCode) => `<div class="room room--office" data-room="office">
+const office = (region: RegionCode, newYear: number | null) => `<div class="room room--office" data-room="office">
         <i class="wall"></i>
         <div class="cam" data-cam>
           <i class="office-air" data-part="air" ${place([WINDOW.x, WINDOW.y, WINDOW.w, WINDOW.h])}></i>
-          <div class="office-sky" data-sky ${place([WINDOW.x, WINDOW.y, WINDOW.w, WINDOW.h])}><div class="office-city" data-city>${skyline(region)}<i class="city-edge" data-part="edge"></i></div></div>
+          <div class="office-sky" data-sky ${place([WINDOW.x, WINDOW.y, WINDOW.w, WINDOW.h])}><div class="office-city" data-city>${skyline(region, newYear ? newYearSky(newYear) : undefined)}<i class="city-edge" data-part="edge"></i></div></div>
           <i class="floor" data-part="floor"></i>
           ${layer('frame', [60, 16, 880, 456], officeWindow())}
           ${layer('desk', [30, 118, 970, 636], workplace())}
@@ -416,7 +417,7 @@ const centre = (region: RegionCode) => `<div class="room room--centre" data-room
       </div>`;
 
 /** Both rooms, the globe between them and its two pins. Everything here is decorative; the words are in HomeStory.tsx. */
-export const storyArt = (region: RegionCode) => `${office(region)}
+export const storyArt = (region: RegionCode, newYear: number | null) => `${office(region, newYear)}
             ${centre(region)}
             <canvas class="globe" data-globe></canvas>
             <span class="pin" data-pin="home"><i></i><b>Your office</b></span>

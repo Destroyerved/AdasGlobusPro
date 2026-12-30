@@ -20,6 +20,7 @@ import "./story.css";
  *   rooms.ts       the drawings: your office and the delivery center
  *   places.ts      where things stand in them
  *   skyline.ts     New York or Toronto, by region
+ *   newyear.ts     the year and the fireworks over it, at New Year
  *   returns.ts     the sample tax returns on the screen and the team's card
  *   motion.ts      what moves, and when, as the page scrolls
  *   globe.ts       the globe between the two rooms
@@ -126,9 +127,12 @@ function Clock({ place, label }: { place: "home" | "there"; label: string }) {
 
 export default function HomeStory({
   region,
+  newYear,
   children,
 }: {
   region: RegionCode | null;
+  /** The year to celebrate over the city, if it is New Year (lib/new-year.ts). */
+  newYear: number | null;
   children: ReactNode;
 }) {
   const root = useRef<HTMLElement>(null);
@@ -152,7 +156,7 @@ export default function HomeStory({
       ([{ startStory }, { storyArt }]) => {
         if (left.signal.aborted) return;
         whenNeeded(() => {
-          picture.innerHTML = storyArt(country);
+          picture.innerHTML = storyArt(country, newYear);
           stop = startStory(story, country);
         }, left.signal);
       },
@@ -162,7 +166,7 @@ export default function HomeStory({
       left.abort();
       stop();
     };
-  }, [country]);
+  }, [country, newYear]);
 
   return (
     /* The classes that motion.ts and the script below set are not React's to
