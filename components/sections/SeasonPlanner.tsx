@@ -17,21 +17,16 @@ import {
   type Firm,
   type PlanMessage,
 } from "@/lib/season";
+import { createSeasonChart, GUTTER, OURS, SHORT, TEAM } from "@/lib/season-chart";
 import { cn } from "@/lib/utils";
 
-const TEAM = "#2F64A8";
-const OURS = "#00A3A3";
-const SHORT = "#F2B544";
-const MOVE = "duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
 const clamp = (n: number, low: number, high: number) => Math.min(high, Math.max(low, n));
 
 /**
  * The visitor's own busy season: their team and their returns set how many
  * people each month needs, and adding ours closes the gap. The sums, and where
- * the numbers come from, are in lib/season.ts.
- *
- * Every bar is a finished block that only slides up and down behind the
- * column's edge, so nothing is laid out again while someone drags.
+ * the numbers come from, are in lib/season.ts. The bars are drawn in
+ * lib/season-chart.ts.
  */
 export default function SeasonPlanner({ region }: { region?: RegionCode | null }) {
   const market = marketFor(region);
@@ -39,10 +34,12 @@ export default function SeasonPlanner({ region }: { region?: RegionCode | null }
   const [ours, setOurs] = useState(0);
   const [touched, setTouched] = useState(false);
   const [month, setMonth] = useState<number | null>(null);
-  const [risen, setRisen] = useState(true);
   const [dragging, setDragging] = useState(false);
 
   const plot = useRef<HTMLDivElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const handle = useRef<HTMLDivElement>(null);
+  const chart = useRef<ReturnType<typeof createSeasonChart>>();
   const drag = useRef({ y: 0, ours: 0 });
   const filling = useRef<ReturnType<typeof setInterval>>();
 
@@ -51,25 +48,36 @@ export default function SeasonPlanner({ region }: { region?: RegionCode | null }
   const left = Math.max(0, missing - ours);
   const shortMonths = short.flatMap((n, i) => (n > 0 ? [i] : []));
   const top = Math.max(needs[peak], firm.team + Math.max(1, ours)) * 1.16;
-  const slide = (n: number) => `translateY(${(1 - (risen ? n / top : 0)) * 100}%)`;
 
-  /* The bars rise when the chart comes into view. Without JavaScript they are simply there. */
   useEffect(() => {
-    const el = plot.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (el.getBoundingClientRect().top < window.innerHeight) return;
-    setRisen(false);
+    if (!canvas.current || !handle.current) return;
+    const drawn = createSeasonChart(canvas.current, handle.current);
+    chart.current = drawn;
     const seen = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
-        setRisen(true);
+        drawn.rise();
         seen.disconnect();
       },
       { threshold: 0.35 }
     );
-    seen.observe(el);
-    return () => seen.disconnect();
+    seen.observe(canvas.current);
+    return () => {
+      seen.disconnect();
+      drawn.destroy();
+    };
   }, []);
+
+  useEffect(() => {
+    chart.current?.set({
+      needs,
+      gaps: short.map((n) => Math.max(0, n - ours)),
+      team: firm.team,
+      ours,
+      top,
+      month,
+    });
+  }, [needs, short, firm.team, ours, top, month]);
 
   useEffect(() => () => clearInterval(filling.current), []);
 
@@ -95,6 +103,14 @@ export default function SeasonPlanner({ region }: { region?: RegionCode | null }
     };
     filling.current = setInterval(next, 130);
     next();
+  };
+
+  /** Which month the pointer is over. */
+  const point = (x: number) => {
+    const box = plot.current?.getBoundingClientRect();
+    if (!box) return;
+    const at = Math.floor(((x - box.left - GUTTER) / (box.width - GUTTER)) * 12);
+    setMonth(at >= 0 && at < 12 ? at : null);
   };
 
   const onDrag = (e: React.PointerEvent) => {
@@ -156,67 +172,21 @@ export default function SeasonPlanner({ region }: { region?: RegionCode | null }
         <p className="mt-5 text-[13px] text-ink-muted">People needed each month</p>
 
         <div className="mt-3 flex gap-3">
-          <div className="relative w-6 shrink-0 text-right text-[13px] font-semibold tabular-nums" aria-hidden="true">
-            <Level at={slide(firm.team)} className="text-[#2F64A8]">
-              {firm.team}
-            </Level>
-            <Level
-              at={slide(firm.team + ours)}
-              className={cn("text-teal-deep", ours / top < 0.09 && "opacity-0")}
-            >
-              {firm.team + ours}
-            </Level>
-          </div>
-
           <div
             ref={plot}
-            className="relative h-[10rem] flex-1 sm:h-[14.5rem]"
+            className="relative h-[10rem] min-w-0 flex-1 sm:h-[14.5rem]"
             role="img"
             aria-label={`People needed each month. ${MONTHS.map((name, i) => `${name} ${needs[i].toFixed(1)}`).join(", ")}. Your team is ${firm.team}.`}
-            onMouseLeave={() => setMonth(null)}
+            onPointerMove={(e) => point(e.clientX)}
+            onPointerDown={(e) => point(e.clientX)}
+            onPointerLeave={() => setMonth(null)}
           >
-            <div className="absolute inset-0 grid grid-cols-12 border-b border-navy-deep/20">
-              {needs.map((need, i) => {
-                const gap = Math.max(0, short[i] - ours);
-                return (
-                  <div
-                    key={MONTHS[i]}
-                    className="relative overflow-hidden px-[16%]"
-                    onMouseEnter={() => setMonth(i)}
-                    onClick={() => setMonth(i)}
-                  >
-                    <div
-                      className={cn("relative h-full transition-opacity duration-200", month !== null && month !== i && "opacity-45")}
-                    >
-                      <Block color={SHORT} at={slide(gap > 0 ? need : 0)} i={i} />
-                      <Block color={OURS} at={slide(need > firm.team ? Math.min(need, firm.team + ours) : 0)} i={i} />
-                      <Block color={TEAM} at={slide(Math.min(need, firm.team))} i={i} />
-                    </div>
-                    <span
-                      className={cn(
-                        "pointer-events-none absolute inset-0 transition-[transform,opacity]",
-                        MOVE,
-                        gap > 0 && risen ? "opacity-100" : "opacity-0"
-                      )}
-                      style={{ transform: slide(need) }}
-                      aria-hidden="true"
-                    >
-                      <span className="absolute inset-x-0 -top-6 text-center text-[13px] font-bold tabular-nums text-navy-deep">
-                        {gap || ""}
-                      </span>
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-
-            <Line at={slide(firm.team)} className="border-dashed border-[#2F64A8]/60" />
-            <Line at={slide(firm.team + ours)} className={cn("border-teal", ours === 0 && "opacity-0")} />
+            <canvas ref={canvas} className="absolute inset-0 h-full w-full" />
           </div>
 
           {/* The same thing as the plus and minus, by hand. Those are what a keyboard or a screen reader uses. */}
           <div className="relative w-9 shrink-0" aria-hidden="true">
-            <div className={cn("pointer-events-none absolute inset-0 transition-transform", MOVE)} style={{ transform: slide(firm.team + ours) }}>
+            <div ref={handle} className="pointer-events-none absolute inset-0">
               <span
                 className={cn(
                   "absolute right-full top-0 mr-2 -translate-y-1/2 whitespace-nowrap rounded-full bg-navy-deep px-3 py-1 text-[12.5px] font-medium text-white transition-opacity duration-300",
@@ -361,31 +331,6 @@ export default function SeasonPlanner({ region }: { region?: RegionCode | null }
         </div>
       </details>
     </div>
-  );
-}
-
-function Block({ color, at, i }: { color: string; at: string; i: number }) {
-  return (
-    <span
-      className={cn("absolute inset-0 rounded-t-[3px] shadow-[0_-2px_0_#fff] transition-transform", MOVE)}
-      style={{ background: color, transform: at, transitionDelay: `${i * 12}ms` }}
-    />
-  );
-}
-
-function Line({ at, className }: { at: string; className?: string }) {
-  return (
-    <span className="pointer-events-none absolute inset-0 overflow-hidden">
-      <span className={cn("absolute inset-0 border-t-[1.5px] transition-[transform,opacity]", MOVE, className)} style={{ transform: at }} />
-    </span>
-  );
-}
-
-function Level({ at, className, children }: { at: string; className?: string; children: React.ReactNode }) {
-  return (
-    <span className={cn("pointer-events-none absolute inset-0 transition-[transform,opacity]", MOVE, className)} style={{ transform: at }}>
-      <span className="absolute right-0 top-0 -translate-y-1/2">{children}</span>
-    </span>
   );
 }
 

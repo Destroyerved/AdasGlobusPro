@@ -321,7 +321,8 @@ where they can change it before sending.
 - **The sums, and every number in them**, are in [`lib/season.ts`](lib/season.ts). U.S. individual returns
   follow the months tax professionals filed them in (IRS, 2026 season). The other spreads, and the hours
   for a return, are our own starting points, and the page says so.
-- **What you see** is in [`SeasonPlanner.tsx`](components/sections/SeasonPlanner.tsx).
+- **What you see** is in [`SeasonPlanner.tsx`](components/sections/SeasonPlanner.tsx). The bars are drawn
+  on a canvas by [`lib/season-chart.ts`](lib/season-chart.ts), so the sliders stay smooth on slow computers.
 
 ### Homepage Earth clock
 
