@@ -17,7 +17,7 @@ import {
   type Firm,
   type PlanMessage,
 } from "@/lib/season";
-import { createSeasonChart, GUTTER, OURS, SHORT, TEAM } from "@/lib/season-chart";
+import { type ChartState, createSeasonChart, GUTTER, OURS, SHORT, TEAM } from "@/lib/season-chart";
 import { cn } from "@/lib/utils";
 
 const clamp = (n: number, low: number, high: number) => Math.min(high, Math.max(low, n));
@@ -40,6 +40,7 @@ export default function SeasonPlanner({ region }: { region?: RegionCode | null }
   const canvas = useRef<HTMLCanvasElement>(null);
   const handle = useRef<HTMLDivElement>(null);
   const chart = useRef<ReturnType<typeof createSeasonChart>>();
+  const state = useRef<ChartState>();
   const drag = useRef({ y: 0, ours: 0 });
   const filling = useRef<ReturnType<typeof setInterval>>();
 
@@ -49,34 +50,47 @@ export default function SeasonPlanner({ region }: { region?: RegionCode | null }
   const shortMonths = short.flatMap((n, i) => (n > 0 ? [i] : []));
   const top = Math.max(needs[peak], firm.team + Math.max(1, ours)) * 1.16;
 
+  /* The chart is set up when the visitor gets near it, so it takes nothing from the page's start. */
   useEffect(() => {
-    if (!canvas.current || !handle.current) return;
-    const drawn = createSeasonChart(canvas.current, handle.current);
-    chart.current = drawn;
+    const [picture, grip] = [canvas.current, handle.current];
+    if (!picture || !grip) return;
+    const near = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        near.disconnect();
+        chart.current = createSeasonChart(picture, grip);
+        if (state.current) chart.current.set(state.current);
+        seen.observe(picture);
+      },
+      { rootMargin: "900px 0px" }
+    );
     const seen = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
-        drawn.rise();
         seen.disconnect();
+        chart.current?.rise();
       },
       { threshold: 0.35 }
     );
-    seen.observe(canvas.current);
+    near.observe(picture);
     return () => {
+      near.disconnect();
       seen.disconnect();
-      drawn.destroy();
+      chart.current?.destroy();
+      chart.current = undefined;
     };
   }, []);
 
   useEffect(() => {
-    chart.current?.set({
+    state.current = {
       needs,
       gaps: short.map((n) => Math.max(0, n - ours)),
       team: firm.team,
       ours,
       top,
       month,
-    });
+    };
+    chart.current?.set(state.current);
   }, [needs, short, firm.team, ours, top, month]);
 
   useEffect(() => () => clearInterval(filling.current), []);
