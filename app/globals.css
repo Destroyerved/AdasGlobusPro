@@ -493,6 +493,39 @@
   }
 }
 
+/* The season planner's sliders. The part up to the handle is filled. */
+.planner-range {
+  @apply block h-6 w-full cursor-pointer appearance-none bg-transparent focus:outline-none;
+}
+.planner-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(to right, #2f64a8 var(--part), #dde5ec var(--part));
+}
+.planner-range::-moz-range-track {
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(to right, #2f64a8 var(--part), #dde5ec var(--part));
+}
+.planner-range::-webkit-slider-thumb {
+  @apply appearance-none rounded-full border-[5px] border-solid border-[#2f64a8] bg-white;
+  width: 20px;
+  height: 20px;
+  margin-top: -8px;
+}
+.planner-range::-moz-range-thumb {
+  @apply rounded-full border-[5px] border-solid border-[#2f64a8] bg-white;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+}
+.planner-range:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px rgb(47 100 168 / 0.25);
+}
+.planner-range:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 4px rgb(47 100 168 / 0.25);
+}
+
 /* New Year: the spark on the logo and beside the greeting opens once, and the
    greeting's last figure turns over from the old year. See lib/new-year.ts. */
 .ny-spark {

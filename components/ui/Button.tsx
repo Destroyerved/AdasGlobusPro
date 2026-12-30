@@ -36,6 +36,13 @@ const sizes = {
   lg: "h-[3.25rem] px-7 text-[15px]",
 } as const;
 
+/** The button's look, for a plain link that also has to do something when it is clicked. */
+export const buttonClasses = (
+  variant: keyof typeof variants,
+  size: keyof typeof sizes,
+  className?: string
+) => cn(base, variants[variant], sizes[size], className);
+
 export type ButtonProps = {
   variant?: keyof typeof variants;
   size?: keyof typeof sizes;
