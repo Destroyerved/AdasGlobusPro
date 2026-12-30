@@ -81,7 +81,7 @@ export default function Hero({ region = null }: { region?: RegionCode | null }) 
 
         <motion.ul
           variants={fadeUp}
-          className="mt-8 flex flex-wrap gap-x-6 gap-y-2.5"
+          className="mt-8 grid justify-start gap-x-6 gap-y-2.5 sm:grid-cols-[auto_auto]"
         >
           {content.chips.map((chip) => (
             <li
