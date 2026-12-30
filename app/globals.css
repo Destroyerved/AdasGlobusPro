@@ -526,6 +526,76 @@
   box-shadow: 0 0 0 4px rgb(47 100 168 / 0.25);
 }
 
+/* The header's logo lands when the page opens: the A and the P drop in, the G
+   rolls in between them like a globe, the peak falls into the A and the name
+   comes up underneath. It plays once, because the header stays while you move
+   from page to page. The parts are cut in components/brand/Logo.tsx. */
+@media (prefers-reduced-motion: no-preference) {
+  .logo-land {
+    animation: logo-land 0.72s var(--land, 0.1s) backwards;
+  }
+  .logo-land--g {
+    --land: 0.24s;
+    transform-origin: 51.9% 38.5%;
+    animation-name: logo-roll;
+  }
+  .logo-land--p {
+    --land: 0.38s;
+  }
+  .logo-land--peak {
+    --land: 0.62s;
+  }
+  .logo-land--name {
+    --land: 0.8s;
+    animation-name: logo-name;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+@keyframes logo-land {
+  0% {
+    opacity: 0;
+    transform: translateY(-85%);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.55);
+  }
+  25% {
+    opacity: 1;
+  }
+  52% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+  }
+  72% {
+    transform: translateY(-6%);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes logo-roll {
+  0% {
+    opacity: 0;
+    transform: translateY(-85%) rotate(-150deg);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.55);
+  }
+  25% {
+    opacity: 1;
+  }
+  52% {
+    transform: rotate(-38deg);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes logo-name {
+  0% {
+    opacity: 0;
+    transform: translateY(16%);
+  }
+}
+
 /* New Year: the spark on the logo and beside the greeting opens once, and the
    greeting's last figure turns over from the old year. See lib/new-year.ts. */
 .ny-spark {

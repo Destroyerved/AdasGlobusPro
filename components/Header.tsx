@@ -134,7 +134,7 @@ export default function Header({ newYear }: { newYear: number | null }) {
       >
         <div className="container flex h-20 items-center justify-between gap-6 md:h-24">
           <Link href={hrefFor("/")} className="shrink-0" aria-label={`${site.name} home`}>
-            <Logo size="md" spark={!!newYear} priority />
+            <Logo size="md" spark={!!newYear} landing priority />
           </Link>
 
           <nav className="hidden h-full items-center lg:flex xl:gap-0.5" aria-label="Primary">

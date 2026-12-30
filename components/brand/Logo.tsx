@@ -33,10 +33,24 @@ const SIZES = {
   lg: "h-20",
 } as const;
 
+/*
+  The artwork cut along the empty space between its letters, for the landing.
+  Every part is the whole picture with the rest clipped away, so nothing is
+  redrawn, and once they have landed they are the logo again, pixel for pixel.
+*/
+const PARTS = {
+  a: "polygon(evenodd, 0% 0%, 26.98% 0%, 32.64% 40%, 38.22% 80.63%, 0% 80.63%, 0% 0%, 9.44% 80.63%, 18.44% 31.16%, 27.43% 80.63%, 9.44% 80.63%)",
+  g: "polygon(26.98% 0%, 69.87% 0%, 69.87% 80.63%, 38.22% 80.63%, 32.64% 40%)",
+  p: "polygon(69.87% 0%, 100% 0%, 100% 80.63%, 69.87% 80.63%)",
+  peak: "polygon(9.44% 80.63%, 18.44% 31.16%, 27.43% 80.63%)",
+  name: "polygon(0% 80.63%, 100% 80.63%, 100% 100%, 0% 100%)",
+} as const;
+
 export default function Logo({
   size = "md",
   tone = "light",
   spark = false,
+  landing = false,
   className,
   priority = false,
 }: {
@@ -44,6 +58,8 @@ export default function Logo({
   tone?: "light" | "dark" | "inverted";
   /** A small firework over the A, for New Year (lib/new-year.ts). */
   spark?: boolean;
+  /** The letters land one after the other when the page opens (`.logo-land` in app/globals.css). */
+  landing?: boolean;
   className?: string;
   priority?: boolean;
 }) {
@@ -54,20 +70,41 @@ export default function Logo({
   */
   const src = tone === "dark" ? "/assets/logo-compact-alpha.png" : "/assets/logo-compact-alpha.png";
 
+  const picture = cn(
+    SIZES[size],
+    "w-auto object-contain",
+    tone === "inverted" && "brightness-0 invert"
+  );
+
   const image = (
     <span className="relative inline-flex items-center">
-      <Image
-        src={src}
-        alt="ADAS Globus Pro: Finance, Talent, Growth"
-        width={1149}
-        height={615}
-        priority={priority}
-        className={cn(
-          SIZES[size],
-          "w-auto object-contain",
-          tone === "inverted" && "brightness-0 invert"
-        )}
-      />
+      {landing ? (
+        /* Cut off at the header's upper edge, so the letters come out from behind the bar above it */
+        <span className="relative inline-flex [clip-path:inset(-12px)] md:[clip-path:inset(-16px)]">
+          {Object.entries(PARTS).map(([part, clipPath], i) => (
+            <Image
+              key={part}
+              src={src}
+              alt={i === 0 ? "ADAS Globus Pro: Finance, Talent, Growth" : ""}
+              aria-hidden={i > 0 || undefined}
+              width={1149}
+              height={615}
+              priority={priority}
+              className={cn(picture, "logo-land", `logo-land--${part}`, i > 0 && "absolute left-0 top-0")}
+              style={{ clipPath }}
+            />
+          ))}
+        </span>
+      ) : (
+        <Image
+          src={src}
+          alt="ADAS Globus Pro: Finance, Talent, Growth"
+          width={1149}
+          height={615}
+          priority={priority}
+          className={picture}
+        />
+      )}
       {spark && <Spark fan className="absolute bottom-[98%] left-[9.6%] h-[21%]" />}
     </span>
   );
