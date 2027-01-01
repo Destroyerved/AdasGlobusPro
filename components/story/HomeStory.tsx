@@ -16,7 +16,7 @@ import "./story.css";
  *
  * `children` is the hero copy (components/sections/Hero.tsx).
  *
- *   HomeStory.tsx  the words, the two clocks and the page structure
+ *   HomeStory.tsx  the words and the page structure
  *   rooms.ts       the drawings: your office and the delivery center
  *   places.ts      where things stand in them
  *   skyline.ts     New York or Toronto, by region
@@ -91,38 +91,6 @@ function getSteps(region: RegionCode | null): Step[] {
       text: "Try it with your own files, free for three days.",
     },
   ];
-}
-
-/* Each figure on a clock is a column of every value it can show, and motion.ts
-   slides the right one into view, so telling the time redraws nothing. */
-function Reel({ name, values }: { name: string; values: (string | number)[] }) {
-  return (
-    <b className={`reel reel--${name}`}>
-      <i data-reel={name}>
-        {values.map((v) => (
-          <s key={v}>{v}</s>
-        ))}
-      </i>
-    </b>
-  );
-}
-
-function Clock({ place, label }: { place: "home" | "there"; label: string }) {
-  return (
-    <p className="story-clock" data-clock={place}>
-      <span>{label}</span>
-      <time>
-        <Reel name="hour" values={[12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]} />:
-        <Reel name="ten" values={[0, 1, 2, 3, 4, 5]} />
-        <Reel name="five" values={[0, 5]} />
-        <Reel name="half" values={["AM", "PM"]} />
-      </time>
-      <small>
-        <Reel name="day" values={["Tue", "Wed"]} />
-      </small>
-      <i className={`strip strip--${place}`} />
-    </p>
-  );
 }
 
 export default function HomeStory({
@@ -215,25 +183,8 @@ export default function HomeStory({
               </div>
             ))}
           </div>
-
-          <div className="story-bar" data-bar>
-            <div className="story-wrap story-bar-inner">
-              <div className="story-clocks" aria-hidden="true">
-                <Clock place="home" label="Your office" />
-                <Clock place="there" label={region === "ca" ? "Delivery centre" : "Delivery center"} />
-                <b className="story-now">
-                  <i data-marker />
-                </b>
-              </div>
-              <a className="story-skip" href="#after-story">
-                Skip<span> the story</span>
-              </a>
-            </div>
-          </div>
         </div>
       </div>
-
-      <span id="after-story" className="story-end" />
     </section>
   );
 }

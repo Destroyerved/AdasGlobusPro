@@ -6,7 +6,7 @@ import { DELIVERY, OFFICE } from "./places";
 
 /*
   The homepage story's motion. The scroll position decides everything: the time
-  on both clocks, where the camera is and what is on the desk. Scrolling back
+  of day, where the camera is and what is on the desk. Scrolling back
   runs the day backwards. rooms.ts draws the rooms and globe.ts
   the globe; this file only moves them.
 
@@ -40,14 +40,13 @@ export const startStory = (story: HTMLElement, country: RegionCode): (() => void
   const header = document.querySelector<HTMLElement>('header');
   const track = $('[data-track]');
   const stage = $('[data-stage]');
-  const bar = $('[data-bar]');
   const slot = $('[data-slot]');
   const copy = $('[data-copy]');
   const copyEnd = copy.lastElementChild!;
   const words = $('.story-steps');
   const steps = $$('[data-step]');
-  const overSky = [steps[2], ...$$('.story-clocks, .story-skip', bar)]; // everything that is read over the globe's dark sky
-  let spots: [number, number][] = []; // the middle of each
+  const overSky = steps[2]; // the words that are read over the globe's dark sky
+  let spot = [0, 0]; // the middle of them
   const office = $('[data-room="office"]');
   const centre = $('[data-room="centre"]');
   const sky = $('[data-sky]');
@@ -89,10 +88,9 @@ export const startStory = (story: HTMLElement, country: RegionCode): (() => void
   const SHOWN = [[1.04, 1.9], [2.08, 2.66], [3.16, 3.84], [4.2, 4.9], [5.06, 5.84], [6.16, 6.88], [7.14, 9]];
   const STILLS = [0, 1.88, 2.6, 3.8, 4.85, 5.775, 6.4, 7.95]; // reduced motion: one picture per step
 
-  // Minutes since midnight, Eastern: both offices work from nine to five. Ahmedabad is 9 h 30 ahead in April.
+  // Minutes since midnight, Eastern: both offices work from nine to five
   const START = 9 * 60;
   const END = 17 * 60;
-  const AHEAD = 570;
   const minutes = (p: number) => keys(p, [[2.06, START], [2.6, START + 10], [3.02, 560], [3.5, 575], [4.1, 590], [5, 630], [5.86, 690], [6.14, 700], [6.44, 715], [6.88, 995], [7.16, END]]);
 
   /* The team's question: when it comes up on your screen, when you answer it, and when it has been dealt with */
@@ -126,7 +124,7 @@ export const startStory = (story: HTMLElement, country: RegionCode): (() => void
   let lengths = LENGTHS;
   let total = 1;
   let run = 1; // how far the page scrolls while the stage is pinned, in pixels
-  let barH = 92;
+  let foot = 28; // the floor left free under the picture
   let headerH = 76;
   let teamScale = 1; // the size the team's room is drawn at; the office is drawn at cam.s
   let cardScale = 1;
@@ -143,11 +141,11 @@ export const startStory = (story: HTMLElement, country: RegionCode): (() => void
   // Upright, the office is framed step by step: as large as the space under that step's words allows, and cut off
   // on the side where nothing happens. `from` and `to` are what has to stay in the picture, in drawing units.
   const frameOffice = (top: number, from: number, to: number): View => {
-    const room = H - barH + 14 - top;
+    const room = H - foot - top;
     const s = Math.min(room / 740, (W - 20) / (to - from));
     const seen = (W - 20) / s;
     const left = seen > 880 ? 538 - seen / 2 : from === 98 ? 98 : 984 - seen;
-    return { s, x: 10 - left * s, y: H - barH + 14 - (room - 740 * s) * 0.5 - 754 * s };
+    return { s, x: 10 - left * s, y: H - foot - (room - 740 * s) * 0.5 - 754 * s };
   };
   let bothPiles: View | null = null;
   let finished: View | null = null; // your screen and the finished pile
@@ -167,15 +165,15 @@ export const startStory = (story: HTMLElement, country: RegionCode): (() => void
     wide = matchMedia('(min-width: 901px)').matches;
     side = !wide && matchMedia('(max-height: 500px) and (orientation: landscape)').matches;
     tall = !wide && !side;
-    barH = bar.offsetHeight;
-    H = words.offsetHeight + barH;
+    foot = wide ? 28 : 16;
+    H = words.offsetHeight;
     bothPiles = null;
     finished = null;
     if (wide) {
       const left = Math.max(W * 0.4, steps[0].getBoundingClientRect().right - stage.getBoundingClientRect().left + 24);
-      region = { x: left, y: 26, w: W - left - Math.max(16, W * 0.02), h: H - 26 - barH + 12 };
+      region = { x: left, y: 26, w: W - left - Math.max(16, W * 0.02), h: H - 26 - foot };
     } else if (side) {
-      region = { x: W * 0.47, y: 6, w: W * 0.53 - 12, h: H - 10 }; // the clocks are under the words, so it has the full height
+      region = { x: W * 0.47, y: 6, w: W * 0.53 - 12, h: H - 10 };
     }
     teamRegion = region;
     globeRegion = region;
@@ -183,7 +181,7 @@ export const startStory = (story: HTMLElement, country: RegionCode): (() => void
       // Each scene starts under the longest words shown with it
       const under = (...list: number[]): Area => {
         const y = Math.min(H * 0.6, Math.max(...list.map((i) => steps[i - 1].offsetTop + steps[i - 1].offsetHeight)) + 14);
-        return { x: 10, y, w: W - 20, h: H - barH + 14 - y };
+        return { x: 10, y, w: W - 20, h: H - foot - y };
       };
       region = under(1, 2, 6);
       globeRegion = under(3);
@@ -207,15 +205,12 @@ export const startStory = (story: HTMLElement, country: RegionCode): (() => void
       const b = track.getBoundingClientRect();
       hero = { x: a.left - b.left, y: a.top - b.top, s: a.width / (OFFICE.sky.w * cam.s) };
     } else {
-      const w = Math.min(W * (tall ? 1.22 : 1.04), 900, (H - barH) * 1.4); // short enough to fit a phone on its side
-      hero = { x: (W - w) / 2, y: tall ? (H - barH - w * 0.61) * 0.2 : 0, s: w / (OFFICE.sky.w * cam.s) };
+      const w = Math.min(W * (tall ? 1.22 : 1.04), 900, (H - foot) * 1.4); // short enough to fit a phone on its side
+      hero = { x: (W - w) / 2, y: tall ? (H - foot - w * 0.61) * 0.2 : 0, s: w / (OFFICE.sky.w * cam.s) };
     }
 
-    const [sx, sy] = [stage.getBoundingClientRect().left, H - barH / 2];
-    spots = overSky.map((n, i) => {
-      const r = n.getBoundingClientRect();
-      return [r.left - sx + (i === 1 ? 100 : r.width / 2), i ? sy : (H - barH) * (tall ? 0.15 : 0.44)];
-    });
+    const r = overSky.getBoundingClientRect();
+    spot = [r.left - stage.getBoundingClientRect().left + r.width / 2, H * (tall ? 0.15 : 0.44)];
 
     // The first step lasts until the hero copy has scrolled away
     lengths = [...LENGTHS];
@@ -582,31 +577,19 @@ export const startStory = (story: HTMLElement, country: RegionCode): (() => void
     }
   };
 
-  /* ---------- words and clocks ---------- */
-  const clocks = $$('[data-clock]').map((n) => ({ ahead: n.dataset.clock === 'there' ? AHEAD : 0, reels: $$('[data-reel]', n) }));
-  // Which row of each reel to show. The clock ticks in fives, which is easier to follow at this speed.
-  const ROW: Record<string, (t: number) => number> = {
-    hour: (t) => Math.floor(t / 60) % 12, ten: (t) => Math.floor((t % 60) / 10), five: (t) => (t % 10) / 5,
-    half: (t) => Math.floor(t / 720) % 2, day: (t) => Math.floor(t / 1440),
-  };
-  const marker = $('[data-marker]');
+  /* ---------- words ---------- */
   let shown = -2;
 
-  const drawWords = (p: number, m: number, g: Placed) => {
+  const drawWords = (p: number, g: Placed) => {
     const now = SHOWN.findIndex(([a, b]) => p >= a && p < b);
     if (now !== shown) {
       steps.forEach((s, i) => s.classList.toggle('is-on', i === now));
       shown = now;
     }
-    // White once the sky is behind it, which the round hole decides for each on its own
+    // White once the sky is behind them, which the round hole decides
     const up = p > 2.98 && p < 4.16;
     const [x, y, r] = up ? holeAt(p, g) : [0, 0, 0];
-    overSky.forEach((n, i) => n.classList.toggle('is-dark', up && Math.hypot(spots[i][0] - x, spots[i][1] - y) > r));
-    clocks.forEach(({ ahead, reels }) => {
-      const t = Math.round((m + ahead) / 5) * 5;
-      reels.forEach((r) => move(r, `translateY(${((-100 * ROW[r.dataset.reel!](t)) / r.children.length).toFixed(3)}%)`));
-    });
-    move(marker, `translateX(${(span(m, START, END) * 100).toFixed(2)}%)`);
+    overSky.classList.toggle('is-dark', up && Math.hypot(spot[0] - x, spot[1] - y) > r);
   };
 
   // While the story is on screen, the page around it holds back its extras (see lib/story-playing.ts)
@@ -618,23 +601,6 @@ export const startStory = (story: HTMLElement, country: RegionCode): (() => void
   };
 
   /* ---------- drawing ---------- */
-  let drop = 0;
-  const placeBar = (dt: number) => {
-    const foot = stage.getBoundingClientRect().top + H;
-    const copyFoot = wide ? copyEnd.getBoundingClientRect().bottom : -99;
-    // On arrival the bar would sit below the fold by the height of the top bar, so lift it until the stage pins
-    const below = Math.max(0, foot - innerHeight);
-    const lift = wide && below < 90 ? below : 0;
-    // On a phone it follows the bottom of the screen as the browser's own bars come and go
-    const want = wide ? 0 : clamp(innerHeight - headerH - H, 0, full - H);
-    drop = seen < 0 || still.matches || Math.abs(want - drop) < 0.3 ? want : lerp(drop, want, Math.min(1, dt * 11));
-    if (drop !== want) ask();
-    move(bar, lift || drop ? `translateY(${px(drop - lift)})` : 'none');
-    // On a short screen the hero copy reaches down to the bar, so the bar waits until it has passed
-    const gap = foot - lift - barH - copyFoot;
-    if (wide) opacity(bar, clamp((gap - 4) / 24));
-  };
-
   const draw = (p: number) => {
     if (asleep.length && p > 0.06) wake();
     if (p > 1.5) teamUp = true;
@@ -645,9 +611,7 @@ export const startStory = (story: HTMLElement, country: RegionCode): (() => void
     setPin(pins.there, g.there, p > 3.56 && p < 3.89);
     drawOffice(p, m, g);
     drawCentre(p, g);
-    drawWords(p, m, g);
-    // On a phone the desk rises through the clocks, so they wait for it
-    if (!wide) opacity(bar, span(p, 0.8, 0.94));
+    drawWords(p, g);
   };
 
   /* ---------- gliding ----------
@@ -663,7 +627,6 @@ export const startStory = (story: HTMLElement, country: RegionCode): (() => void
     raf = 0;
     const dt = then ? Math.min(0.05, (t - then) / 1000) : 1 / 60;
     then = t;
-    placeBar(dt);
     tellPage(place());
     const goal = still.matches ? STILLS[clamp(Math.floor(place() + 0.12), 0, STILLS.length - 1)] : place();
     const away = seen - goal;
@@ -696,7 +659,7 @@ export const startStory = (story: HTMLElement, country: RegionCode): (() => void
   let size = '';
   addEventListener('resize', () => {
     // Phone browsers resize as their bars slide away. The stage is sized in svh and lvh, which stay the same, so
-    // then only the clocks move.
+    // then there is nothing to measure again.
     const now = sizeNow();
     if (now !== size) { size = now; again(); } else ask();
   }, { signal });

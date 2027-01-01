@@ -97,7 +97,6 @@
 /* As wide as the site's .container, without its padding, because the steps are placed from its edges */
 .story .story-wrap { width: min(100% - 2.5rem, 1256px); margin-inline: auto; }
 @media (min-width: 1024px) { .story .story-wrap { width: min(100% - 4rem, 1256px); } }
-.story .story-end { position: absolute; bottom: 0; left: 0; }
 .story .story-hero { display: grid; align-items: center; }
 @media (min-width: 901px) { .story .story-hero { grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr); gap: 48px; } }
 
@@ -107,7 +106,6 @@
   --st-header: 81px; /* the sticky header with its bottom line: h-20, then h-24 from md. Keep in step with Header.tsx */
   --stage-h: max(var(--stage-min), 100svh - var(--st-header));
   --stage-full: max(var(--stage-h), 100lvh - var(--st-header));
-  --bar-h: 92px;
   --st-bg: #FBFCFB;
   --st-ink: hsl(var(--navy-deep));
   --st-ink-2: hsl(var(--ink-muted));
@@ -126,7 +124,7 @@
 /* --------------------------------------------------------------------------
    Without the script
    -------------------------------------------------------------------------- */
-.story:not(.is-live) :is(.story-art, .story-bar, .story-slot) { display: none; }
+.story:not(.is-live) :is(.story-art, .story-slot) { display: none; }
 .story:not(.is-live) .story-steps { display: grid; gap: 56px; padding-block: 72px; }
 .story:not(.is-live) .step { display: grid; gap: 12px; max-width: 640px; }
 
@@ -147,8 +145,6 @@
 .story .story-art { isolation: isolate; }
 /* Left out of the layout while motion.ts measures the page, so all of it is worked out once, not at every step */
 .story.is-live:not(.is-set) .story-art { display: none; }
-/* The clocks have no time to show yet either */
-.story.is-live:not(.is-set) .story-bar { visibility: hidden; }
 /* On a slow connection a phone can reach the stage first. After a moment it shows the first step's words. */
 @media (max-width: 900px) { .story.is-live:not(.is-set) .step:first-child { animation: story-late .4s 2s both; } }
 @keyframes story-late { from { opacity: 0; } to { opacity: 1; } }
@@ -316,7 +312,7 @@
    Words
    -------------------------------------------------------------------------- */
 .story.is-live .story-hero { position: relative; z-index: 3; }
-.story.is-live .story-steps { position: absolute; z-index: 2; inset: 0 0 auto; height: calc(var(--stage-h) - var(--bar-h)); margin-inline: auto; pointer-events: none; }
+.story.is-live .story-steps { position: absolute; z-index: 2; inset: 0 0 auto; height: var(--stage-h); margin-inline: auto; pointer-events: none; }
 .story.is-live .step {
   position: absolute;
   left: 0;
@@ -336,32 +332,6 @@
 .story.is-live .step.is-dark p { color: rgba(255, 255, 255, .8); }
 
 /* --------------------------------------------------------------------------
-   Two clocks, and the office day they share
-   -------------------------------------------------------------------------- */
-.story.is-live .story-bar { contain: layout paint style; position: absolute; z-index: 3; inset: calc(var(--stage-h) - var(--bar-h)) 0 auto; height: var(--bar-h); will-change: transform; color: var(--st-ink); }
-.story .story-bar .is-dark { color: #fff; }
-.story .story-bar-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(20px, 3.5vw, 52px); height: 100%; }
-.story .story-clocks { position: relative; display: grid; gap: 4px; --words: 270px; }
-.story .story-clock { display: grid; grid-template-columns: 120px 96px 1fr; align-items: baseline; width: 100%; padding-left: 0; position: relative; }
-.story .story-clock > span, .story .story-clock small { font-size: 15px; line-height: 1.5; opacity: .82; }
-.story .story-clock time { font-size: 1.1875rem; font-weight: 500; letter-spacing: -.02em; line-height: 1.5; font-variant-numeric: tabular-nums; white-space: nowrap; }
-/* The figures and the marker change all the time, so they are finished pictures that slide. Nothing is redrawn. */
-.story .reel { display: inline-block; height: 1.5em; overflow: hidden; vertical-align: top; font-weight: inherit; }
-.story .reel i { display: block; font-style: normal; will-change: transform; }
-.story .reel s { display: block; height: 1.5em; text-decoration: none; }
-.story .reel--hour { width: 2ch; text-align: right; }
-.story .reel--half { margin-left: .28em; }
-.story .story-now i { will-change: transform; }
-.story .strip { position: absolute; left: var(--words); right: 0; top: calc(50% - 4px); height: 8px; border-radius: 4px; }
-/* Nine to five in your city. Both offices are open the whole way along. */
-.story .strip--home { background: #F2B544; }
-.story .strip--there { background: #1FBF8F; }
-.story .story-now { position: absolute; left: var(--words); right: 0; top: 0; bottom: 0; pointer-events: none; }
-.story .story-now i { position: absolute; inset: 0; }
-.story .story-now i::before { content: ""; position: absolute; left: -2px; top: 2px; bottom: 2px; width: 3px; border-radius: 2px; background: currentColor; }
-.story .story-skip { padding-block: 12px; text-decoration: underline; font-size: 15px; font-weight: 600; text-underline-offset: 4px; text-decoration-thickness: 1px; white-space: nowrap; }
-
-/* --------------------------------------------------------------------------
    Desktop: the hero copy lies over the stage and scrolls away as normal
    -------------------------------------------------------------------------- */
 @media (min-width: 901px) {
@@ -378,7 +348,7 @@
    words on top and the picture underneath
    -------------------------------------------------------------------------- */
 @media (max-width: 900px) {
-  .story { --bar-h: 74px; --stage-min: 380px; }
+  .story { --stage-min: 380px; }
   .story .story-slot { display: none; }
   .story.is-live .story-hero [data-copy] { padding-bottom: 20px; }
   .story.is-live .step { top: 20px; right: 0; width: auto; max-width: 34rem; gap: 10px; transform: translateY(12px); }
@@ -386,12 +356,6 @@
   .story .step h2 { font-size: clamp(1.75rem, 1.1rem + 2.800vw, 2.6rem); }
   .story .step p { font-size: 1.0625rem; line-height: 1.5; }
   .story .step .step-actions { gap: 10px 22px; }
-  .story .story-bar-inner { gap: 18px; }
-  .story .story-clocks { gap: 2px; --words: 198px; }
-  .story .story-clock { grid-template-columns: 110px 80px; }
-  .story .story-clock > span, .story .story-skip { font-size: 14px; }
-  .story .story-clock time { font-size: 1rem; }
-  .story .story-clock small, .story .story-skip span { display: none; }
   .story .pin b { font-size: 14px; }
   .story .pin--there b { transform: translateX(-76%); }
 }
@@ -412,7 +376,6 @@
 }
 /* A short phone, such as an iPhone SE: smaller words, so the picture keeps its size */
 @media (max-width: 640px) and (max-height: 620px) and (orientation: portrait) {
-  .story { --bar-h: 64px; }
   .story.is-live .step { top: 14px; gap: 7px; }
   .story .step h2 { font-size: 1.5rem; }
   .story .step p { font-size: .9375rem; line-height: 1.42; }
@@ -421,8 +384,7 @@
 @media (max-width: 900px) and (max-height: 500px) and (orientation: landscape) {
   /* Side by side, so they clear the header */
   .story.is-small .chat { left: calc(90 * var(--u)); top: calc(40 * var(--u)); width: auto; grid-auto-flow: column; }
-  .story { --bar-h: 56px; --stage-min: 0px; }
-  .story.is-live .story-bar { right: auto; width: 46vw; }
+  .story { --stage-min: 0px; }
   .story.is-live .step { top: 14px; right: auto; width: 43vw; gap: 8px; }
   .story .step h2 { font-size: 1.375rem; }
   .story .step p { font-size: .9375rem; line-height: 1.4; }
