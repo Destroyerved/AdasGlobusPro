@@ -91,8 +91,8 @@ const wrap = (n: number, size: number) => ((n % size) + size) % size;
  * sun to nine and both pins light up, and until five the work goes back and
  * forth between them, whether it's day or night in Ahmedabad.
  *
- * It shows the time it really is until the visitor moves it. Everything that
- * changes while it moves is written straight to the page; React only hears about
+ * It shows the time it really is, and goes back to it a little while after the
+ * visitor lets go of the sun. Everything that changes while it moves is written straight to the page; React only hears about
  * a new city or a new part of the day. Nothing runs while it stands still.
  */
 export default function EarthClock({
@@ -106,7 +106,6 @@ export default function EarthClock({
   const { cities, start } = useMemo(() => officeCities(region), [region]);
   const [city, setCity] = useState(start);
   const [part, setPart] = useState<Part>("early");
-  const [live, setLive] = useState(true);
 
   const box = useRef<HTMLDivElement>(null);
   const handle = useRef<HTMLDivElement>(null);
@@ -126,6 +125,8 @@ export default function EarthClock({
     work: 1,
     weekend: false,
     drag: null as null | { id: number; x: number; y: number; time: number; moved: boolean; live: boolean },
+    /** When the visitor last moved the sun. */
+    touched: 0,
     frame: 0,
     last: 0,
     /** When the times were last written, and where the pins were last put. */
@@ -195,7 +196,6 @@ export default function EarthClock({
           if (backToNow) {
             now.at = Date.now();
             now.live = true;
-            setLive(true);
           }
         }
       } else if (!now.drag && now.speed) {
@@ -231,10 +231,8 @@ export default function EarthClock({
   const letGo = () => {
     now.trip = null;
     now.speed = 0;
-    if (now.live) {
-      now.live = false;
-      setLive(false);
-    }
+    now.live = false;
+    now.touched = performance.now();
   };
 
   const travel = useCallback(
@@ -253,18 +251,11 @@ export default function EarthClock({
     [now, run]
   );
 
-  /** On to the next time it's `minutes` past midnight in the visitor's city. */
-  const jump = (minutes: number) => {
-    letGo();
-    const ahead = wrap(minutes - clock(now.city.tz, now.at).minutes, FULL_DAY);
-    travel(now.at + ahead * 60_000);
-  };
-
   /** The short way round to the real time. Which day it was makes no difference. */
-  const backToNow = () => {
-    letGo();
-    travel(now.at + wrap(Date.now() - now.at + DAY_MS / 2, DAY_MS) - DAY_MS / 2, true);
-  };
+  const backToNow = useCallback(
+    () => travel(now.at + wrap(Date.now() - now.at + DAY_MS / 2, DAY_MS) - DAY_MS / 2, true),
+    [now, travel]
+  );
 
   const choose = useCallback(
     (to: City) => {
@@ -352,9 +343,11 @@ export default function EarthClock({
     near.observe(all);
 
     const tick = setInterval(() => {
-      if (document.hidden || !now.live || now.trip) return;
-      now.at = Date.now();
-      run();
+      if (document.hidden || now.trip || now.drag) return;
+      if (now.live) {
+        now.at = Date.now();
+        run();
+      } else if (performance.now() - now.touched > 9_000) backToNow();
     }, 10_000);
 
     return () => {
@@ -366,7 +359,7 @@ export default function EarthClock({
       cancelAnimationFrame(now.frame);
       now.frame = 0;
     };
-  }, [now, paint, run, travel, region]);
+  }, [now, paint, run, travel, backToNow, region]);
 
   const onDown = (e: React.PointerEvent) => {
     if (e.button || now.drag) return;
@@ -398,6 +391,7 @@ export default function EarthClock({
     const { drag } = now;
     if (!drag || drag.id !== e.pointerId) return;
     now.drag = null;
+    now.touched = performance.now();
     if (e.type === "pointercancel" && drag.moved && drag.live) return backToNow();
     if (!drag.moved && drag.live) return void run();
     if (e.type === "pointercancel" || now.still || !drag.moved || e.timeStamp - drag.time > 90) now.speed = 0;
@@ -519,37 +513,16 @@ export default function EarthClock({
               ))}
             </div>
 
-            <div className="text-[15px] text-white/75">
-              <ul className="flex flex-wrap gap-x-6 gap-y-1">
-                <li className="flex items-center gap-2">
-                  <i className="h-2.5 w-2.5" style={{ background: WAITING }} aria-hidden="true" />
-                  Being worked on
-                </li>
-                <li className="flex items-center gap-2">
-                  <i className="h-2.5 w-2.5" style={{ background: READY }} aria-hidden="true" />
-                  Ready for your review
-                </li>
-              </ul>
-              <div className="mt-2 flex flex-wrap items-center gap-x-6">
-                <p className="w-full sm:w-auto">Drag the sun, or go to</p>
-                {[
-                  { label: "9 AM", go: () => jump(OPENS) },
-                  { label: "Noon", go: () => jump(FULL_DAY / 2) },
-                  { label: "5 PM", go: () => jump(CLOSES) },
-                  { label: "Now", go: backToNow, here: live },
-                ].map(({ label, go, here }) => (
-                  <button
-                    key={label}
-                    type="button"
-                    onClick={go}
-                    disabled={here}
-                    className="py-2.5 font-semibold text-white underline decoration-white/40 underline-offset-[5px] transition-colors hover:decoration-white disabled:text-white/60 disabled:no-underline"
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-            </div>
+            <ul className="flex flex-wrap gap-x-6 gap-y-1 text-[15px] text-white/75 lg:pb-1">
+              <li className="flex items-center gap-2">
+                <i className="h-2.5 w-2.5" style={{ background: WAITING }} aria-hidden="true" />
+                Being worked on
+              </li>
+              <li className="flex items-center gap-2">
+                <i className="h-2.5 w-2.5" style={{ background: READY }} aria-hidden="true" />
+                Ready for your review
+              </li>
+            </ul>
           </div>
           {children}
         </div>
