@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
-import AccountingRoles from "@/components/sections/AccountingRoles";
+import HomeRoles from "@/components/sections/HomeRoles";
 import BusySeason from "@/components/sections/BusySeason";
 import CostAdvantage from "@/components/sections/CostAdvantage";
 import Coverage from "@/components/sections/Coverage";
@@ -47,7 +47,7 @@ export default async function HomePageView({ region }: { region?: RegionCode | n
     <>
       <Hero region={region} newYear={newYearNow()} />
       <BusySeason region={region} />
-      <AccountingRoles region={region} />
+      <HomeRoles region={region} />
       <CostAdvantage region={region} />
       <TrustCompliance region={region} />
       <WhyUs region={region} />

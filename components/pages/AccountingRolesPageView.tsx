@@ -40,7 +40,7 @@ export default function AccountingRolesPageView({ region }: { region?: RegionCod
         region={region}
       />
 
-      <AccountingRoles standalone={false} region={region} />
+      <AccountingRoles region={region} />
       <EngagementModels region={region} />
       <CostAdvantage region={region} />
       <FreeTrial region={region} />
