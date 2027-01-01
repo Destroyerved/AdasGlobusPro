@@ -291,11 +291,11 @@ spot, and both teams finish together. It is wrapped around the hero copy in
 
 | To change | Edit |
 |---|---|
-| The words, and the two clocks' look | [`HomeStory.tsx`](components/story/HomeStory.tsx) |
+| The words | [`HomeStory.tsx`](components/story/HomeStory.tsx) |
 | The clients and amounts on the screen (made up, but each return adds up), the question and your answer | [`returns.ts`](components/story/returns.ts) |
 | The office, the delivery center and the team | [`rooms.ts`](components/story/rooms.ts), [`skyline.ts`](components/story/skyline.ts) |
 | The year and the fireworks behind the city at New Year | [`newyear.ts`](components/story/newyear.ts) |
-| What moves, and when. What the clocks say at each step (`minutes`) | [`motion.ts`](components/story/motion.ts), [`globe.ts`](components/story/globe.ts) |
+| What moves, and when. The time of day at each step (`minutes`) | [`motion.ts`](components/story/motion.ts), [`globe.ts`](components/story/globe.ts) |
 
 - **Checking one moment:** run `agpStoryTo(5.4)` in the browser console. Steps are 1 to 7, and 0 is the hero.
 - **Keeping it smooth:** a frame may only move, scale or fade a finished layer. Animating a size, a
@@ -328,7 +328,8 @@ numbers into the form at the foot of the page, where they can change them before
 
 "Your workday is our workday" stands over a curved Earth with a pin on the visitor's city and one on
 Ahmedabad. Both teams keep the visitor's office hours. The sun on the horizon is a handle: drag it to
-nine and both pins light up, and until five the work goes back and forth between the two.
+nine and both pins light up, and until five the work goes back and forth between the two. Let go, and it
+returns to the real time by itself.
 
 | To change | Edit |
 |---|---|
@@ -337,7 +338,7 @@ nine and both pins light up, and until five the work goes back and forth between
 | The map's colors, and when each piece of work crosses over | [`lib/earth.ts`](lib/earth.ts) |
 | The coastlines, drawn by hand for this. India as the Survey of India draws it | [`lib/world-map.ts`](lib/world-map.ts) |
 | The size of the Earth, the pins and the sun | `.earth` in [`app/globals.css`](app/globals.css) |
-| Dragging, the keyboard and the buttons | [`EarthClock.tsx`](components/sections/EarthClock.tsx) |
+| Dragging and the keyboard | [`EarthClock.tsx`](components/sections/EarthClock.tsx) |
 
 - `/us` lights up the United States and India, `/ca` Canada and India, and `/` all three.
 - The daylight is the real one for the date. The office day is 9 to 5 in the visitor's city, for both
