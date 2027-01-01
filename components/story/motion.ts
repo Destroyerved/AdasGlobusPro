@@ -210,7 +210,7 @@ export const startStory = (story: HTMLElement, country: RegionCode): (() => void
     }
 
     const r = overSky.getBoundingClientRect();
-    spot = [r.left - stage.getBoundingClientRect().left + r.width / 2, H * (tall ? 0.15 : 0.44)];
+    spot = [r.left - stage.getBoundingClientRect().left + r.width / 2, H * (tall ? 0.15 : 0.4)];
 
     // The first step lasts until the hero copy has scrolled away
     lengths = [...LENGTHS];

@@ -316,7 +316,7 @@
 .story.is-live .step {
   position: absolute;
   left: 0;
-  top: 44%;
+  top: 40%;
   display: grid;
   gap: 22px;
   width: min(35vw, 470px);
@@ -336,7 +336,7 @@
    -------------------------------------------------------------------------- */
 @media (min-width: 901px) {
   .story.is-live .story-hero { position: absolute; inset: 0 0 auto; min-height: calc(var(--stage-h) - 44px); margin-inline: auto; pointer-events: none; }
-  .story.is-live .story-hero [data-copy] { padding-block: 32px 88px; pointer-events: auto; }
+  .story.is-live .story-hero [data-copy] { padding-block: 32px 48px; pointer-events: auto; }
   .story .story-slot { width: 116%; max-width: 780px; margin-left: -2%; aspect-ratio: 720 / 440; }
 }
 @media (min-width: 901px) and (max-height: 760px) {
