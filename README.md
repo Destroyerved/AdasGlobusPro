@@ -324,6 +324,24 @@ numbers into the form at the foot of the page, where they can change them before
   calls it a rough guide.
 - **What you see** is in [`SeasonPlanner.tsx`](components/sections/SeasonPlanner.tsx).
 
+### Homepage roles
+
+"The roles we support" lists every role with a sample of its work beside it: a bank reconciliation for the
+bookkeepers, a tax return for the preparers, and so on. On a computer the sample changes as you point at,
+click or tab to a role. On a phone you tap a role and its sample opens underneath.
+
+| To change | Edit |
+|---|---|
+| The roles and what each one does | `getAccountingRoles` and `getTaxDesk` in [`lib/content.ts`](lib/content.ts) |
+| The samples (made up, and labelled "Sample"). Totals add themselves up | [`lib/role-sheets.ts`](lib/role-sheets.ts) |
+| How it moves | [`RoleDesk.tsx`](components/sections/RoleDesk.tsx), with Framer Motion |
+
+- A new role needs a sample under the same name.
+- **For search engines**, every role's name, sentence, tasks and links are in the page before any script
+  runs. The samples are marked `data-nosnippet`, so their figures don't turn up in a search result.
+- The roles page shows the same roles as plain text ([`AccountingRoles.tsx`](components/sections/AccountingRoles.tsx)),
+  and doesn't load this script.
+
 ### Homepage Earth clock
 
 "Your workday is our workday" stands over a curved Earth with a pin on the visitor's city and one on
