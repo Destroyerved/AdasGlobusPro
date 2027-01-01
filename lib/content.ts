@@ -229,7 +229,7 @@ export const coverage = {
     morning: "Both teams are at work, trading files and questions.",
     afternoon: "Finished work comes back while we're still online.",
     evening: "Both teams finish their day at the same time.",
-    weekend: "It's the weekend for both teams. Drag the sun to see a working day.",
+    weekend: "It's the weekend for both teams.",
   },
 };
 
